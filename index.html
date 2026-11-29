@@ -203,8 +203,8 @@
             justify-content: flex-start;
             gap: 16px;
             width: 100%;
-            max-width: 700px; /* Ограничиваем ширину плашки */
-            margin: 0 auto; /* Центрируем её */
+            max-width: 700px;
+            margin: 0 auto;
             background: var(--bg);
             padding: 16px 24px;
             border-radius: 16px;
@@ -454,12 +454,12 @@
         }
         #monthlySpendDisplay {
             display: block;
-            margin: 0 auto 20px auto; /* Центрируем плашку */
+            margin: 0 auto 20px auto;
             text-align: center;
             width: fit-content;
         }
         
-           .form-group { 
+        .form-group { 
             display: flex; 
             flex-direction: column; 
             gap: 6px; 
@@ -470,7 +470,7 @@
         .form-input { padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--card-bg); color: var(--text); font-family: inherit; font-size: 13px; width: 100%; box-sizing: border-box; }
         
         .product-table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 15px; }
-               .product-table { 
+        .product-table { 
             width: 100%; 
             min-width: 650px; 
             border-collapse: collapse; 
@@ -478,12 +478,12 @@
             border-radius: 12px; 
             overflow: hidden; 
             border: 1px solid var(--border-color); 
-            table-layout: fixed; /* Фиксируем ширину колонок */
+            table-layout: fixed;
         }
-        .product-table td:nth-child(1) { width: 45%; } /* Название */
-        .product-table td:nth-child(2) { width: 15%; white-space: nowrap; } /* Цена */
-        .product-table td:nth-child(3) { width: 25%; } /* Годен до */
-        .product-table td:nth-child(4) { width: 15%; } /* Действия */
+        .product-table td:nth-child(1) { width: 45%; }
+        .product-table td:nth-child(2) { width: 15%; white-space: nowrap; }
+        .product-table td:nth-child(3) { width: 25%; }
+        .product-table td:nth-child(4) { width: 15%; }
         .product-table th, .product-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
         .product-table th { background: var(--hover-bg); font-weight: 600; color: var(--text-muted); font-size: 12px; }
         .product-table a { color: var(--primary); font-weight: 600; text-decoration: none; }
@@ -543,7 +543,7 @@
         .info-grid {
             display: grid;
             grid-template-columns: 1fr;
-            justify-items: center; /* Центрируем карточку по горизонтали */
+            justify-items: center;
             margin-bottom: 20px;
         }
 
@@ -556,7 +556,7 @@
             border-radius: 16px;
             padding: 16px 20px;
             width: 100%;
-            max-width: 800px; /* Ограничиваем максимальную ширину! */
+            max-width: 800px;
             text-align: left;
             box-shadow: var(--shadow);
             box-sizing: border-box;
@@ -566,37 +566,34 @@
         /* Специальный стиль для карточки с советом */
         .advice-card {
             background: linear-gradient(135deg, var(--card-bg), var(--primary-light));
-            border-color: rgba(124, 154, 136, 0.3); /* Легкая зеленая рамка */
+            border-color: rgba(124, 154, 136, 0.3);
         }
         
         .advice-card .hero-info-title {
-            color: var(--primary); /* Выделяем заголовок цветом */
+            color: var(--primary);
         }
 
-        /* В темной теме делаем фон карточки более темным, но выделяющимся */
         body.dark-mode .advice-card {
             background: linear-gradient(135deg, var(--card-bg), #2a3d33);
             border-color: var(--primary);
         }
         
         .hero-info-icon {
-            font-size: 28px; /* Делаем иконку чуть крупнее */
+            font-size: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--primary-light); /* Кружочек вокруг иконки */
+            background: var(--primary-light);
             width: 44px;
             height: 44px;
             border-radius: 50%;
             flex-shrink: 0;
         }
-        .hero-info-content {
-            flex: 1;
-        }
+        .hero-info-content { flex: 1; }
         .hero-info-title {
             font-size: 10px;
             font-weight: 800;
-            color: var(--text-muted); /* Делаем заголовок менее кричащим */
+            color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 4px;
@@ -607,44 +604,22 @@
             line-height: 1.5;
         }
         
-        body.dark-mode .hero-info-card {
-            background: var(--hover-bg); 
-        }
-        body.dark-mode .hero-info-icon {
-            background: var(--bg);
-        }
+        body.dark-mode .hero-info-card { background: var(--hover-bg); }
+        body.dark-mode .hero-info-icon { background: var(--bg); }
 
-           /* Центрируем заголовок модалки и плашку */
-        #productsModal .modal-content {
-            text-align: center;
-        }
-        #productsModal .modal-content h2 {
-            margin-bottom: 15px;
-        }
-        #monthlySpendDisplay {
-            display: inline-block;
-            margin: 0 auto 20px auto;
-        }
-
-        /* Контейнер для таблиц со средствами */
-        #productsContainer {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: left; /* Возвращаем тексту в таблицах левое выравнивание */
-        }
+        #productsModal .modal-content { text-align: center; }
+        #productsModal .modal-content h2 { margin-bottom: 15px; }
+        #monthlySpendDisplay { display: inline-block; margin: 0 auto 20px auto; }
+        #productsContainer { width: 100%; max-width: 900px; margin: 0 auto; text-align: left; }
         
         /* Мобильная адаптация */
         @media (max-width: 900px) {
-            .info-grid {
-                grid-template-columns: 1fr; /* Одна колонка на телефонах */
-                gap: 12px;
-            }
+            .info-grid { grid-template-columns: 1fr; gap: 12px; }
             body { padding: 10px; }
             .topbar { flex-direction: column; padding: 15px; gap: 15px; }
             .nav-group { width: 100%; justify-content: center; flex-wrap: wrap; }
             .nav-group.left { margin-bottom: 0; }
-            .nav-group.center { order: -1; } /* Погода наверх на мобилках */
+            .nav-group.center { order: -1; }
             .tabs { flex-direction: row; padding: 4px; }
             .tab-btn { font-size: 12px; padding: 10px 5px; }
             
@@ -741,8 +716,8 @@
                 <button class="btn" onclick="toggleDropdown(event)">⚙️ Меню ▾</button>
                 <div class="dropdown-content" id="dataDropdown">
                     <button class="dropdown-item" onclick="closeDropdownAndOpen(showWeeklyReport)"><span class="dropdown-title">🔄 Новая неделя</span><span class="dropdown-desc">Завершить и начать заново</span></button>
-<button class="dropdown-item" onclick="document.getElementById('dataDropdown').classList.remove('show'); openSettings();"><span class="dropdown-title">⚙️ Настройки</span><span class="dropdown-desc">Расписание</span></button>
-<button class="dropdown-item" onclick="document.getElementById('dataDropdown').classList.remove('show'); openHistory();"><span class="dropdown-title">📜 Архив</span><span class="dropdown-desc">Прошлые недели</span></button>
+                    <button class="dropdown-item" onclick="document.getElementById('dataDropdown').classList.remove('show'); openSettings();"><span class="dropdown-title">⚙️ Настройки</span><span class="dropdown-desc">Расписание</span></button>
+                    <button class="dropdown-item" onclick="document.getElementById('dataDropdown').classList.remove('show'); openHistory();"><span class="dropdown-title">📜 Архив</span><span class="dropdown-desc">Прошлые недели</span></button>
                     <button class="dropdown-item" onclick="exportToPDF()"><span class="dropdown-title">📄 PDF</span><span class="dropdown-desc">Скачать отчет</span></button>
                     <button class="dropdown-item" onclick="document.getElementById('restoreInput').click()"><span class="dropdown-title">📂 Восстановить</span><span class="dropdown-desc">Загрузить (.json)</span></button>
                     <button class="dropdown-item" onclick="downloadBackup()"><span class="dropdown-title">💾 Бэкап</span><span class="dropdown-desc">Скачать копию</span></button>
@@ -768,7 +743,6 @@
                 </div>
             </div>
         </div>
-
 
         <!-- НОВЫЙ БЛОК СТАТИСТИКИ -->
         <div class="stats-grid">
@@ -943,22 +917,22 @@
 <div id="manageItemsModal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeManageItems()">&times;</span><h2>⚙️ Процедуры</h2><h3 style="color: var(--primary); font-size:16px;">🧴 Кожа</h3><div class="manage-list" id="manageSkinList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newSkinName" class="form-input" placeholder="Название"></div><div class="form-group" style="flex: 1;"><select id="newSkinType" class="form-input"><option value="morning">Утро</option><option value="evening">Вечер</option><option value="body">Тело</option></select></div><button class="btn btn-primary" onclick="addCustomSkin()" style="height: 40px;">➕</button></div><h3 style="color: var(--primary); font-size:16px; margin-top:25px;">🧠 Привычки</h3><div class="manage-list" id="manageHabitsList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newHabitName" class="form-input" placeholder="Название"></div><button class="btn btn-primary" onclick="addCustomHabit()" style="height: 40px;">➕</button></div><div style="margin-top: 25px; text-align: right;"><button class="btn btn-primary" onclick="closeManageItems()">Готово</button></div></div></div>
 
 <div id="productsModal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeProductsModal()">&times;</span><h2>🛍️ Мои средства</h2><div id="monthlySpendDisplay" class="spend-badge">0 ₽</div>
-        <div class="product-form">
-            <div class="form-group" style="grid-column: span 2;"><label>Название</label><input type="text" id="prodName" class="form-input"></div>
-            <div class="form-group"><label>Категория</label><select id="prodCategory" class="form-input"><option>Очищение</option><option>Уход</option><option>СПФ</option><option>Активы</option><option>Тело</option><option>Другое</option></select></div>
-            <div class="form-group"><label>Цена (₽)</label><input type="number" id="prodPrice" class="form-input"></div>
-            
-            <div class="form-group" style="grid-column: span 2;"><label>Ссылка</label><input type="text" id="prodLink" class="form-input"></div>
-            <div class="form-group"><label>Дата покупки</label><input type="date" id="prodBuyDate" class="form-input"></div>
-            <div class="form-group"><label>Годен до</label><input type="month" id="prodExpDate" class="form-input"></div>
-            
-            <div class="form-group"><label>Дата вскрытия</label><input type="date" id="prodOpenDate" class="form-input"></div>
-            <div class="form-group"><label>ПАО (мес)</label><input type="number" id="prodPao" class="form-input" placeholder="6"></div>
-            <div class="form-group" style="grid-column: span 2; justify-content: flex-end;">
-                <button id="prodSubmitBtn" class="btn btn-primary" onclick="addProduct()" style="width: 100%; height: 40px; justify-content: center;">➕ Добавить</button>
-                <button id="prodCancelBtn" class="btn btn-danger" style="display:none; width: 100%; height: 40px; justify-content: center; margin-top: 5px;" onclick="cancelEditProduct()">Отмена</button>
-            </div>
+    <div class="product-form">
+        <div class="form-group" style="grid-column: span 2;"><label>Название</label><input type="text" id="prodName" class="form-input"></div>
+        <div class="form-group"><label>Категория</label><select id="prodCategory" class="form-input"><option>Очищение</option><option>Уход</option><option>СПФ</option><option>Активы</option><option>Тело</option><option>Другое</option></select></div>
+        <div class="form-group"><label>Цена (₽)</label><input type="number" id="prodPrice" class="form-input"></div>
+        
+        <div class="form-group" style="grid-column: span 2;"><label>Ссылка</label><input type="text" id="prodLink" class="form-input"></div>
+        <div class="form-group"><label>Дата покупки</label><input type="date" id="prodBuyDate" class="form-input"></div>
+        <div class="form-group"><label>Годен до</label><input type="month" id="prodExpDate" class="form-input"></div>
+        
+        <div class="form-group"><label>Дата вскрытия</label><input type="date" id="prodOpenDate" class="form-input"></div>
+        <div class="form-group"><label>ПАО (мес)</label><input type="number" id="prodPao" class="form-input" placeholder="6"></div>
+        <div class="form-group" style="grid-column: span 2; justify-content: flex-end;">
+            <button id="prodSubmitBtn" class="btn btn-primary" onclick="addProduct()" style="width: 100%; height: 40px; justify-content: center;">➕ Добавить</button>
+            <button id="prodCancelBtn" class="btn btn-danger" style="display:none; width: 100%; height: 40px; justify-content: center; margin-top: 5px;" onclick="cancelEditProduct()">Отмена</button>
         </div>
+    </div>
 <div id="productsContainer"></div>
 
 <div id="achievementsModal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeAchievements()">&times;</span><h2>🏆 Достижения</h2><div class="achievements-grid" id="achievementsList"></div></div></div>
@@ -1042,6 +1016,13 @@
             const parsed = JSON.parse(val);
             return parsed !== null ? parsed : defaultVal;
         } catch(e) { return defaultVal; }
+    }
+
+    function getTodayIndex() {
+        const now = new Date();
+        const mskTime = new Date(now.getTime() + (3 * 60 * 60 * 1000));
+        const day = mskTime.getUTCDay();
+        return day === 0 ? 6 : day - 1;
     }
 
     let currentUser = null;
@@ -1160,7 +1141,6 @@
     function pullFromCloud(uid) {
         if(!db) return;
         
-        // Защита от бесконечной перезагрузки
         if (sessionStorage.getItem('sync_reloaded')) {
             sessionStorage.removeItem('sync_reloaded');
             isCloudDataLoaded = true;
@@ -1172,7 +1152,6 @@
             if (doc.exists && doc.data().diaryData) {
                 const cloudData = JSON.parse(doc.data().diaryData);
                 
-                // Проверяем, есть ли ЛЮБЫЕ данные в localStorage (галочки, заметки или привычки)
                 let hasLocalData = false;
                 for (let i = 0; i < localStorage.length; i++) {
                     const key = localStorage.key(i);
@@ -1286,11 +1265,15 @@
 
     function updateWeekDates() {
         const today = new Date();
-        const dayOfWeek = today.getDay(); 
-        const diffToMonday = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); 
-        const monday = new Date(today.setDate(diffToMonday));
-        const sunday = new Date(today.setDate(diffToMonday + 6));
-        const text = `📅 Неделя: ${monday.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })} — ${sunday.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}`;
+        const mskTime = new Date(today.getTime() + (3 * 60 * 60 * 1000));
+        const dayOfWeek = mskTime.getUTCDay(); 
+        const diffToMonday = mskTime.getUTCDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); 
+        
+        const monday = new Date(mskTime.setUTCDate(diffToMonday));
+        const sunday = new Date(mskTime.setUTCDate(diffToMonday + 6));
+        
+        const text = `📅 Неделя: ${monday.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' })} — ${sunday.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
+        
         const el1 = document.getElementById('weekDatesDisplay');
         const el2 = document.getElementById('habitsWeekDatesDisplay');
         if(el1) el1.textContent = text;
@@ -1357,24 +1340,26 @@
         }
     }
     
-        // --- ФУНКЦИИ ДЛЯ НАСТРОЕК ---
+    // --- ФУНКЦИИ ДЛЯ НАСТРОЕК ---
     function openSettings() {
-        const modal = document.getElementById('settingsModal');
-        const tbS = document.getElementById('settingsBody'); if(tbS) tbS.innerHTML = '';
-        skinColumns.forEach(col => {
-            const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
-            let arr = currentSkinSettings[col.id] || [0,0,0,0,0,0,0];
-            for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
-            tr.innerHTML = h; if(tbS) tbS.appendChild(tr);
-        });
-        const tbH = document.getElementById('habitsSettingsBody'); if(tbH) tbH.innerHTML = '';
-        habitColumns.forEach(col => {
-            const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
-            let arr = currentHabitSettings[col.id] || [0,0,0,0,0,0,0];
-            for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-habit-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
-            tr.innerHTML = h; if(tbH) tbH.appendChild(tr);
-        });
-        if(modal) modal.style.display = "block";
+        try {
+            const modal = document.getElementById('settingsModal');
+            const tbS = document.getElementById('settingsBody'); if(tbS) tbS.innerHTML = '';
+            skinColumns.forEach(col => {
+                const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
+                let arr = currentSkinSettings[col.id] || [0,0,0,0,0,0,0];
+                for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
+                tr.innerHTML = h; if(tbS) tbS.appendChild(tr);
+            });
+            const tbH = document.getElementById('habitsSettingsBody'); if(tbH) tbH.innerHTML = '';
+            habitColumns.forEach(col => {
+                const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
+                let arr = currentHabitSettings[col.id] || [0,0,0,0,0,0,0];
+                for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-habit-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
+                tr.innerHTML = h; if(tbH) tbH.appendChild(tr);
+            });
+            if(modal) modal.style.display = "block";
+        } catch(e) { console.error(e); alert("Ошибка при открытии настроек"); }
     }
 
     function saveSettings() {
@@ -1389,38 +1374,40 @@
 
     // --- ФУНКЦИИ ДЛЯ АРХИВА ---
     function openHistory() {
-        const modal = document.getElementById('historyModal'); 
-        const list = document.getElementById('historyList'); if(!list) return;
-        list.innerHTML = '';
-        let hist = safeParse('weeklyHistory', []);
-        
-        if (hist.length === 0) {
-            list.innerHTML = `
-                <div class="empty-state">
-                    <div class="empty-icon">📜</div>
-                    <div class="empty-title">Архив пуст</div>
-                    <div class="empty-desc">Когда вы нажмете «Новая неделя», ваши текущие результаты сохранятся здесь.</div>
-                </div>`; 
-        } 
-        else {
-            for (let i = hist.length - 1; i >= 0; i--) {
-                let w = hist[i];
-                let div = document.createElement('div'); div.className = 'history-card';
-                let sh = '', tsc = 0;
-                for (let d = 0; d < 7; d++) {
-                    let dc = [];
-                    skinColumns.forEach(col => { if (w.skinChecks && w.skinChecks[`check-${d}-${col.id}`]) { dc.push(col.name); tsc++; } });
-                    let n = w.notes && w.notes[`note-${d}`] ? w.notes[`note-${d}`] : '';
-                    if (dc.length > 0 || n.trim() !== '') sh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dc.join(', ')} ${n ? '📝 ' + n : ''}</div>`;
+        try {
+            const modal = document.getElementById('historyModal'); 
+            const list = document.getElementById('historyList'); if(!list) return;
+            list.innerHTML = '';
+            let hist = safeParse('weeklyHistory', []);
+            
+            if (hist.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📜</div>
+                        <div class="empty-title">Архив пуст</div>
+                        <div class="empty-desc">Когда вы нажмете «Новая неделя», ваши текущие результаты сохранятся здесь.</div>
+                    </div>`; 
+            } 
+            else {
+                for (let i = hist.length - 1; i >= 0; i--) {
+                    let w = hist[i];
+                    let div = document.createElement('div'); div.className = 'history-card';
+                    let sh = '', tsc = 0;
+                    for (let d = 0; d < 7; d++) {
+                        let dc = [];
+                        skinColumns.forEach(col => { if (w.skinChecks && w.skinChecks[`check-${d}-${col.id}`]) { dc.push(col.name); tsc++; } });
+                        let n = w.notes && w.notes[`note-${d}`] ? w.notes[`note-${d}`] : '';
+                        if (dc.length > 0 || n.trim() !== '') sh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dc.join(', ')} ${n ? '📝 ' + n : ''}</div>`;
+                    }
+                    let hh = '';
+                    if (w.habitChecks) { for (let d = 0; d < 7; d++) { let dh = []; habitColumns.forEach(col => { if (w.habitChecks[`habit-${d}-${col.id}`]) dh.push(col.name); }); if (dh.length > 0) hh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dh.join(', ')}</div>`; } }
+                    
+                    div.innerHTML = `<div class="history-header"><h4>Неделя от ${w.date}</h4><button class="btn-delete-small" onclick="deleteWeek(${i})">🗑️</button></div><div style="display:flex; gap:15px; flex-wrap:wrap;"><div style="flex:1; min-width:200px;"><b>🧴 Уход (${tsc})</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${sh || 'Нет данных'}</div></div><div style="flex:1; min-width:200px;"><b>🧠 Привычки</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${hh || 'Нет данных'}</div></div></div>`;
+                    list.appendChild(div);
                 }
-                let hh = '';
-                if (w.habitChecks) { for (let d = 0; d < 7; d++) { let dh = []; habitColumns.forEach(col => { if (w.habitChecks[`habit-${d}-${col.id}`]) dh.push(col.name); }); if (dh.length > 0) hh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dh.join(', ')}</div>`; } }
-                
-                div.innerHTML = `<div class="history-header"><h4>Неделя от ${w.date}</h4><button class="btn-delete-small" onclick="deleteWeek(${i})">🗑️</button></div><div style="display:flex; gap:15px; flex-wrap:wrap;"><div style="flex:1; min-width:200px;"><b>🧴 Уход (${tsc})</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${sh || 'Нет данных'}</div></div><div style="flex:1; min-width:200px;"><b>🧠 Привычки</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${hh || 'Нет данных'}</div></div></div>`;
-                list.appendChild(div);
             }
-        }
-        if(modal) modal.style.display = "block";
+            if(modal) modal.style.display = "block";
+        } catch(e) { console.error(e); alert("Ошибка при открытии архива"); }
     }
 
     function deleteWeek(index) {
@@ -1431,7 +1418,8 @@
     }
     function closeHistory() { document.getElementById('historyModal').style.display = "none"; }
     function clearHistory() { if(confirm("Удалить ВЕСЬ архив?")) { localStorage.removeItem('weeklyHistory'); openHistory(); updateSkinStats(); updateHabitsStats(); queueSync(); } }
-        // --- БАЗА СОВЕТОВ ДЛЯ САЙТА ---
+
+    // --- БАЗА СОВЕТОВ ДЛЯ САЙТА ---
     const siteTips = [
         "Двойное очищение: вечером сначала гидрофильное масло, затем пенка.",
         "Правило 20 минут: наносите активы на сухую кожу, ждите 20 минут до крема.",
@@ -1534,85 +1522,6 @@
         "Любите себя и свою кожу, стресс уходит — кожа сияет!"
     ];
 
-    // --- ФУНКЦИИ ДЛЯ НАСТРОЕК ---
-    function openSettings() {
-        try {
-            const modal = document.getElementById('settingsModal');
-            const tbS = document.getElementById('settingsBody'); if(tbS) tbS.innerHTML = '';
-            skinColumns.forEach(col => {
-                const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
-                let arr = currentSkinSettings[col.id] || [0,0,0,0,0,0,0];
-                for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
-                tr.innerHTML = h; if(tbS) tbS.appendChild(tr);
-            });
-            const tbH = document.getElementById('habitsSettingsBody'); if(tbH) tbH.innerHTML = '';
-            habitColumns.forEach(col => {
-                const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
-                let arr = currentHabitSettings[col.id] || [0,0,0,0,0,0,0];
-                for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-habit-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
-                tr.innerHTML = h; if(tbH) tbH.appendChild(tr);
-            });
-            if(modal) modal.style.display = "block";
-        } catch(e) { console.error(e); alert("Ошибка при открытии настроек"); }
-    }
-
-    function saveSettings() {
-        skinColumns.forEach(col => { currentSkinSettings[col.id] = []; for (let i = 0; i < 7; i++) currentSkinSettings[col.id][i] = document.getElementById(`set-${col.id}-${i}`).checked ? 1 : 0; });
-        habitColumns.forEach(col => { currentHabitSettings[col.id] = []; for (let i = 0; i < 7; i++) currentHabitSettings[col.id][i] = document.getElementById(`set-habit-${col.id}-${i}`).checked ? 1 : 0; });
-        localStorage.setItem('userSchedule', JSON.stringify(currentSkinSettings));
-        localStorage.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
-        closeSettings(); renderSkinTable(); renderHabitsTable();
-        queueSync();
-    }
-    function closeSettings() { document.getElementById('settingsModal').style.display = "none"; }
-
-    // --- ФУНКЦИИ ДЛЯ АРХИВА ---
-    function openHistory() {
-        try {
-            const modal = document.getElementById('historyModal'); 
-            const list = document.getElementById('historyList'); if(!list) return;
-            list.innerHTML = '';
-            let hist = safeParse('weeklyHistory', []);
-            
-            if (hist.length === 0) {
-                list.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-icon">📜</div>
-                        <div class="empty-title">Архив пуст</div>
-                        <div class="empty-desc">Когда вы нажмете «Новая неделя», ваши текущие результаты сохранятся здесь.</div>
-                    </div>`; 
-            } 
-            else {
-                for (let i = hist.length - 1; i >= 0; i--) {
-                    let w = hist[i];
-                    let div = document.createElement('div'); div.className = 'history-card';
-                    let sh = '', tsc = 0;
-                    for (let d = 0; d < 7; d++) {
-                        let dc = [];
-                        skinColumns.forEach(col => { if (w.skinChecks && w.skinChecks[`check-${d}-${col.id}`]) { dc.push(col.name); tsc++; } });
-                        let n = w.notes && w.notes[`note-${d}`] ? w.notes[`note-${d}`] : '';
-                        if (dc.length > 0 || n.trim() !== '') sh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dc.join(', ')} ${n ? '📝 ' + n : ''}</div>`;
-                    }
-                    let hh = '';
-                    if (w.habitChecks) { for (let d = 0; d < 7; d++) { let dh = []; habitColumns.forEach(col => { if (w.habitChecks[`habit-${d}-${col.id}`]) dh.push(col.name); }); if (dh.length > 0) hh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dh.join(', ')}</div>`; } }
-                    
-                    div.innerHTML = `<div class="history-header"><h4>Неделя от ${w.date}</h4><button class="btn-delete-small" onclick="deleteWeek(${i})">🗑️</button></div><div style="display:flex; gap:15px; flex-wrap:wrap;"><div style="flex:1; min-width:200px;"><b>🧴 Уход (${tsc})</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${sh || 'Нет данных'}</div></div><div style="flex:1; min-width:200px;"><b>🧠 Привычки</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${hh || 'Нет данных'}</div></div></div>`;
-                    list.appendChild(div);
-                }
-            }
-            if(modal) modal.style.display = "block";
-        } catch(e) { console.error(e); alert("Ошибка при открытии архива"); }
-    }
-
-    function deleteWeek(index) {
-        if(confirm("Удалить неделю?")) {
-            let hist = safeParse('weeklyHistory', []); hist.splice(index, 1); localStorage.setItem('weeklyHistory', JSON.stringify(hist));
-            openHistory(); updateSkinStats(); updateHabitsStats(); queueSync();
-        }
-    }
-    function closeHistory() { document.getElementById('historyModal').style.display = "none"; }
-    function clearHistory() { if(confirm("Удалить ВЕСЬ архив?")) { localStorage.removeItem('weeklyHistory'); openHistory(); updateSkinStats(); updateHabitsStats(); queueSync(); } }
-
     function openTagsModal() { document.getElementById('tagsModal').style.display = 'block'; renderManageTagsList(); }
     function closeTagsModal() { document.getElementById('tagsModal').style.display = 'none'; renderQuickTags(); queueSync(); }
     
@@ -1649,7 +1558,7 @@
     function addTag(text) {
         let targetInput = lastFocusedNoteInput;
         if (!targetInput) {
-            const todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+            const todayIdx = getTodayIndex();
             targetInput = document.getElementById(`note-${todayIdx}`);
         }
         if (targetInput) {
@@ -1726,7 +1635,6 @@
                 const pill = document.createElement('div');
                 pill.className = 'tag-stat-pill';
                 
-                // Цветовое кодирование
                 const tLower = item.tag.toLowerCase();
                 if (tLower.includes('сух')) pill.classList.add('tag-dry');
                 else if (tLower.includes('красн')) pill.classList.add('tag-red');
@@ -1761,11 +1669,10 @@
         const container = document.getElementById('rec-today-list');
         if (!container) return;
         
-        const todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+        const todayIdx = getTodayIndex();
         let html = '';
         let count = 0;
 
-        // Берем колонки в том же порядке, что и в таблице
         let orderedCols = [
             ...skinColumns.filter(c => c.type === 'morning'),
             ...skinColumns.filter(c => c.type === 'evening'),
@@ -1788,7 +1695,7 @@
         }
     }
 
-        function updateRecommendation() {
+    function updateRecommendation() {
         const recText = document.getElementById('rec-text');
         const recIcon = document.getElementById('rec-icon');
         if (!recText) return;
@@ -1804,7 +1711,6 @@
             localStorage.setItem(cacheKey, advice);
         }
 
-        // Горизонтальный блок
         recText.innerHTML = `
             <div style="display: flex; flex-direction: column; width: 100%; padding-right: 10px;">
                 <div style="font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">
@@ -1821,7 +1727,6 @@
         
         if(recIcon) {
             recIcon.textContent = '💡';
-            // На мобилках иконка будет сверху, на ПК — слева
             recIcon.style.margin = '0'; 
         }
 
@@ -1960,9 +1865,8 @@
         const tbody = document.getElementById('skinTableBody'); 
         if(!tbody) return;
         tbody.innerHTML = '';
-        const todayIndex = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1; 
+        const todayIndex = getTodayIndex();
 
-        // ИСПРАВЛЕНИЕ: Группируем колонки так же, как и в заголовках
         let orderedCols = [
             ...skinColumns.filter(c => c.type === 'morning'),
             ...skinColumns.filter(c => c.type === 'evening'),
@@ -1975,7 +1879,6 @@
             if (dayIndex === todayIndex) tr.classList.add('today-row');
             const tdDay = document.createElement('td'); tdDay.className = 'day-cell'; tdDay.textContent = dayData.day + (dayIndex === todayIndex ? ' (Сегодня)' : ''); tr.appendChild(tdDay);
             
-            // ИСПОЛЬЗУЕМ orderedCols ВМЕСТО skinColumns
             orderedCols.forEach((col) => {
                 const td = document.createElement('td'); td.setAttribute('data-label', col.name);
                 const label = document.createElement('label'); label.className = 'checkbox-container';
@@ -1999,14 +1902,13 @@
             
             noteInput.addEventListener('focus', () => { lastFocusedNoteInput = noteInput; });
             noteInput.addEventListener('input', (e) => { 
-                autoResize(e.target); // Высота меняется мгновенно (чтобы было удобно печатать)
-                
+                autoResize(e.target); 
                 clearTimeout(noteSaveTimeout);
                 noteSaveTimeout = setTimeout(() => {
                     localStorage.setItem(e.target.id, e.target.value); 
                     updateSkinStats(); 
                     queueSync(); 
-                }, 800); // Сохраняем через 0.8 сек после остановки ввода
+                }, 800); 
             });
             
             tdNotes.appendChild(noteInput); tr.appendChild(tdNotes); tbody.appendChild(tr);
@@ -2129,7 +2031,7 @@
         let totalExp = 0;
         
         let todayChecked = 0, todayExp = 0;
-        let todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+        let todayIdx = getTodayIndex();
         
         skinWeekSchedule.forEach(day => { totalExp += day.expected.reduce((a,b)=>a+b, 0); });
 
@@ -2280,7 +2182,7 @@
                         borderColor: isDark ? '#4A5568' : '#E2E8F0',
                         borderWidth: 1,
                         padding: 10,
-                        displayColors: false, // Убираем цветной квадратик слева
+                        displayColors: false, 
                         callbacks: { 
                             title: (context) => {
                                 return `${context[0].label} (Сделано: ${context[0].raw})`;
@@ -2288,7 +2190,6 @@
                             label: (context) => {
                                 let items = details[context.dataIndex];
                                 if (!items || items.length === 0) return 'Ничего не сделано';
-                                // Очищаем от цифр ("1. СПФ" -> "СПФ")
                                 return items.map(n => '• ' + n.replace(/^\d+\.\s*/, '')).join('\n');
                             }
                         } 
@@ -2370,7 +2271,7 @@
                     plugins: { 
                         legend: { display: false }, 
                         tooltip: { 
-                            enabled: true, // ВКЛЮЧАЕМ ПОДСКАЗКИ
+                            enabled: true, 
                             backgroundColor: isDark ? '#2D3748' : '#FFFFFF',
                             titleColor: isDark ? '#E2E8F0' : '#2D3748',
                             bodyColor: isDark ? '#A0AEC0' : '#718096',
@@ -2441,7 +2342,7 @@
         const tbody = document.getElementById('habitsTableBody'); 
         if(!tbody) return;
         tbody.innerHTML = '';
-        const todayIndex = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1; 
+        const todayIndex = getTodayIndex();
         daysOfWeek.forEach((day, dayIndex) => {
             const tr = document.createElement('tr'); 
             tr.id = `habit-row-${dayIndex}`;
@@ -2473,7 +2374,7 @@
         let barData = new Array(habitColumns.length).fill(0);
         let dailyData = new Array(7).fill(0);
         let currentStreak = 0;
-        let todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+        let todayIdx = getTodayIndex();
         let procDetails = Array(habitColumns.length).fill().map(() => []);
         let dayDetails = Array(7).fill().map(() => []);
         
@@ -2586,14 +2487,10 @@
         
         habitSparkInstance = new Chart(ctx, {
             type: 'bar',
-            data: { 
-                labels: daysOfWeek, 
-                datasets: [{ data: data, backgroundColor: barColor, borderRadius: 4, barPercentage: 0.6 }] 
-            },
+            data: { labels: daysOfWeek, datasets: [{ data: data, backgroundColor: barColor, borderRadius: 4, barPercentage: 0.6 }] },
             plugins: [valueLabelPlugin],
             options: { 
-                responsive: true, 
-                maintainAspectRatio: false, 
+                responsive: true, maintainAspectRatio: false, 
                 layout: { padding: { top: 15 } },
                 plugins: { 
                     legend: { display: false }, 
@@ -2626,7 +2523,7 @@
         });
     }
 
-        function updateHabitCharts(barData, dailyData, progress, totalExp, procDetails, dayDetails) {
+    function updateHabitCharts(barData, dailyData, progress, totalExp, procDetails, dayDetails) {
         if (typeof Chart === 'undefined') return;
         const isDark = document.body.classList.contains('dark-mode'); 
         const txtC = isDark ? '#E2E8F0' : '#2D3748'; 
@@ -2659,7 +2556,7 @@
                     plugins: { 
                         legend: { display: false }, 
                         tooltip: { 
-                            enabled: true, // ВКЛЮЧАЕМ ПОДСКАЗКИ
+                            enabled: true,
                             backgroundColor: isDark ? '#2D3748' : '#FFFFFF',
                             titleColor: isDark ? '#E2E8F0' : '#2D3748',
                             bodyColor: isDark ? '#A0AEC0' : '#718096',
@@ -2721,6 +2618,9 @@
             });
         }
     }
+
+    let skinSortable = null;
+    let habitSortable = null;
 
     function openManageItems() { 
         document.getElementById('manageItemsModal').style.display = 'block'; 
@@ -2856,40 +2756,18 @@
     }
     function closeProductsModal() { document.getElementById('productsModal').style.display = "none"; cancelEditProduct(); }
 
-    function calculateExpiration(expMonthStr, openDateStr, paoMonths) {
-        let actualExpDate = null;
-        let text = '';
-
-        if (expMonthStr) {
-            let p = expMonthStr.split('-'); 
-            let y = parseInt(p[0]); 
-            let m = parseInt(p[1]);
-            actualExpDate = new Date(y, m, 0); 
-        }
-
-        if (openDateStr && paoMonths) {
-            let openDate = new Date(openDateStr);
-            openDate.setMonth(openDate.getMonth() + parseInt(paoMonths));
-            if (!actualExpDate || openDate < actualExpDate) {
-                actualExpDate = openDate;
-                text = ' (ПАО)';
-            }
-        }
-
-        if (!actualExpDate) return { status: 'pao-ok', text: '—' };
-
-        let t = new Date(); 
-        t.setHours(0,0,0,0);
-        let diff = Math.ceil((actualExpDate - t) / (1000 * 60 * 60 * 24));
-        let mm = String(actualExpDate.getMonth() + 1).padStart(2, '0');
-        let yy = actualExpDate.getFullYear();
-
+    function calculateExpiration(expMonthStr) {
+        if (!expMonthStr) return { status: '', text: '' };
+        let p = expMonthStr.split('-'); let y = parseInt(p[0]); let m = parseInt(p[1]);
+        let d = new Date(y, m, 0); let t = new Date(); t.setHours(0,0,0,0);
+        let diff = Math.ceil((d - t) / (1000 * 60 * 60 * 24));
+        let mm = String(m).padStart(2, '0');
         if (diff < 0) return { status: 'pao-danger', text: '❌ Просрочено' };
-        if (diff <= 30) return { status: 'pao-warn', text: `⚠️ Осталось ${diff} дн.${text}` };
-        return { status: 'pao-ok', text: `✅ ${mm}.${yy}${text}` };
+        if (diff <= 30) return { status: 'pao-warn', text: `⚠️ Истекает` };
+        return { status: 'pao-ok', text: `✅ ${mm}.${y}` };
     }
 
-        function renderProducts() {
+    function renderProducts() {
         const container = document.getElementById('productsContainer'); 
         if(!container) return;
         container.innerHTML = '';
@@ -2921,68 +2799,36 @@
             h.innerHTML = `<span>📁 ${c}</span> <span>${groups[c].length} шт.</span>`; container.appendChild(h);
             let wrapper = document.createElement('div'); wrapper.className = 'product-table-wrapper';
             let tbl = document.createElement('table'); tbl.className = 'product-table';
-            
-            // Убрали колонку "Ссылка"
-            tbl.innerHTML = `<thead><tr><th>Средство</th><th>Цена</th><th>Срок годности</th><th style="text-align:center;">Действия</th></tr></thead>`;
+            tbl.innerHTML = `<thead><tr><th>Средство</th><th>Цена</th><th>Годен до</th><th>Ссылка</th><th style="text-align:center;">Действия</th></tr></thead>`;
             let tb = document.createElement('tbody');
-            
             groups[c].forEach(p => {
                 let tr = document.createElement('tr');
-                
-                // 1. Название (со ссылкой рядом, если она есть)
-                let nameHtml = `<div style="font-weight:600; font-size: 14px; margin-bottom: 2px;">${p.name}</div>`;
-                if (p.link) nameHtml += `<a href="${p.link}" target="_blank" style="color: var(--primary); font-size: 12px; text-decoration: none;">🔗 Перейти по ссылке</a>`;
-                tr.innerHTML = `<td>${nameHtml}</td>`;
-                
-                // 2. Цена
-                let priceHtml = p.price ? `${p.price} ₽` : '—';
-                tr.innerHTML += `<td style="font-weight: 700;">${priceHtml}</td>`;
-                
-                // 3. Срок годности
+                tr.innerHTML = `<td><div style="font-weight:600;">${p.name}</div></td><td>${p.price ? p.price + ' ₽' : '—'}</td>`;
                 let tdPao = document.createElement('td');
-                if (p.expDate || (p.openDate && p.pao)) { 
-                    let info = calculateExpiration(p.expDate, p.openDate, p.pao); 
-                    tdPao.innerHTML = `<span class="pao-badge ${info.status}">${info.text}</span>`; 
-                } 
-                else { tdPao.innerHTML = `<span style="color:var(--text-muted);">—</span>`; }
+                if (p.expDate) { let info = calculateExpiration(p.expDate); tdPao.innerHTML = `<span class="pao-badge ${info.status}">${info.text}</span>`; } 
+                else { tdPao.innerHTML = `<span>-</span>`; }
                 tr.appendChild(tdPao);
-                
-                // 4. Действия (кнопки в ряд)
-                let tdAct = document.createElement('td'); 
-                tdAct.style.textAlign = 'center';
-                tdAct.style.whiteSpace = 'nowrap'; // Кнопки не будут переноситься
-                
-                let bE = document.createElement('button'); 
-                bE.className = 'btn-action btn-edit-product'; 
-                bE.textContent = '✏️'; 
-                bE.onclick = (e) => { e.preventDefault(); editProduct(p.idx); };
-                
-                let bD = document.createElement('button'); 
-                bD.className = 'btn-action btn-delete-product'; 
-                bD.textContent = '✕'; 
-                bD.onclick = (e) => { e.preventDefault(); deleteProduct(p.idx); };
-                
-                tdAct.appendChild(bE); 
-                tdAct.appendChild(bD);
-                tr.appendChild(tdAct); 
-                tb.appendChild(tr);
+                let tdLink = document.createElement('td');
+                if (p.link) tdLink.innerHTML = `<a href="${p.link}" target="_blank">Ссылка 🔗</a>`;
+                else tdLink.textContent = '—';
+                tr.appendChild(tdLink);
+                let tdAct = document.createElement('td'); tdAct.style.textAlign = 'center';
+                let bE = document.createElement('button'); bE.className = 'btn-action btn-edit-product'; bE.textContent = '✏️'; bE.onclick = (e) => { e.preventDefault(); editProduct(p.idx); };
+                let bD = document.createElement('button'); bD.className = 'btn-action btn-delete-product'; bD.textContent = '✕'; bD.onclick = (e) => { e.preventDefault(); deleteProduct(p.idx); };
+                tdAct.appendChild(bE); tdAct.appendChild(bD);
+                tr.appendChild(tdAct); tb.appendChild(tr);
             });
             tbl.appendChild(tb); wrapper.appendChild(tbl); container.appendChild(wrapper);
         }
     }
 
-        function addProduct() {
+    function addProduct() {
         const name = document.getElementById('prodName').value.trim();
         if (!name) return;
         const data = {
-            name: name, 
-            category: document.getElementById('prodCategory').value,
-            price: document.getElementById('prodPrice').value.trim(), 
-            buyDate: document.getElementById('prodBuyDate').value,
-            link: document.getElementById('prodLink').value.trim(), 
-            expDate: document.getElementById('prodExpDate').value,
-            openDate: document.getElementById('prodOpenDate').value,
-            pao: document.getElementById('prodPao').value
+            name: name, category: document.getElementById('prodCategory').value,
+            price: document.getElementById('prodPrice').value.trim(), buyDate: document.getElementById('prodBuyDate').value,
+            link: document.getElementById('prodLink').value.trim(), expDate: document.getElementById('prodExpDate').value
         };
         if (editingProductIndex >= 0) {
             products[editingProductIndex] = data;
@@ -2990,12 +2836,7 @@
         } else {
             products.push(data);
             if (products.length >= 5) unlockAchievement('product_5');
-            document.getElementById('prodName').value = ''; 
-            document.getElementById('prodPrice').value = ''; 
-            document.getElementById('prodLink').value = ''; 
-            document.getElementById('prodExpDate').value = '';
-            document.getElementById('prodOpenDate').value = '';
-            document.getElementById('prodPao').value = '';
+            document.getElementById('prodName').value = ''; document.getElementById('prodPrice').value = ''; document.getElementById('prodLink').value = ''; document.getElementById('prodExpDate').value = '';
         }
         localStorage.setItem('userProducts', JSON.stringify(products));
         renderProducts(); queueSync();
@@ -3003,14 +2844,9 @@
 
     function editProduct(index) {
         let p = products[index];
-        document.getElementById('prodName').value = p.name; 
-        document.getElementById('prodCategory').value = p.category || 'Другое';
-        document.getElementById('prodPrice').value = p.price || ''; 
-        document.getElementById('prodBuyDate').value = p.buyDate || '';
-        document.getElementById('prodLink').value = p.link || ''; 
-        document.getElementById('prodExpDate').value = p.expDate || '';
-        document.getElementById('prodOpenDate').value = p.openDate || '';
-        document.getElementById('prodPao').value = p.pao || '';
+        document.getElementById('prodName').value = p.name; document.getElementById('prodCategory').value = p.category || 'Другое';
+        document.getElementById('prodPrice').value = p.price || ''; document.getElementById('prodBuyDate').value = p.buyDate || '';
+        document.getElementById('prodLink').value = p.link || ''; document.getElementById('prodExpDate').value = p.expDate || '';
         editingProductIndex = index;
         document.getElementById('prodSubmitBtn').textContent = '💾 Сохранить';
         document.getElementById('prodCancelBtn').style.display = 'inline-flex';
@@ -3032,36 +2868,22 @@
     }
 
     function openSettings() {
-        try {
-            const modal = document.getElementById('settingsModal');
-            const tbS = document.getElementById('settingsBody'); 
-            if(tbS) tbS.innerHTML = '';
-            
-            skinColumns.forEach(col => {
-                const tr = document.createElement('tr'); 
-                let h = `<td>${col.name}</td>`;
-                let arr = currentSkinSettings[col.id] || [0,0,0,0,0,0,0];
-                for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
-                tr.innerHTML = h; 
-                if(tbS) tbS.appendChild(tr);
-            });
-            
-            const tbH = document.getElementById('habitsSettingsBody'); 
-            if(tbH) tbH.innerHTML = '';
-            habitColumns.forEach(col => {
-                const tr = document.createElement('tr'); 
-                let h = `<td>${col.name}</td>`;
-                let arr = currentHabitSettings[col.id] || [0,0,0,0,0,0,0];
-                for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-habit-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
-                tr.innerHTML = h; 
-                if(tbH) tbH.appendChild(tr);
-            });
-            
-            if(modal) modal.style.display = "block";
-        } catch (error) {
-            console.error("Ошибка в openSettings:", error);
-            alert("Ошибка при открытии настроек: " + error.message);
-        }
+        const modal = document.getElementById('settingsModal');
+        const tbS = document.getElementById('settingsBody'); if(tbS) tbS.innerHTML = '';
+        skinColumns.forEach(col => {
+            const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
+            let arr = currentSkinSettings[col.id] || [0,0,0,0,0,0,0];
+            for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
+            tr.innerHTML = h; if(tbS) tbS.appendChild(tr);
+        });
+        const tbH = document.getElementById('habitsSettingsBody'); if(tbH) tbH.innerHTML = '';
+        habitColumns.forEach(col => {
+            const tr = document.createElement('tr'); let h = `<td>${col.name}</td>`;
+            let arr = currentHabitSettings[col.id] || [0,0,0,0,0,0,0];
+            for (let i = 0; i < 7; i++) h += `<td><input type="checkbox" id="set-habit-${col.id}-${i}" ${arr[i] === 1 ? 'checked' : ''}></td>`;
+            tr.innerHTML = h; if(tbH) tbH.appendChild(tr);
+        });
+        if(modal) modal.style.display = "block";
     }
 
     function saveSettings() {
@@ -3094,7 +2916,7 @@
 
     function showWeeklyReport() {
         let totalPlanned = 0, totalCompleted = 0;
-        let procStats = [];
+        let allStats = [];
 
         skinColumns.forEach(col => {
             let planned = 0, completed = 0;
@@ -3106,21 +2928,56 @@
             });
             totalPlanned += planned;
             totalCompleted += completed;
-            if (planned > 0) procStats.push({ name: col.name, planned, completed, pct: completed / planned });
+            if (planned > 0) {
+                allStats.push({ 
+                    name: col.name.replace(/^\d+\.\s*/, ''), 
+                    type: 'skin', 
+                    planned: planned, 
+                    completed: completed, 
+                    pct: completed / planned 
+                });
+            }
+        });
+
+        habitColumns.forEach(col => {
+            let planned = 0, completed = 0;
+            daysOfWeek.forEach((_, day) => {
+                if (currentHabitSettings[col.id] && currentHabitSettings[col.id][day] === 1) {
+                    planned++;
+                    if (document.getElementById(`habit-${day}-${col.id}`).checked) completed++;
+                }
+            });
+            totalPlanned += planned;
+            totalCompleted += completed;
+            if (planned > 0) {
+                allStats.push({ 
+                    name: col.name.replace(/^\d+\.\s*/, ''), 
+                    type: 'habit', 
+                    planned: planned, 
+                    completed: completed, 
+                    pct: completed / planned 
+                });
+            }
         });
 
         let overallPct = totalPlanned > 0 ? Math.round((totalCompleted / totalPlanned) * 100) : 0;
         
-        let bestProc = null, worstProc = null;
-        if (procStats.length > 0) {
-            procStats.sort((a, b) => b.pct - a.pct);
-            bestProc = procStats[0];
-            worstProc = procStats[procStats.length - 1];
+        let bestItem = null, worstItem = null;
+        if (allStats.length > 0) {
+            allStats.sort((a, b) => b.pct - a.pct);
+            bestItem = allStats[0];
+            worstItem = allStats[allStats.length - 1];
         }
 
+        const formatStat = (item) => {
+            if (!item) return 'Нет данных';
+            let icon = item.type === 'skin' ? '🧴' : '🧠';
+            return `${icon} <b>${item.name}</b><br>${item.completed}/${item.planned} дней`;
+        };
+
         document.getElementById('report-score').textContent = `${overallPct}%`;
-        document.getElementById('report-best').innerHTML = bestProc ? `<b>${bestProc.name}</b><br>${bestProc.completed}/${bestProc.planned} дней` : 'Нет данных';
-        document.getElementById('report-worst').innerHTML = worstProc ? `<b>${worstProc.name}</b><br>${worstProc.completed}/${worstProc.planned} дней` : 'Нет данных';
+        document.getElementById('report-best').innerHTML = formatStat(bestItem);
+        document.getElementById('report-worst').innerHTML = formatStat(worstItem);
         
         document.getElementById('weeklyReportModal').style.display = 'block';
         
@@ -3129,8 +2986,10 @@
         }
 
         pendingWeekData = { date: new Date().toLocaleDateString('ru-RU'), skinChecks: {}, notes: {}, habitChecks: {}, habitPercent: 0 };
+        
         skinColumns.forEach(col => { daysOfWeek.forEach((_, day) => { pendingWeekData.skinChecks[`check-${day}-${col.id}`] = document.getElementById(`check-${day}-${col.id}`).checked; }); });
         daysOfWeek.forEach((_, day) => { pendingWeekData.notes[`note-${day}`] = document.getElementById(`note-${day}`).value; });
+        
         let c = 0, e = 0;
         habitColumns.forEach(col => {
             daysOfWeek.forEach((_, day) => {
@@ -3166,76 +3025,6 @@
         queueSync();
     }
 
-    function openHistory() {
-        try {
-            const modal = document.getElementById('historyModal'); 
-            const list = document.getElementById('historyList'); 
-            if(!list) return;
-            list.innerHTML = '';
-            let hist = safeParse('weeklyHistory', []);
-            
-            if (hist.length === 0) {
-                list.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-icon">📜</div>
-                        <div class="empty-title">Архив пуст</div>
-                        <div class="empty-desc">Когда вы нажмете «Новая неделя», ваши текущие результаты сохранятся здесь.</div>
-                    </div>`; 
-            } 
-            else {
-                for (let i = hist.length - 1; i >= 0; i--) {
-                    let w = hist[i];
-                    let div = document.createElement('div'); 
-                    div.className = 'history-card';
-                    let sh = '', tsc = 0;
-                    
-                    for (let d = 0; d < 7; d++) {
-                        let dc = [];
-                        skinColumns.forEach(col => { 
-                            if (w.skinChecks && w.skinChecks[`check-${d}-${col.id}`]) { 
-                                dc.push(col.name); 
-                                tsc++; 
-                            } 
-                        });
-                        let n = w.notes && w.notes[`note-${d}`] ? w.notes[`note-${d}`] : '';
-                        if (dc.length > 0 || n.trim() !== '') {
-                            sh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dc.join(', ')} ${n ? '📝 ' + n : ''}</div>`;
-                        }
-                    }
-                    
-                    let hh = '';
-                    if (w.habitChecks) { 
-                        for (let d = 0; d < 7; d++) { 
-                            let dh = []; 
-                            habitColumns.forEach(col => { 
-                                if (w.habitChecks[`habit-${d}-${col.id}`]) dh.push(col.name); 
-                            }); 
-                            if (dh.length > 0) {
-                                hh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dh.join(', ')}</div>`; 
-                            } 
-                        } 
-                    }
-                    
-                    div.innerHTML = `<div class="history-header"><h4>Неделя от ${w.date}</h4><button class="btn-delete-small" onclick="deleteWeek(${i})">🗑️</button></div><div style="display:flex; gap:15px; flex-wrap:wrap;"><div style="flex:1; min-width:200px;"><b>🧴 Уход (${tsc})</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${sh || 'Нет данных'}</div></div><div style="flex:1; min-width:200px;"><b>🧠 Привычки</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${hh || 'Нет данных'}</div></div></div>`;
-                    list.appendChild(div);
-                }
-            }
-            if(modal) modal.style.display = "block";
-        } catch (error) {
-            console.error("Ошибка в openHistory:", error);
-            alert("Ошибка при открытии архива: " + error.message);
-        }
-    }
-
-    function deleteWeek(index) {
-        if(confirm("Удалить неделю?")) {
-            let hist = safeParse('weeklyHistory', []); hist.splice(index, 1); localStorage.setItem('weeklyHistory', JSON.stringify(hist));
-            openHistory(); updateSkinStats(); updateHabitsStats(); queueSync();
-        }
-    }
-    function closeHistory() { document.getElementById('historyModal').style.display = "none"; }
-    function clearHistory() { if(confirm("Удалить ВЕСЬ архив?")) { localStorage.removeItem('weeklyHistory'); openHistory(); updateSkinStats(); updateHabitsStats(); queueSync(); } }
-    
     window.onclick = function(event) { 
         if (event.target == document.getElementById('historyModal')) closeHistory(); 
         if (event.target == document.getElementById('settingsModal')) closeSettings(); 
@@ -3261,8 +3050,6 @@
             renderQuickTags();
             updateRecommendation();
             fetchWeatherByCity(savedCity);
-            fetchDailyProduct();
-            renderDailyAdvice();
         } catch(e) {
             console.error("Init error:", e);
             alert("Ошибка при загрузке данных. Проверьте консоль (F12).");
@@ -3316,204 +3103,6 @@
         } catch (e) { loading.textContent = '☁️ Ошибка'; }
     }
     function setCity() { fetchWeatherByCity(document.getElementById('city-input').value.trim()); }
-        
-    // --- БАЗА СОВЕТОВ ДЛЯ САЙТА ---
-    const siteTips = [
-        "Двойное очищение: вечером сначала гидрофильное масло, затем пенка.",
-        "Правило 20 минут: наносите активы на сухую кожу, ждите 20 минут до крема.",
-        "С 23:00 до 2:00 в коже активно вырабатывается коллаген. Спите в это время.",
-        "Меняйте наволочку минимум 2 раза в неделю, чтобы избежать акне.",
-        "Кожа вокруг глаз в 4 раза тоньше. Наносите крем безымянным пальцем.",
-        "На ночь наносите толстый слой бальзама для губ — утром они будут мягкими.",
-        "Сухой воздух обезвоживает кожу. Используйте увлажнитель в спальне.",
-        "Наносите на шею те же средства, что и на лицо, двигаясь снизу вверх.",
-        "Проветривайте комнату перед сном. Прохладный воздух (18-20°C) полезен для кожи.",
-        "Держите крем для рук на тумбочке и наносите перед сном.",
-        "Ультрафиолет проникает через облака и стекло. Наносите СПФ каждый день.",
-        "Наносите увлажняющий крем на слегка влажную после умывания кожу.",
-        "Никогда не выдавливайте прыщи руками — останутся рубцы и пятна.",
-        "Пейте достаточное количество воды — это влияет на упругость кожи изнутри.",
-        "Не забывайте про кожу вокруг глаз — она требует деликатного ухода.",
-        "Тонизирование помогает восстановить pH кожи после умывания.",
-        "Используйте отдельное полотенце для лица и меняйте его каждые 2-3 дня.",
-        "Не забывайте очищать кожу перед сном, даже если вы очень устали.",
-        "Скрабы с крупными частицами травмируют кожу, выбирайте энзимные пилинги.",
-        "Одежда из синтетики может вызывать раздражение на теле, выбирайте хлопок.",
-        "Умывайтесь теплой водой, слишком горячая или холодная вредит барьеру.",
-        "Не смешивайте сразу много активов (кислоты, ретинол, витамин С).",
-        "Проверяйте сроки годности косметики — просрочка вызывает аллергию.",
-        "Увлажняйте губы бальзамом перед выходом на улицу в холод.",
-        "Регулярно протирайте телефон салфетками — он часто касается лица.",
-        "Если кожа шелушится, добавьте сыворотку с гиалуроновой кислотой.",
-        "Наносите средства по массажным линиям, чтобы не растягивать кожу.",
-        "Употребление сладкого может провоцировать воспаления.",
-        "После бассейна смывайте хлорку и наносите увлажняющий крем.",
-        "Носите солнцезащитные очки — защищают кожу вокруг глаз от UV.",
-        "Иногда коже нужен отдых: откажитесь от активов на пару дней.",
-        "Спите на спине, чтобы не сминать кожу лицом в подушку.",
-        "Используйте патчи для глаз охлажденными для снятия отеков.",
-        "Старайтесь не трогать лицо руками в течение дня.",
-        "Очищайте кисти для макияжа каждую неделю.",
-        "Наносите СПФ за 15-20 минут до выхода на улицу.",
-        "Для жирной кожи выбирайте гели и легкие эмульсии, а не плотные кремы.",
-        "Сухая кожа любит плотные питательные кремы с церамидами.",
-        "Чувствительная кожа требует средств без отдушек и спирта.",
-        "Не забывайте про кожу за ушами и линию роста волос при умывании.",
-        "Используйте скрабы для тела 1-2 раза в неделю для гладкости.",
-        "Наносите крем на тело сразу после душа, пока кожа влажная.",
-        "Пейте зеленый чай — он богат антиоксидантами.",
-        "Включайте в рацион жирную рыбу (омега-3) для здоровья кожи.",
-        "Авокадо и орехи содержат полезные жиры для увлажнения изнутри.",
-        "Избегайте стресса — кортизол разрушает коллаген.",
-        "Занимайтесь спортом — это улучшает микроциркуляцию крови.",
-        "Не сушите кожу феном на горячем режиме.",
-        "Умывайтесь прохладной водой утром, чтобы взбодрить кожу.",
-        "Давайте коже дышать: не наносите макияж на ночь.",
-        "Снимайте макияж с глаз специальным средством, не трите кожу.",
-        "Используйте маски для лица 1-2 раза в неделю.",
-        "Глиняные маски отлично сужают поры и матируют.",
-        "Увлажняющие тканевые маски можно делать после самолета или перелета.",
-        "Не забывайте про уход за кожей шеи сзади.",
-        "Наносите бальзам на кутикулу, чтобы не было заусенцев.",
-        "Используйте скраб для губ, чтобы убрать шелушения.",
-        "Старайтесь не спать лицом в подушку, чтобы не было заломов.",
-        "Проверяйте состав средств на аллергены, если есть склонность.",
-        "Гиалуроновая кислота работает лучше во влажной среде.",
-        "Ниацинамид помогает выровнять тон кожи и сузить поры.",
-        "Ретинол вводите в уход постепенно, начиная с 1 раза в неделю.",
-        "Кислоты (AHA/BHA) лучше использовать вечером и не забывать про СПФ.",
-        "Витамин С лучше наносить утром под СПФ для защиты от свободных радикалов.",
-        "Никогда не используйте скраб на активные воспаления.",
-        "При использовании ретинола обязательно увлажняйте кожу.",
-        "Следите за реакцией кожи на новые средства — тестируйте на сгибе локтя.",
-        "Если кожа жирная, не бойтесь использовать масла (жожоба, виноградная косточка).",
-        "Пейте воду с лимоном утром для запуска метаболизма.",
-        "Употребление моркови полезно для цвета лица (бета-каротин).",
-        "Ограничьте кофеин и алкоголь, если кожа склонна к обезвоживанию.",
-        "Употребляйте ферментированные продукты для здоровья кишечника (влияет на кожу).",
-        "Не забывайте чистить зубы дважды в день — здоровье полости рта влияет на лицо.",
-        "Спите не менее 7-8 часов — недосып сразу отражается на лице.",
-        "Проверяйте уровень витамина D в крови.",
-        "Умывайтесь дважды в день (утром и вечером).",
-        "Используйте мицеллярную воду только для снятия макияжа, затем умывайтесь.",
-        "Не трите кожу полотенцем — промакивайте.",
-        "Используйте патчи под глаза во время завтрака.",
-        "Наносите крем для глаз по косточке вокруг глаза.",
-        "Старайтесь не улыбаться слишком часто, если беспокоят морщины (шутка).",
-        "Держите кожу лица подальше от горячего воздуха батареи зимой.",
-        "В жару пейте больше воды и используйте термальную воду.",
-        "По возможности избегайте соляриев и загара.",
-        "Для сухой кожи выбирайте масла для умывания.",
-        "Для комбинированной кожи используйте разные средства для Т-зоны и щек.",
-        "Если появилось раздражение, используйте средства с пантенолом.",
-        "Не игнорируйте шелушение — это признак нарушенного барьера.",
-        "Используйте тонер без спирта для увлажнения.",
-        "Наносите эссенцию или сыворотку на влажную кожу.",
-        "Запечатывайте влагу кремом или бальзамом.",
-        "Следите за чистотой расчесок и заколок для волос.",
-        "Мойте голову регулярно, чтобы себум не переходил на лицо.",
-        "Убирайте волосы на ночь, чтобы они не касались лица.",
-        "Используйте шелковую наволочку — она меньше травмирует кожу.",
-        "Проветривайте постельное белье на солнце.",
-        "Если нет времени на полный уход, умойтесь и нанесите крем.",
-        "Не забывайте про шею и зону декольте.",
-        "Любите себя и свою кожу, стресс уходит — кожа сияет!"
-    ];
-
-    // Функция для вывода совета дня (обновляется каждые 3 часа)
-    function renderDailyAdvice() {
-        const textEl = document.getElementById('advice-tip-text');
-        if (!textEl) return;
-
-        const now = new Date();
-        const todayStr = now.toISOString().split('T')[0];
-        const block = Math.floor(now.getHours() / 3); // Делим сутки на блоки по 3 часа
-        const cacheKey = 'daily_advice_' + todayStr + '_block' + block;
-
-        const cached = localStorage.getItem(cacheKey);
-
-        if (cached) {
-            textEl.innerHTML = cached;
-            return;
-        }
-
-        const randomTip = siteTips[Math.floor(Math.random() * siteTips.length)];
-        localStorage.setItem(cacheKey, randomTip);
-        textEl.innerHTML = randomTip;
-    }
-
-    // Функция для загрузки продукта дня (с привязкой ко времени суток и обновлением каждые 3 часа)
-    async function fetchDailyProduct() {
-        const container = document.getElementById('product-of-the-day');
-        const textEl = document.getElementById('product-tip-text');
-        const titleEl = document.getElementById('product-title');
-        if (!container || !textEl || !titleEl) return;
-
-        const now = new Date();
-        const hour = now.getHours();
-        const todayStr = now.toISOString().split('T')[0];
-        const block = Math.floor(hour / 3); // 3-часовой блок
-        
-        let categoryUrl = 'en:skincare';
-        let cacheKey = 'daily_product_day_' + todayStr + '_block' + block;
-        let titleText = '🧴 Продукт дня:';
-
-        // Определяем категорию по времени суток
-        if (hour >= 6 && hour < 12) {
-            categoryUrl = 'en:sunscreens,en:moisturizers';
-            cacheKey = 'daily_product_morning_' + todayStr + '_block' + block;
-            titleText = '☀️ Утренний продукт:';
-        } else if (hour >= 17 && hour < 23) {
-            categoryUrl = 'en:night-creams,en:face-masks';
-            cacheKey = 'daily_product_evening_' + todayStr + '_block' + block;
-            titleText = '🌙 Вечерний продукт:';
-        }
-
-        titleEl.textContent = titleText;
-
-        const cached = localStorage.getItem(cacheKey);
-        if (cached) {
-            displayProduct(JSON.parse(cached), textEl, container);
-            return;
-        }
-
-        try {
-            const url = `https://world.openbeautyfacts.org/api/v2/search?categories_tags=${categoryUrl}&fields=product_name,brands,ingredients_text&page_size=50`;
-            const response = await fetch(url);
-            const data = await response.json();
-
-            if (data.products && data.products.length > 0) {
-                let validProducts = data.products.filter(p => p.product_name);
-                if (validProducts.length === 0) {
-                    const fallbackRes = await fetch(`https://world.openbeautyfacts.org/api/v2/search?categories_tags=en:skincare&fields=product_name,brands,ingredients_text&page_size=50`);
-                    const fallbackData = await fallbackRes.json();
-                    validProducts = fallbackData.products.filter(p => p.product_name);
-                    if (validProducts.length === 0) return;
-                }
-
-                const randomProduct = validProducts[Math.floor(Math.random() * validProducts.length)];
-                localStorage.setItem(cacheKey, JSON.stringify(randomProduct));
-                displayProduct(randomProduct, textEl, container);
-            }
-        } catch (e) {
-            console.error("Ошибка загрузки продукта дня:", e);
-        }
-    }
-
-    function displayProduct(product, textEl, container) {
-        let html = `<b>${product.product_name}</b>`;
-        if (product.brands) html += ` от бренда <b>${product.brands}</b>`;
-        html += `.`;
-        
-        if (product.ingredients_text) {
-            let ing = product.ingredients_text.substring(0, 120).replace(/\n/g, ' ');
-            html += `<br><span style="font-size: 11px; opacity: 0.7; display: inline-block; margin-top: 4px;">Состав: ${ing}...</span>`;
-        }
-        
-        textEl.innerHTML = html;
-        container.style.display = 'flex'; // Убеждаемся, что display: flex, как в CSS
-    }
-    
 </script>
 </body>
 </html>
