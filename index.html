@@ -674,6 +674,16 @@
             .tag-tooltip { width: 100%; left: 0; transform: translateX(0); }
             .report-grid { grid-template-columns: 1fr; }
         }
+        .rec-today-item[data-task] { cursor:pointer; font-family:inherit; min-height:44px; }
+        .rec-today-item[data-task]:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+        @media (max-width:900px) {
+            .table-wrapper table, .product-table { min-width:0; }
+            .product-form { grid-template-columns:1fr; }
+            .modal-content { width:calc(100% - 24px); padding:20px; box-sizing:border-box; }
+            .table-wrapper tr { box-sizing:border-box; }
+            .checkbox-container { width:44px; height:44px; }
+            .checkmark { top:10px; left:10px; }
+        }
     </style>
 </head>
 <body>
@@ -715,7 +725,7 @@
             <div class="dropdown">
                 <button class="btn" onclick="toggleDropdown(event)">⚙️ Меню ▾</button>
                 <div class="dropdown-content" id="dataDropdown">
-                    <button class="dropdown-item" onclick="closeDropdownAndOpen(showWeeklyReport)"><span class="dropdown-title">🔄 Новая неделя</span><span class="dropdown-desc">Завершить и начать заново</span></button>
+                    <button class="dropdown-item" onclick="closeDropdownAndOpen(showWeeklyReport)"><span class="dropdown-title">📊 Итоги недели</span><span class="dropdown-desc">Посмотреть текущий прогресс</span></button>
                     <button class="dropdown-item" onclick="document.getElementById('dataDropdown').classList.remove('show'); openSettings();"><span class="dropdown-title">⚙️ Настройки</span><span class="dropdown-desc">Расписание</span></button>
                     <button class="dropdown-item" onclick="document.getElementById('dataDropdown').classList.remove('show'); openHistory();"><span class="dropdown-title">📜 Архив</span><span class="dropdown-desc">Прошлые недели</span></button>
                     <button class="dropdown-item" onclick="exportToPDF()"><span class="dropdown-title">📄 PDF</span><span class="dropdown-desc">Скачать отчет</span></button>
@@ -886,8 +896,8 @@
     <div class="modal-content" style="max-width: 500px;">
         <div class="report-card">
             <div class="report-score" id="report-score">0%</div>
-            <div class="report-title">Неделя завершена!</div>
-            <div class="report-subtitle">Отличная работа. Вот твои итоги:</div>
+            <div class="report-title">Итоги текущей недели</div>
+            <div class="report-subtitle">Выполненные задачи относительно недельного плана.</div>
             
             <div class="report-grid">
                 <div class="report-item">
@@ -903,8 +913,7 @@
             </div>
 
             <div style="display: flex; gap: 10px; justify-content: center;">
-                <button class="btn" onclick="closeWeeklyReport()">Отмена</button>
-                <button class="btn btn-primary" onclick="confirmNewWeek()" style="padding: 10px 20px;">Начать новую неделю</button>
+                <button class="btn btn-primary" onclick="closeWeeklyReport()" style="padding: 10px 20px;">Закрыть</button>
             </div>
         </div>
     </div>
@@ -1019,16 +1028,39 @@
         } catch(e) { return defaultVal; }
     }
 
-    function getTodayIndex() {
-        const now = new Date();
-        const mskTime = new Date(now.getTime() + (3 * 60 * 60 * 1000));
-        const day = mskTime.getUTCDay();
-        return day === 0 ? 6 : day - 1;
+    const DIARY_TZ = 'Europe/Moscow';
+    const WEEK_KEY = 'diaryWeekStart_v1';
+    function diaryDateInfo(now = new Date()) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: DIARY_TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', hourCycle: 'h23'
+        }).formatToParts(now);
+        const val = k => parts.find(p => p.type === k).value;
+        const date = `${val('year')}-${val('month')}-${val('day')}`;
+        const utc = new Date(date + 'T00:00:00Z');
+        const day = (utc.getUTCDay() + 6) % 7;
+        utc.setUTCDate(utc.getUTCDate() - day);
+        return { date, day, hour: Number(val('hour')), week: utc.toISOString().slice(0,10) };
+    }
+    function shiftDate(date, days) {
+        const d = new Date(date + 'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + days);
+        return d.toISOString().slice(0,10);
+    }
+    function formatDiaryDate(date) {
+        return new Date(date + 'T00:00:00Z').toLocaleDateString('ru-RU', {timeZone:'UTC'});
+    }
+    function getTodayIndex() { return diaryDateInfo().day; }
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
     let currentUser = null;
     let syncTimeout = null;
     let isCloudDataLoaded = false;
+    let cloudBaseline = null;
+    let cloudBaselineUid = null;
+    let syncInFlight = false;
     let auth = null;
     let db = null;
 
@@ -1046,6 +1078,9 @@
             db = firebase.firestore();
 
             auth.onAuthStateChanged(user => {
+                clearTimeout(syncTimeout);
+                isCloudDataLoaded = false;
+                cloudBaseline = null; cloudBaselineUid = null;
                 currentUser = user;
                 const authBtn = document.getElementById('auth-btn');
                 const userInfo = document.getElementById('user-info');
@@ -1116,74 +1151,89 @@
         }
 
         clearTimeout(syncTimeout);
+        const uid = currentUser.uid;
         syncTimeout = setTimeout(() => {
+            if (!currentUser || currentUser.uid !== uid || cloudBaselineUid !== uid || !isCloudDataLoaded) return;
+            if (syncInFlight) { queueSync(); return; }
             const data = {};
             for (let i = 0; i < localStorage.length; i++) {
                 const key = localStorage.key(i);
                 data[key] = localStorage.getItem(key);
             }
-            db.collection('users').doc(currentUser.uid).set({
-                diaryData: JSON.stringify(data),
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            const ref = db.collection('users').doc(uid);
+            const serialized = JSON.stringify(data);
+            const expected = cloudBaseline;
+            syncInFlight = true;
+            db.runTransaction(async tx => {
+                const remote = await tx.get(ref);
+                const actual = remote.exists ? (remote.data().diaryData ?? null) : null;
+                if (actual !== expected) throw new Error('SYNC_CONFLICT');
+                tx.set(ref, {diaryData: serialized, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge:true});
             }).then(() => {
+                if (!currentUser || currentUser.uid !== uid) return;
+                cloudBaseline = serialized;
                 if(syncIcon) {
                     syncIcon.textContent = '✅';
                     syncIcon.classList.remove('syncing');
                 }
             }).catch(err => {
+                if (!currentUser || currentUser.uid !== uid) return;
+                if (err.message === 'SYNC_CONFLICT') {
+                    isCloudDataLoaded = false;
+                    alert('Облачные данные изменились на другом устройстве. Локальные записи сохранены; выгрузите резервную копию перед повторным входом. Автоматическая перезапись остановлена.');
+                }
                 if(syncIcon) {
                     syncIcon.textContent = '❌';
                     syncIcon.classList.remove('syncing');
                 }
-            });
+            }).finally(() => { syncInFlight = false; });
         }, 2000);
     }
 
     function pullFromCloud(uid) {
-        if(!db) return;
-        
-        if (sessionStorage.getItem('sync_reloaded')) {
-            sessionStorage.removeItem('sync_reloaded');
-            isCloudDataLoaded = true;
-            queueSync();
-            return;
-        }
-
+        if (!db) return;
+        const syncIcon = document.getElementById('sync-icon');
         db.collection('users').doc(uid).get().then(doc => {
-            if (doc.exists && doc.data().diaryData) {
-                const cloudData = JSON.parse(doc.data().diaryData);
-                
-                let hasLocalData = false;
-                for (let i = 0; i < localStorage.length; i++) {
-                    const key = localStorage.key(i);
-                    if (key.startsWith('check-') || key.startsWith('habit-') || key.startsWith('note-') || key.startsWith('customSkin')) {
-                        hasLocalData = true;
-                        break;
-                    }
-                }
-
-                if (!hasLocalData) {
-                    let changed = false;
-                    for (let key in cloudData) {
-                        if (localStorage.getItem(key) !== cloudData[key]) {
-                            localStorage.setItem(key, cloudData[key]);
-                            changed = true;
-                        }
-                    }
-                    isCloudDataLoaded = true;
-                    if (changed) {
-                        sessionStorage.setItem('sync_reloaded', 'true');
-                        location.reload();
-                    }
-                } else {
-                    isCloudDataLoaded = true;
-                    queueSync();
-                }
-            } else {
-                isCloudDataLoaded = true;
-                queueSync();
+            if (!currentUser || currentUser.uid !== uid) return;
+            const raw = doc.exists ? (doc.data().diaryData ?? null) : null;
+            const cloudData = raw ? JSON.parse(raw) : null;
+            const accepted = sessionStorage.getItem('diaryAcceptedCloud_v1');
+            sessionStorage.removeItem('diaryAcceptedCloud_v1');
+            if (accepted === JSON.stringify([uid, raw])) {
+                cloudBaseline = raw; cloudBaselineUid = uid; isCloudDataLoaded = true; queueSync(); return;
             }
-        }).catch(err => { isCloudDataLoaded = true; });
+            const keyPattern = /^(check-|habit-|note-|weeklyHistory$|userSchedule$|userHabitSchedule$|customSkinColumns_v2$|customHabitColumns_v2$|userProducts$|quickTags$|diaryWeekStart_v1$|weekRolloverPending_v1$|weekRolloverRecovery_v1$|habit_perfect_)/;
+            const localKeys = Object.keys(localStorage).filter(k => keyPattern.test(k));
+            const localHasData = localKeys.some(k => k !== WEEK_KEY && !/^habit_perfect_|^weekRollover/.test(k));
+            if (cloudData) {
+                const relevant = new Set([...localKeys, ...Object.keys(cloudData).filter(k => keyPattern.test(k))]);
+                const different = [...relevant].some(k => k !== WEEK_KEY && !/^habit_perfect_|^weekRollover/.test(k) && localStorage.getItem(k) !== (cloudData[k] ?? null));
+                if (different && localHasData) {
+                    if (!confirm('Локальные и облачные записи различаются. ОК: сохранить локальный бэкап и загрузить облачную версию. Отмена: оставить локальные данные без синхронизации.')) {
+                        if (syncIcon) { syncIcon.textContent='⚠️'; syncIcon.title='Синхронизация остановлена: разные версии'; }
+                        return;
+                    }
+                    downloadBackup();
+                }
+                const weekDiff = cloudData[WEEK_KEY] && cloudData[WEEK_KEY] !== localStorage.getItem(WEEK_KEY);
+                if (different || weekDiff || !localHasData) {
+                    // Cloud is authoritative only after explicit consent, or on an empty device.
+                    localKeys.forEach(k => { if (!Object.hasOwn(cloudData,k)) localStorage.removeItem(k); });
+                    Object.entries(cloudData).forEach(([k,v]) => localStorage.setItem(k, v));
+                    // Legacy cloud records are not date-stamped; ensure migration next load.
+                    if (!cloudData[WEEK_KEY]) localStorage.removeItem(WEEK_KEY);
+                    sessionStorage.setItem('diaryAcceptedCloud_v1', JSON.stringify([uid, raw]));
+                    location.reload();
+                    return;
+                }
+            }
+            if (!cloudData && localHasData && !confirm('В этом аккаунте ещё нет дневника. Загрузить текущие локальные записи в этот аккаунт?')) return;
+            cloudBaseline = raw; cloudBaselineUid = uid; isCloudDataLoaded = true;
+            queueSync();
+        }).catch(err => {
+            console.error('Cloud load:',err); isCloudDataLoaded = false;
+            if (syncIcon) { syncIcon.textContent='❌'; syncIcon.title='Не удалось загрузить облачные данные'; }
+        });
     }
 
     function showAchievementToast(icon, title) {
@@ -1265,20 +1315,13 @@
     }
 
     function updateWeekDates() {
-        const today = new Date();
-        const mskTime = new Date(today.getTime() + (3 * 60 * 60 * 1000));
-        const dayOfWeek = mskTime.getUTCDay(); 
-        const diffToMonday = mskTime.getUTCDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); 
-        
-        const monday = new Date(mskTime.setUTCDate(diffToMonday));
-        const sunday = new Date(mskTime.setUTCDate(diffToMonday + 6));
-        
-        const text = `📅 Неделя: ${monday.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' })} — ${sunday.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
-        
-        const el1 = document.getElementById('weekDatesDisplay');
-        const el2 = document.getElementById('habitsWeekDatesDisplay');
-        if(el1) el1.textContent = text;
-        if(el2) el2.textContent = text;
+        const monday = diaryDateInfo().week;
+        const sunday = shiftDate(monday, 6);
+        const fmt = date => new Date(date + 'T00:00:00Z').toLocaleDateString('ru-RU', {day:'numeric', month:'short', timeZone:'UTC'});
+        const text = `📅 Неделя: ${fmt(monday)} — ${fmt(sunday)}`;
+        ['weekDatesDisplay','habitsWeekDatesDisplay'].forEach(id => {
+            const el = document.getElementById(id); if (el) el.textContent = text;
+        });
     }
 
     function saveTitle() {
@@ -1386,7 +1429,7 @@
                     <div class="empty-state">
                         <div class="empty-icon">📜</div>
                         <div class="empty-title">Архив пуст</div>
-                        <div class="empty-desc">Когда вы нажмете «Новая неделя», ваши текущие результаты сохранятся здесь.</div>
+                        <div class="empty-desc">Завершённые недели автоматически сохраняются здесь при следующем открытии дневника.</div>
                     </div>`; 
             } 
             else {
@@ -1396,14 +1439,14 @@
                     let sh = '', tsc = 0;
                     for (let d = 0; d < 7; d++) {
                         let dc = [];
-                        skinColumns.forEach(col => { if (w.skinChecks && w.skinChecks[`check-${d}-${col.id}`]) { dc.push(col.name); tsc++; } });
+                        (w.skinColumns || skinColumns).forEach(col => { if (w.skinChecks && [true,'true'].includes(w.skinChecks[`check-${d}-${col.id}`])) { dc.push(escapeHTML(col.name)); tsc++; } });
                         let n = w.notes && w.notes[`note-${d}`] ? w.notes[`note-${d}`] : '';
-                        if (dc.length > 0 || n.trim() !== '') sh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dc.join(', ')} ${n ? '📝 ' + n : ''}</div>`;
+                        if (dc.length > 0 || n.trim() !== '') sh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dc.join(', ')} ${n ? '📝 ' + escapeHTML(n) : ''}</div>`;
                     }
                     let hh = '';
-                    if (w.habitChecks) { for (let d = 0; d < 7; d++) { let dh = []; habitColumns.forEach(col => { if (w.habitChecks[`habit-${d}-${col.id}`]) dh.push(col.name); }); if (dh.length > 0) hh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dh.join(', ')}</div>`; } }
+                    if (w.habitChecks) { for (let d = 0; d < 7; d++) { let dh = []; (w.habitColumns || habitColumns).forEach(col => { if ([true,'true'].includes(w.habitChecks[`habit-${d}-${col.id}`])) dh.push(escapeHTML(col.name)); }); if (dh.length > 0) hh += `<div style="margin-bottom:6px; padding:6px; background:var(--bg); border-radius:6px;"><b>${daysOfWeek[d]}:</b> ${dh.join(', ')}</div>`; } }
                     
-                    div.innerHTML = `<div class="history-header"><h4>Неделя от ${w.date}</h4><button class="btn-delete-small" onclick="deleteWeek(${i})">🗑️</button></div><div style="display:flex; gap:15px; flex-wrap:wrap;"><div style="flex:1; min-width:200px;"><b>🧴 Уход (${tsc})</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${sh || 'Нет данных'}</div></div><div style="flex:1; min-width:200px;"><b>🧠 Привычки</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${hh || 'Нет данных'}</div></div></div>`;
+                    div.innerHTML = `<div class="history-header"><h4>Неделя от ${escapeHTML(w.date)}</h4><button class="btn-delete-small" onclick="deleteWeek(${i})">🗑️</button></div><div style="display:flex; gap:15px; flex-wrap:wrap;"><div style="flex:1; min-width:200px;"><b>🧴 Уход (${tsc})</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${sh || 'Нет данных'}</div></div><div style="flex:1; min-width:200px;"><b>🧠 Привычки</b><div style="margin-top:8px; max-height:150px; overflow-y:auto;">${hh || 'Нет данных'}</div></div></div>`;
                     list.appendChild(div);
                 }
             }
@@ -1685,7 +1728,7 @@
                 count++;
                 const isDone = localStorage.getItem(`check-${todayIdx}-${col.id}`) === 'true';
                 let cleanName = col.name.replace(/^\d+\.\s*/, '');
-                html += `<span class="rec-today-item ${isDone ? 'done' : ''}">${isDone ? '✅' : '⏳'} ${cleanName}</span>`;
+                html += `<button type="button" class="rec-today-item ${isDone ? 'done' : ''}" data-task="${escapeHTML(col.id)}" aria-pressed="${isDone}">${isDone ? '✅' : '⏳'} ${escapeHTML(cleanName)}</button>`;
             }
         });
 
@@ -1693,6 +1736,10 @@
             container.innerHTML = `<span class="rec-today-item" style="opacity:0.7; background:transparent; border:none; padding-left:0;">Сегодня по плану отдых. Наслаждайтесь! 🛋️</span>`;
         } else {
             container.innerHTML = html;
+            container.querySelectorAll('button[data-task]').forEach(button => button.addEventListener('click', () => {
+                const input = document.getElementById(`check-${todayIdx}-${button.dataset.task}`);
+                if (input) { input.checked = !input.checked; input.dispatchEvent(new Event('change', {bubbles:true})); }
+            }));
         }
     }
 
@@ -1702,8 +1749,9 @@
         if (!recText) return;
 
         const now = new Date();
-        const todayStr = now.toISOString().split('T')[0];
-        const block = Math.floor(now.getHours() / 3);
+        const dateInfo = diaryDateInfo(now);
+        const todayStr = dateInfo.date;
+        const block = Math.floor(dateInfo.hour / 3);
         const cacheKey = 'daily_advice_' + todayStr + '_block' + block;
         
         let advice = localStorage.getItem(cacheKey);
@@ -1718,7 +1766,7 @@
                     Совет по уходу
                 </div>
                 <div style="font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.5; margin-bottom: 10px;">
-                    ${advice}
+                    ${escapeHTML(advice)}
                 </div>
                 <div style="display: inline-block; background: rgba(124, 154, 136, 0.1); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--primary); width: fit-content;">
                     ☀️ Обновляйте СПФ, если вы на улице.
@@ -1738,14 +1786,14 @@
         const recText = document.getElementById('habits-rec-text');
         const recIcon = document.getElementById('habits-rec-icon');
         if (!recText) return;
-        const hour = new Date().getHours();
+        const hour = diaryDateInfo().hour;
         let msg = "", icon = "💡";
 
         if (pendingNames.length === 0) { 
             msg = "Ура! Все привычки на сегодня выполнены. Так держать! 🎉"; 
             icon = "🏆"; 
         } else {
-            let listText = pendingNames.map(n => `<b>${n}</b>`).join(', ');
+            let listText = pendingNames.map(n => `<b>${escapeHTML(n)}</b>`).join(', ');
             if (hour >= 6 && hour < 12) { icon = "🌅"; msg = `Доброе утро! По плану осталось выполнить: ${listText}.`; }
             else if (hour >= 12 && hour < 17) { icon = "☀️"; msg = `День в разгаре. Не забудьте про: ${listText}.`; }
             else if (hour >= 17 && hour < 23) { icon = "🌙"; msg = `Вечер. По плану осталось выполнить: ${listText}.`; }
@@ -1774,11 +1822,11 @@
     ];
 
     let skinColumns = safeParse('customSkinColumns_v2', defaultSkinColumns);
-    if (!Array.isArray(skinColumns) || skinColumns.length === 0) skinColumns = defaultSkinColumns;
+    if (!Array.isArray(skinColumns)) skinColumns = defaultSkinColumns;
     skinColumns.forEach(c => { if(!c.type || ['morning', 'evening', 'body'].indexOf(c.type) === -1) c.type = 'evening'; });
 
     let habitColumns = safeParse('customHabitColumns_v2', defaultHabitColumns);
-    if (!Array.isArray(habitColumns) || habitColumns.length === 0) habitColumns = defaultHabitColumns;
+    if (!Array.isArray(habitColumns)) habitColumns = defaultHabitColumns;
 
     const defaultSkinSettings = { spf: [1, 1, 1, 1, 1, 0, 0], micellar: [1, 1, 1, 1, 1, 0, 0], cleanser: [1, 0, 1, 0, 1, 0, 0], efizel: [1, 0, 1, 0, 1, 0, 1], moisturizer: [1, 0, 1, 0, 1, 0, 1], bodyGel: [1, 0, 1, 0, 1, 0, 0] };
     const defaultHabitSettings = { english: [1, 1, 1, 1, 1, 1, 1], reading: [1, 1, 1, 1, 1, 1, 1], workout: [1, 0, 1, 0, 1, 0, 0], no_sugar: [1, 1, 1, 1, 1, 1, 1], morning_routine: [1, 1, 1, 1, 1, 1, 1] };
@@ -1793,6 +1841,7 @@
 
     let currentHabitSettings = safeParse('userHabitSchedule', defaultHabitSettings);
     if (typeof currentHabitSettings !== 'object' || currentHabitSettings === null) currentHabitSettings = defaultHabitSettings;
+    habitColumns.forEach(c => { if (!Array.isArray(currentHabitSettings[c.id]) || currentHabitSettings[c.id].length !== 7) currentHabitSettings[c.id] = [1,1,1,1,1,1,1]; });
 
     let skinWeekSchedule = [];
     let barChartInstance = null, dailyChartInstance = null, lineChartInstance = null;
@@ -1833,7 +1882,7 @@
                     timerBtn = `<br><button id="global-timer-btn" class="timer-btn" onclick="toggleTimer()">⏱️ Таймер</button>`;
                 }
                 
-                html += `<th class="${cls}"><div class="th-title" data-tooltip="${tooltipText}">${name}</div>${timerBtn}</th>`;
+                html += `<th class="${cls}"><div class="th-title" data-tooltip="${escapeHTML(tooltipText)}">${escapeHTML(name)}</div>${timerBtn}</th>`;
             });
             html += `</tr>`;
             theadSkin.innerHTML = html;
@@ -1843,7 +1892,7 @@
         let theadHabits = document.getElementById('habitsTableHead');
         if (theadHabits) {
             let hHtml = `<tr><th>День</th>`;
-            habitColumns.forEach(col => { hHtml += `<th class="habit-col">${col.name}</th>`; });
+            habitColumns.forEach(col => { hHtml += `<th class="habit-col">${escapeHTML(col.name)}</th>`; });
             hHtml += `</tr>`;
             theadHabits.innerHTML = hHtml;
         }
@@ -1904,12 +1953,10 @@
             noteInput.addEventListener('focus', () => { lastFocusedNoteInput = noteInput; });
             noteInput.addEventListener('input', (e) => { 
                 autoResize(e.target); 
+                localStorage.setItem(e.target.id, e.target.value);
+                queueSync();
                 clearTimeout(noteSaveTimeout);
-                noteSaveTimeout = setTimeout(() => {
-                    localStorage.setItem(e.target.id, e.target.value); 
-                    updateSkinStats(); 
-                    queueSync(); 
-                }, 800); 
+                noteSaveTimeout = setTimeout(() => updateSkinStats(), 800); 
             });
             
             tdNotes.appendChild(noteInput); tr.appendChild(tdNotes); tbody.appendChild(tr);
@@ -1919,85 +1966,107 @@
         updateSkinStats();
     }
 
-    function computeBestSkinStreak() {
-        let bestStreak = 0, currentStreak = 0;
-        function getDayExpected(dayIndex) {
-            let exp = 0;
-            skinColumns.forEach(col => { let arr = currentSkinSettings[col.id]; if (Array.isArray(arr) && arr[dayIndex] === 1) exp++; });
-            return exp;
+    function snapshotWeek(weekStart) {
+        const record = {weekStart, date: formatDiaryDate(weekStart), skinChecks:{}, habitChecks:{}, notes:{},
+            skinColumns: JSON.parse(JSON.stringify(skinColumns)), habitColumns: JSON.parse(JSON.stringify(habitColumns)),
+            skinSchedule: JSON.parse(JSON.stringify(currentSkinSettings)), habitSchedule: JSON.parse(JSON.stringify(currentHabitSettings))};
+        for (let i=0; i<localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (/^check-[0-6]-/.test(key)) record.skinChecks[key] = localStorage.getItem(key) === 'true';
+            else if (/^habit-[0-6]-/.test(key)) record.habitChecks[key] = localStorage.getItem(key) === 'true';
+            else if (/^note-[0-6]$/.test(key)) record.notes[key] = localStorage.getItem(key);
         }
-        let history = safeParse('weeklyHistory', []);
-        if (!Array.isArray(history)) history = [];
-        history.forEach(week => {
-            const checks = week.skinChecks || {};
-            for (let i = 0; i < 7; i++) {
-                const dayExpected = getDayExpected(i);
-                if (dayExpected === 0) continue;
-                let dayChecked = 0;
-                skinColumns.forEach(col => { 
-                    let arr = currentSkinSettings[col.id];
-                    if (Array.isArray(arr) && arr[i] === 1 && checks[`check-${i}-${col.id}`]) dayChecked++; 
-                });
-                if (dayChecked >= dayExpected) { currentStreak++; if (currentStreak > bestStreak) bestStreak = currentStreak; } 
-                else currentStreak = 0;
-            }
-        });
-        for (let i = 0; i < 7; i++) {
-            const dayExpected = getDayExpected(i);
-            if (dayExpected === 0) continue;
-            let dayChecked = 0;
-            skinColumns.forEach(col => { 
-                let arr = currentSkinSettings[col.id];
-                if (Array.isArray(arr) && arr[i] === 1) {
-                    const input = document.getElementById(`check-${i}-${col.id}`); 
-                    if (input && input.checked) dayChecked++; 
-                }
-            });
-            if (dayChecked >= dayExpected) { currentStreak++; if (currentStreak > bestStreak) bestStreak = currentStreak; } 
-            else currentStreak = 0;
-        }
-        return bestStreak;
+        record.skinPercent = weekPercent(record, 'skin');
+        record.habitPercent = weekPercent(record, 'habit');
+        return record;
     }
+    function dayCounts(record, kind, day) {
+        const columns = kind === 'skin' ? (record.skinColumns || skinColumns) : (record.habitColumns || habitColumns);
+        const schedule = kind === 'skin' ? (record.skinSchedule || currentSkinSettings) : (record.habitSchedule || currentHabitSettings);
+        const checks = kind === 'skin' ? (record.skinChecks || {}) : (record.habitChecks || {});
+        const prefix = kind === 'skin' ? 'check' : 'habit';
+        let planned=0, done=0;
+        for (const col of columns) {
+            if (schedule[col.id]?.[day] !== 1) continue;
+            planned++;
+            const value = checks[`${prefix}-${day}-${col.id}`];
+            if (value === true || value === 'true') done++;
+        }
+        return {planned, done};
+    }
+    function weekPercent(record, kind) {
+        let planned=0, done=0;
+        for (let day=0; day<7; day++) { const d=dayCounts(record,kind,day); planned+=d.planned; done+=d.done; }
+        return planned ? Math.round(done/planned*100) : null;
+    }
+    function getHistory() {
+        const history = safeParse('weeklyHistory', []);
+        return Array.isArray(history) ? history : [];
+    }
+    function ensureCurrentWeek(now = new Date()) {
+        const {week} = diaryDateInfo(now);
+        const previous = localStorage.getItem(WEEK_KEY);
+        // Legacy keys have no calendar date: keep them as the current week on first launch.
+        if (!previous) { localStorage.setItem(WEEK_KEY, week); return false; }
+        if (previous === week) return false;
+        // Never clear a future/invalid week, e.g. after changing the system clock.
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(previous) || !Number.isFinite(Date.parse(previous)) || previous > week) {
+            throw new Error('Дата сохранённой недели некорректна. Записи не удалены.');
+        }
+        const rawHistory = localStorage.getItem('weeklyHistory');
+        const history = rawHistory === null ? [] : JSON.parse(rawHistory);
+        if (!Array.isArray(history)) throw new Error('Архив повреждён. Записи не удалены.');
+        // Save before clearing, retain a recovery snapshot until next successful rollover.
+        const record = snapshotWeek(previous);
+        localStorage.setItem('weekRolloverRecovery_v1', JSON.stringify(record));
+        const existing = history.findIndex(w => w.weekStart === previous);
+        if (existing < 0) history.push(record);
+        else {
+            const old = history[existing];
+            const merged = {...old, ...record, skinChecks:{...old.skinChecks,...record.skinChecks}, habitChecks:{...old.habitChecks,...record.habitChecks}, notes:{...old.notes,...record.notes}};
+            merged.skinPercent = weekPercent(merged,'skin');
+            merged.habitPercent = weekPercent(merged,'habit');
+            history[existing] = merged;
+        }
+        localStorage.setItem('weeklyHistory', JSON.stringify(history));
+        const keys = Object.keys(localStorage).filter(k => /^(check|habit)-[0-6]-|^note-[0-6]$|^habit_perfect_[0-6]$/.test(k));
+        // Journal allows recovery if the tab closes during the reset.
+        localStorage.setItem('weekRolloverPending_v1', week);
+        keys.forEach(k => localStorage.removeItem(k));
+        localStorage.setItem(WEEK_KEY, week);
+        localStorage.removeItem('weekRolloverPending_v1');
+        return true;
+    }
+    function recoverRollover() {
+        const next = localStorage.getItem('weekRolloverPending_v1');
+        if (!next) return;
+        if (localStorage.getItem(WEEK_KEY) !== next) {
+            Object.keys(localStorage).filter(k => /^(check|habit)-[0-6]-|^note-[0-6]$|^habit_perfect_[0-6]$/.test(k)).forEach(k => localStorage.removeItem(k));
+            localStorage.setItem(WEEK_KEY, next);
+        }
+        localStorage.removeItem('weekRolloverPending_v1');
+    }
+    function streakStats(kind, now = new Date()) {
+        let current=0, best=0, perfect=0, previousWeek=null;
+        const today = diaryDateInfo(now);
+        const records = [...getHistory(), snapshotWeek(today.week)];
+        for (let index=0; index<records.length; index++) {
+            const record = records[index];
+            const live = index === records.length-1;
+            if (record.weekStart && previousWeek && shiftDate(previousWeek,7) !== record.weekStart) current=0;
+            for (let day=0; day<=(live ? today.day : 6); day++) {
+                const {planned,done}=dayCounts(record,kind,day);
+                if (!planned) continue;
+                if (done===planned) { current++; perfect++; best=Math.max(best,current); }
+                else if (!(live && day===today.day)) current=0;
+            }
+            previousWeek = record.weekStart || null;
+        }
+        return {current,best,perfect};
+    }
+    function computeBestSkinStreak() { return streakStats('skin').best; }
 
-    function computeBestHabitStreak() {
-        let bestStreak = 0, currentStreak = 0;
-        function getDayExpected(dayIndex) {
-            let exp = 0;
-            habitColumns.forEach(col => { let arr = currentHabitSettings[col.id]; if (Array.isArray(arr) && arr[dayIndex] === 1) exp++; });
-            return exp;
-        }
-        let history = safeParse('weeklyHistory', []);
-        if (!Array.isArray(history)) history = [];
-        history.forEach(week => {
-            if (!week.habitChecks) return;
-            for (let i = 0; i < 7; i++) {
-                const dayExpected = getDayExpected(i);
-                if (dayExpected === 0) continue;
-                let dayChecked = 0;
-                habitColumns.forEach(col => { 
-                    let arr = currentHabitSettings[col.id];
-                    if (Array.isArray(arr) && arr[i] === 1 && week.habitChecks[`habit-${i}-${col.id}`]) dayChecked++; 
-                });
-                if (dayChecked >= dayExpected) { currentStreak++; if (currentStreak > bestStreak) bestStreak = currentStreak; } 
-                else currentStreak = 0;
-            }
-        });
-        for (let i = 0; i < 7; i++) {
-            const dayExpected = getDayExpected(i);
-            if (dayExpected === 0) continue;
-            let dayChecked = 0;
-            habitColumns.forEach(col => { 
-                let arr = currentHabitSettings[col.id];
-                if (Array.isArray(arr) && arr[i] === 1) {
-                    const input = document.getElementById(`habit-${i}-${col.id}`); 
-                    if (input && input.checked) dayChecked++; 
-                }
-            });
-            if (dayChecked >= dayExpected) { currentStreak++; if (currentStreak > bestStreak) bestStreak = currentStreak; } 
-            else currentStreak = 0;
-        }
-        return bestStreak;
-    }
+    function computeBestHabitStreak() { return streakStats('habit').best; }
 
     function switchStat(type, period) {
         const valEl = document.getElementById(type === 'skin' ? 'progressValue' : 'habitsProgressValue');
@@ -2044,7 +2113,7 @@
                 const input = document.getElementById(`check-${dayIndex}-${col.id}`); 
                 if(!input) return;
 
-                if (input.checked) { 
+                if (input.checked && dayData.expected[colIndex] === 1) { 
                     totalChecked++; barData[colIndex]++; dailyData[dayIndex]++; 
                     procDetails[colIndex].push(daysOfWeek[dayIndex]);
                     dayDetails[dayIndex].push(col.name);
@@ -2074,7 +2143,7 @@
                     if (isPerfect) {
                         runningStreak++;
                         streakCell.innerHTML = `<span class="streak-badge">🔥 ${runningStreak}</span>`;
-                        perfectDaysCount++;
+                        if (dayIndex <= todayIdx) perfectDaysCount++;
                         if(tr) tr.classList.add('perfect-row');
                         if (!previousPerfectDays.has(dayIndex) && changedDayIndex === dayIndex) triggerCelebration(dayIndex);
                         previousPerfectDays.add(dayIndex);
@@ -2105,23 +2174,7 @@
         
         if(document.getElementById('streakValue')) document.getElementById('streakValue').textContent = `${perfectDaysCount} 🔥`;
         
-        let history = safeParse('weeklyHistory', []);
-        let globalPerfect = perfectDaysCount;
-        if (Array.isArray(history)) {
-            history.forEach(week => {
-                let checks = week.skinChecks || {};
-                for(let i=0; i<7; i++) {
-                    let exp = 0;
-                    skinColumns.forEach(c => { if(currentSkinSettings[c.id] && currentSkinSettings[c.id][i] === 1) exp++; });
-                    if(exp === 0) continue;
-                    let chk = 0; 
-                    skinColumns.forEach(c => { 
-                        if(currentSkinSettings[c.id] && currentSkinSettings[c.id][i] === 1 && checks[`check-${i}-${c.id}`]) chk++; 
-                    });
-                    if(chk >= exp) globalPerfect++;
-                }
-            });
-        }
+        const globalPerfect = streakStats('skin').perfect;
         if(document.getElementById('globalStreakValue')) document.getElementById('globalStreakValue').textContent = `${globalPerfect} 🏆`;
         
         const best = computeBestSkinStreak();
@@ -2302,9 +2355,7 @@
         let labels = [], data = [];
         if(Array.isArray(history)) {
             history.slice(-7).forEach(w => { 
-                let c = 0; let chks = w.skinChecks || {};
-                for (let k in chks) if(chks[k]) c++; 
-                labels.push(w.date); data.push(totalExp > 0 ? Math.round((c / totalExp) * 100) : 0); 
+                labels.push(w.date); data.push(weekPercent(w, 'skin')); 
             });
         }
         labels.push('Сейчас'); data.push(progress);
@@ -2388,12 +2439,12 @@
                 const input = document.getElementById(`habit-${dayIndex}-${col.id}`); 
                 if (!input) return;
 
-                if (input.checked) { 
-                    totalChecked++; barData[colIndex]++; dailyData[dayIndex]++; 
+                if(!Array.isArray(currentHabitSettings[col.id]) || currentHabitSettings[col.id].length !== 7) currentHabitSettings[col.id] = [1,1,1,1,1,1,1];
+                if (input.checked && currentHabitSettings[col.id][dayIndex] === 1) {
+                    totalChecked++; barData[colIndex]++; dailyData[dayIndex]++;
                     procDetails[colIndex].push(daysOfWeek[dayIndex]);
                     dayDetails[dayIndex].push(col.name);
                 }
-                if(!Array.isArray(currentHabitSettings[col.id]) || currentHabitSettings[col.id].length !== 7) currentHabitSettings[col.id] = [1,1,1,1,1,1,1];
                 
                 if (currentHabitSettings[col.id][dayIndex] === 1) { 
                     totalExp++; dayExpected++; 
@@ -2426,10 +2477,7 @@
             }
         });
 
-        for (let i = todayIdx; i >= 0; i--) {
-            if (localStorage.getItem(`habit_perfect_${i}`) === 'true') currentStreak++;
-            else break;
-        }
+        currentStreak = streakStats('habit').current;
 
         const best = computeBestHabitStreak();
         if(document.getElementById('habitBestStreak')) document.getElementById('habitBestStreak').textContent = `${best} 🏅`;
@@ -2586,7 +2634,7 @@
         let history = safeParse('weeklyHistory', []); 
         let labels = [], data = [];
         if(Array.isArray(history)) {
-            history.slice(-7).forEach(w => { labels.push(w.date); data.push(w.habitPercent || 0); });
+            history.slice(-7).forEach(w => { labels.push(w.date); data.push(weekPercent(w, 'habit')); });
         }
         labels.push('Сейчас'); data.push(progress);
 
@@ -2973,7 +3021,7 @@
         const formatStat = (item) => {
             if (!item) return 'Нет данных';
             let icon = item.type === 'skin' ? '🧴' : '🧠';
-            return `${icon} <b>${item.name}</b><br>${item.completed}/${item.planned} дней`;
+            return `${icon} <b>${escapeHTML(item.name)}</b><br>${item.completed}/${item.planned} дней`;
         };
 
         document.getElementById('report-score').textContent = `${overallPct}%`;
@@ -2986,22 +3034,8 @@
             confetti({ particleCount: 200, spread: 120, origin: { y: 0.3 }, colors: ['#7C9A88', '#A3B18A', '#F2CC8F', '#E07A5F'] });
         }
 
-        pendingWeekData = { date: new Date().toLocaleDateString('ru-RU'), skinChecks: {}, notes: {}, habitChecks: {}, habitPercent: 0 };
-        
-        skinColumns.forEach(col => { daysOfWeek.forEach((_, day) => { pendingWeekData.skinChecks[`check-${day}-${col.id}`] = document.getElementById(`check-${day}-${col.id}`).checked; }); });
-        daysOfWeek.forEach((_, day) => { pendingWeekData.notes[`note-${day}`] = document.getElementById(`note-${day}`).value; });
-        
-        let c = 0, e = 0;
-        habitColumns.forEach(col => {
-            daysOfWeek.forEach((_, day) => {
-                const chk = document.getElementById(`habit-${day}-${col.id}`).checked;
-                pendingWeekData.habitChecks[`habit-${day}-${col.id}`] = chk;
-                if(chk) c++;
-                if((currentHabitSettings[col.id] || [])[day] === 1) e++;
-            });
-        });
-        pendingWeekData.habitPercent = e > 0 ? Math.round((c / e) * 100) : 0;
-        if(pendingWeekData.habitPercent === 100) unlockAchievement('perfect_week');
+        const record = snapshotWeek(diaryDateInfo().week);
+        if (record.habitPercent === 100) unlockAchievement('perfect_week');
     }
 
     function closeWeeklyReport() {
@@ -3009,22 +3043,7 @@
         pendingWeekData = null;
     }
 
-    function confirmNewWeek() {
-        if(!pendingWeekData) return;
-        
-        downloadBackup();
-        let hist = safeParse('weeklyHistory', []); 
-        hist.push(pendingWeekData); 
-        localStorage.setItem('weeklyHistory', JSON.stringify(hist));
-        
-        skinColumns.forEach(col => { daysOfWeek.forEach((_, day) => { localStorage.removeItem(`check-${day}-${col.id}`); document.getElementById(`check-${day}-${col.id}`).checked = false; }); });
-        daysOfWeek.forEach((_, day) => { localStorage.removeItem(`note-${day}`); document.getElementById(`note-${day}`).value = ""; });
-        habitColumns.forEach(col => { daysOfWeek.forEach((_, day) => { localStorage.removeItem(`habit-${day}-${col.id}`); localStorage.removeItem(`habit_perfect_${day}`); document.getElementById(`habit-${day}-${col.id}`).checked = false; }); });
-        
-        updateSkinStats(); updateHabitsStats(); 
-        closeWeeklyReport();
-        queueSync();
-    }
+    function confirmNewWeek() { closeWeeklyReport(); }
 
     window.onclick = function(event) { 
         if (event.target == document.getElementById('historyModal')) closeHistory(); 
@@ -3045,9 +3064,25 @@
             const savedCity = localStorage.getItem('userCity') || 'Казань'; 
             document.getElementById('city-input').value = savedCity; 
 
+            recoverRollover();
+            ensureCurrentWeek();
             updateWeekDates();
             renderSkinTable();
             renderHabitsTable();
+            let renderedDate = diaryDateInfo().date;
+            function refreshCalendar() {
+                try {
+                    const date = diaryDateInfo().date;
+                    if (date === renderedDate) return;
+                    ensureCurrentWeek();
+                    renderedDate = date;
+                    updateWeekDates(); renderSkinTable(); renderHabitsTable();
+                    queueSync();
+                } catch (error) { console.error('Calendar refresh:', error); }
+            }
+            window.addEventListener('focus', refreshCalendar);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCalendar(); });
+            setInterval(refreshCalendar, 30000);
             renderQuickTags();
             updateRecommendation();
             fetchWeatherByCity(savedCity);
