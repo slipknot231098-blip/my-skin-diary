@@ -940,13 +940,267 @@
 
 /* Update 08 — bounded backup history and diagnostics, reduced motion */
 .u8-details{margin-bottom:12px;min-width:0}.u8-details summary{cursor:pointer;font-weight:700;color:var(--primary);padding:4px 0}.u8-details p{overflow-wrap:anywhere}.u8-entry{border-top:1px solid var(--border);padding:12px 0;min-width:0;overflow-wrap:anywhere}.u8-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.u8-actions button{white-space:normal;max-width:100%;min-width:0}.u8-preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.u8-preview-grid>div{background:var(--bg);border-radius:8px;padding:10px;overflow-wrap:anywhere}.u8-details button{max-width:100%;white-space:normal}#u8-restore-modal .modal-content{box-sizing:border-box;max-height:90vh;overflow:auto}#u8-restore-modal .close-btn{border:0;background:transparent}#u8-log-list{max-height:320px;overflow:auto}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}} 
+/* Update 08.1 — cohesive interface system; presentation only. */
+:root {
+  --ux-radius:20px; --ux-space:clamp(14px,1.8vw,24px);
+  --bg:#f4f6f5; --card-bg:#fff; --text:#202e2a; --text-muted:#536660;
+  --border-color:#dbe4df; --hover-bg:#f0f5f2; --checkbox-bg:#f4f7f5; --checkbox-border:#a4b8ac;
+  --shadow:0 2px 6px rgba(27,54,39,.035); --shadow-hover:0 5px 16px rgba(27,54,39,.075);
+  --ux-inset:rgba(72,101,85,.045);
+}
+body.dark-mode {
+  --bg:#171e29; --card-bg:#232e3b; --text:#eaf0f4; --text-muted:#b4c0cf;
+  --border-color:#384658; --hover-bg:#2e3b4b; --checkbox-bg:#283747; --checkbox-border:#8192a5;
+  --shadow:0 2px 6px rgba(0,0,0,.12); --shadow-hover:0 5px 16px rgba(0,0,0,.2);
+  --ux-inset:rgba(255,255,255,.035); color-scheme:dark;
+}
+*, *::before, *::after {box-sizing:border-box}
+body {font-size:14px;line-height:1.55; padding:24px; font-feature-settings:'tnum' 1;}
+button,input,textarea,select {font-family:inherit; font-size:inherit; line-height:1.4;}
+button {touch-action:manipulation;}
+button:disabled {cursor:not-allowed;}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible {outline:2px solid var(--action);outline-offset:3px;}
+.container {max-width:1440px;min-width:0;}
+/* Navigation and stable, optically centered top bar. */
+.app-nav {gap:5px;}
+.app-brand {text-align:center; padding:18px 4px 24px; letter-spacing:-.7px;line-height:1.3;}
+.app-brand small {margin-top:7px;}
+.app-brand .u5-brand-mark {margin-right:5px; width:30px;height:30px;}
+.app-version {text-align:center;font-size:11px;}
+.app-nav button {padding:12px 14px;min-height:48px;line-height:1.25;position:relative;}
+.app-nav button[aria-current="page"] {box-shadow:inset 3px 0 0 var(--action);font-weight:700;}
+.topbar {padding:12px 16px; border-radius:var(--ux-radius); min-height:64px;box-shadow:none;}
+.topbar .weather-widget {gap:6px;max-width:100%;}
+.weather-pill {min-height:36px;height:auto;justify-content:center;box-shadow:none;padding:6px 10px;}
+.weather-pill input {min-width:60px;width:86px;}
+.topbar .auth-info-pill {padding:3px 6px 3px 9px;}
+#sync-icon {font-size:11px;}
+.btn-logout-icon {min-width:36px;min-height:36px;}
+/* Center titles, not prose or data tables. */
+.u2-page-head {text-align:center;margin:26px auto 24px;padding:3px 0;max-width:850px;}
+.u2-page-head h1 {font-size:clamp(28px,3.2vw,40px);line-height:1.14;letter-spacing:-1.35px;margin:6px 0 8px;}
+.u2-eyebrow {font-size:11px;letter-spacing:1.15px;line-height:1.4;}
+.u2-sub {font-size:13px;line-height:1.5;}
+.u2-card,.toolbar-panel,.analytics-section,.stat-main-card,.stat-mini-card,.table-wrapper,.hero-widget {border-radius:var(--ux-radius);box-shadow:var(--shadow);}
+.u2-card {padding:var(--ux-space);}
+.u2-card h2,.u3-title,.u5-panel h2 {font-size:18px;line-height:1.3;letter-spacing:-.35px;font-weight:700;}
+.u2-card h2 {margin-top:0;}
+.u3-title,.u3-subtitle,.u5-panel h2,.u5-menu-group>h2,#u2-today .u6-skin>h2,#u2-today .u6-skin>p,#u2-today [data-u6-widget="insights"]>h2,.u4-expenses>h3,.u4-expenses>p {text-align:center;}
+.u3-subtitle {font-size:13px;line-height:1.55;}
+/* One button system: centered labels and calm focus / hover. */
+.btn,.tab-btn,.tag-btn,.btn-manage-tags,.stat-toggle-btn,.chart-tab-btn,.u3-segment button,.u4-tabs button {justify-content:center;align-items:center;text-align:center;line-height:1.35;}
+.btn {min-height:40px;padding:9px 14px;border:1px solid var(--border-color);border-radius:11px;white-space:normal;overflow-wrap:anywhere;box-shadow:none;transition:background-color .16s,color .16s,border-color .16s;}
+.btn:hover,.stat-mini-card:hover,.tag-btn:hover {transform:none;}
+.btn-primary {border-color:transparent;background:var(--action);color:var(--action-text);}
+.btn-primary:hover {background:var(--action);color:var(--action-text);box-shadow:none;filter:brightness(.94);}
+.btn-danger {border-color:transparent;}
+.btn-auth {background:var(--primary-light);color:var(--action);border-color:var(--border-color);}
+.btn-auth:hover {background:var(--action);color:var(--action-text);}
+.tab-btn {min-height:44px;white-space:normal;}
+.tab-btn.active {box-shadow:none;}
+.form-input,textarea.notes-input {border-radius:11px;min-height:42px;padding:10px 12px;color:var(--text);background:var(--bg);border-color:var(--checkbox-border);}
+.form-input::placeholder,textarea::placeholder {color:var(--text-muted);opacity:.85;}
+/* Dashboard: centered tip and balanced metrics, cards retain natural height. */
+#u2-today > .u2-tip {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:18px var(--ux-space);margin-bottom:18px;border-color:transparent;}
+#u2-today > .u2-tip .u2-group-icon {height:30px;width:30px;background:transparent;}
+#u2-today > .u2-tip > div:last-child {width:100%;max-width:740px;}
+#u2-today > .u2-tip h3 {font-size:15px;}
+#u2-today > .u2-tip p {max-width:70ch;margin:0 auto;}
+#u2-today .u6-favorite {min-height:36px;padding:7px 12px;margin:10px auto 0;}
+.u2-overview {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;}
+.u2-progress {justify-content:center;gap:clamp(16px,3vw,40px);text-align:center;}
+.u2-progress>div {min-width:0;}
+.u2-progress strong {font-variant-numeric:tabular-nums;font-size:clamp(30px,4vw,48px);line-height:1.16;}
+.u2-ring {width:116px;}
+.u2-mini {align-items:center;text-align:center;justify-content:center;}
+.u2-mini strong {font-variant-numeric:tabular-nums;font-size:32px;line-height:1.1;}
+.u2-mini small {max-width:22ch;}
+.u2-section-head {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:20px 0 14px;}
+.u2-section-head h2 {grid-column:2;text-align:center;font-size:18px;}
+.u2-section-head>button {grid-column:3;justify-self:end;}
+.u2-task-grid {align-items:start;gap:14px;}
+.u2-group {padding:16px 18px;}
+.u2-group-head {display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:9px;text-align:center;align-items:center;}
+.u2-group-head h3 {font-size:15px;line-height:1.3;overflow-wrap:anywhere;}
+.u2-group-count {margin:0;text-align:center;}
+.u2-empty {text-align:center;padding:9px 0;}
+.u2-task {min-height:48px;text-align:left;border-radius:0;}
+.u2-task:hover {background:var(--hover-bg);}
+.u2-task-name {min-width:0;}
+.u2-check {border-radius:8px;}
+.u6-scores {max-width:520px;margin:14px auto;}
+.u6-skin .u6-setting-row {border-bottom:0;}
+#u6-skin-status {text-align:center;}
+#u2-today [data-u6-widget="products"]>button {display:flex;margin:12px auto 0;}
+.u7-insight {background:var(--ux-inset);padding:13px 15px;border-radius:13px;line-height:1.5;}
+#u2-today [data-u6-widget="insights"] .u5-actions {justify-content:center;}
+/* Diary / tables */
+.week-display-banner {border-style:solid;color:var(--action);border-color:var(--border-color);}
+.tags-row {align-items:center;justify-content:center;}
+.tags-label {padding:0;}
+.tags-list {justify-content:center;align-items:center;}
+.tag-btn,.btn-manage-tags {min-height:36px;border-radius:9px;}
+th {line-height:1.4;letter-spacing:.25px;}
+th.morning,th.evening,th.body-gel,th.habit-col {color:var(--action);}
+.checkbox-container input:checked~.checkmark {background:var(--action);border-color:var(--action);}
+.checkmark:after {border-color:var(--action-text);}
+textarea.notes-input {text-align:left;}
+/* Analytics and calendar */
+#u3-analytics {gap:16px;}
+.u3-controls {justify-content:center;gap:10px;}
+.u3-segment {border-radius:12px;}
+.u3-segment button {min-height:42px;flex:1;}
+.u3-segment button[aria-pressed="true"],.u4-tabs button[aria-pressed="true"] {background:var(--primary-light);color:var(--action);font-weight:700;}
+.u3-range {text-align:center;}
+.u3-kpi {text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.u3-kpi strong {font-variant-numeric:tabular-nums;}
+.u3-columns {align-items:start;}
+.u3-date-controls {justify-content:center;max-width:540px;margin:14px auto;}
+.u3-legacy-btn,#u7-edit-from-history {justify-self:center;max-width:100%;text-align:center;}
+.u7-month-nav {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;max-width:550px;margin:12px auto;}
+.u7-month-nav strong {text-align:center;}
+.u7-calendar {max-width:720px;margin:0 auto;}
+#u7-calendar-card>p {text-align:center;}
+#u7-cal-today {display:flex;margin:10px auto;}
+/* Collection and expenses */
+#productsModal > .u4-shell {padding:0;box-shadow:none;}
+.u4-summary .u2-card {align-items:center;justify-content:center;text-align:center;}
+#productsModal #monthlySpendDisplay {text-align:center;}
+.u4-budget>h3,.u4-expenses h3 {text-align:center;}
+.u4-tabs {justify-content:center;}
+.u4-head {align-items:center;}
+.u4-shell>.u4-head {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;}
+.u4-shell>.u4-head>div {grid-column:2;text-align:center;}
+.u4-shell>.u4-head>button {grid-column:3;justify-self:end;}
+.u4-product {align-content:start;}
+.u4-product .u4-actions {justify-content:center;}
+.u4-actions .btn {min-height:40px;}
+.u4-product .u4-head {align-items:center;}
+.u4-product-name {overflow-wrap:anywhere;}
+.u4-product input[type=range] {min-height:28px;}
+#u4-editor .u4-head h3 {flex:1;text-align:center;}
+/* Settings, backup and accessible modals. */
+.u5-settings {max-width:1040px;gap:20px;}
+.u5-settings-grid {align-items:stretch;}
+.u5-panel {padding:var(--ux-space);}
+.u5-settings-grid .u5-panel {display:flex;flex-direction:column;align-items:center;text-align:center;}
+.u5-settings-grid .u5-actions {margin-top:auto;justify-content:center;padding-top:8px;}
+.u5-settings-grid .u5-panel strong {overflow-wrap:anywhere;}
+.u5-menu-group>h2 {margin:0 0 12px;}
+.u2-menu-item {min-height:74px;padding:14px;text-align:left;gap:12px;}
+.u2-menu-item:hover {background:var(--hover-bg);}
+.u2-menu-icon {border-radius:12px;width:40px;height:40px;}
+.u5-zone-form {max-width:650px;margin:12px auto 0;}
+.u5-actions,.u8-actions {justify-content:center;}
+.u8-details summary,#u7-library>summary {text-align:center;font-size:15px;padding:8px 0;}
+.u8-entry {border-color:var(--border-color);}
+.u6-setting-row {align-items:center;}
+.u6-setting-row .btn {min-width:38px;}
+.u6-qty-actions .btn {min-height:36px;}
+.u6-qty-actions input {text-align:center;min-height:36px;}
+.u5-version {text-align:center;justify-content:center;}
+.modal:not(#productsModal) {backdrop-filter:blur(4px);}
+.modal:not(#productsModal)>.modal-content {position:relative;width:min(calc(100% - 32px),800px);margin:clamp(12px,4vh,40px) auto;padding:clamp(18px,3vw,28px);max-height:calc(100dvh - clamp(24px,8vh,80px));border-radius:22px;overscroll-behavior:contain;}
+.modal-content>h2 {text-align:center;margin:4px 32px 20px;line-height:1.25;}
+.modal-content>h3 {text-align:center;}
+.modal-content .close-btn {position:absolute;right:10px;top:10px;width:40px;height:40px;display:grid;place-items:center;float:none;line-height:1;color:var(--text-muted);font-size:25px;border:0;border-radius:10px;background:var(--hover-bg);cursor:pointer;}
+.achievement-card {border-radius:16px;}
+.achievement-card.locked {opacity:1;filter:none;}
+.achievement-card .desc {font-size:12px;}
+.history-card {border-radius:14px;}
+.report-card {box-shadow:none;}
+/* Compact mode remains compact, and print keeps the old workflow. */
+body.u6-compact #u2-today .u2-tip {padding:10px 12px;gap:4px;}
+body.u6-compact #u2-today .u2-page-head {margin-top:12px;}
+@media(min-width:901px) {
+ .container {padding-left:236px;}
+ .app-nav {left:max(24px,calc((100vw - 1440px)/2));top:24px;bottom:24px;width:212px;border-radius:24px;padding:12px;box-shadow:none;overflow-y:auto;}
+}
+@media(max-width:1180px) {
+ .u4-shell>.u4-head {grid-template-columns:minmax(0,1fr);justify-items:center;}
+ .u4-shell>.u4-head>div,.u4-shell>.u4-head>button {grid-column:1;justify-self:center;}
+}
+@media(max-width:900px) {
+ body {padding:12px 12px calc(88px + env(safe-area-inset-bottom));}
+ .app-nav {padding:7px 6px calc(8px + env(safe-area-inset-bottom));gap:4px;}
+ .app-nav button {min-height:54px;padding:5px 1px;line-height:1.25;font-size:11px;}
+ .app-nav button[aria-current="page"] {box-shadow:inset 0 3px 0 var(--action);}
+ .u2-page-head {margin:20px auto 18px;}
+ .u2-overview {grid-template-columns:1fr;gap:10px;}
+ .u2-task-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ .table-wrapper {border:none;box-shadow:none;}
+ .table-wrapper tr {border-radius:16px;}
+ .table-wrapper td.day-cell {text-align:center;padding:10px 8px;font-weight:700;}
+ .table-wrapper td::before {color:var(--text-muted);}
+ .table-wrapper td.notes-cell::before {text-align:left;}
+ .u6-field input,.u6-field select,.form-input,textarea.notes-input {font-size:16px;}
+}
+@media(max-width:600px) {
+ .u2-task-grid {grid-template-columns:1fr;gap:10px;}
+ .u2-section-head {grid-template-columns:1fr;justify-items:center;gap:8px;margin:14px 0;}
+ .u2-section-head h2,.u2-section-head>button {grid-column:1;justify-self:center;}
+ .u2-section-head>button {min-height:36px;}
+ .u2-progress {gap:18px;}
+ .u2-ring {width:100px;}
+ .u2-mini {padding:14px 8px;}
+ .u2-mini strong {font-size:28px;}
+ .u3-controls {align-items:stretch;}
+ .u3-kpi {padding:14px 8px;}
+ .u4-summary {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .u4-summary>.u2-card:first-child {grid-column:1/-1;}
+ .u4-summary .u2-card {padding:12px 9px;}
+ .u4-summary strong {font-size:24px;}
+ .u5-settings {gap:16px;}
+ .u5-menu-group>h2 {font-size:17px;}
+ .u2-card h2,.u3-title {font-size:17px;}
+ .u7-month-nav {grid-template-columns:40px minmax(0,1fr) 40px;}
+ .u7-month-nav .btn {padding:8px;}
+ .u7-tip-head {flex-wrap:wrap;}
+ .u7-tip-head .form-input {width:100%;}
+ .modal-content>h2 {font-size:19px;margin-left:24px;margin-right:24px;}
+ .modal:not(#productsModal)>.modal-content {width:calc(100% - 20px);padding:16px;}
+}
+@media(max-width:360px) {
+ .app-nav button {font-size:10px;}
+ .u2-page-head h1 {font-size:27px;}
+ .u2-eyebrow {font-size:10px;letter-spacing:.75px;}
+ .u3-segment button {padding:8px 4px;font-size:12px;}
+ .u3-date-controls .btn {padding:8px 10px;}
+ .u2-mini small {font-size:11px;}
+}
+@media print {.container{padding:0;}body{padding:0;} .app-nav,.topbar{display:none!important;}}
+/* Final optical alignment: tip as one centered title line; KPI baselines. */
+#u2-today > .u2-tip {display:grid;grid-template-columns:minmax(0,1fr) 24px auto minmax(0,1fr);column-gap:7px;row-gap:6px;justify-content:stretch;justify-items:center;}
+#u2-today > .u2-tip .u2-group-icon {grid-row:1;grid-column:2;width:24px;height:24px;}
+#u2-today > .u2-tip .u2-group-icon svg {width:19px;height:19px;}
+#u2-today > .u2-tip > div:last-child {display:contents;}
+#u2-today > .u2-tip h3 {grid-row:1;grid-column:3;margin:0;justify-self:start;}
+#u2-today > .u2-tip p {grid-row:2;grid-column:1/-1;}
+#u2-today > .u2-tip .u6-favorite {grid-row:3;grid-column:1/-1;margin:4px auto 0;}
+.u3-kpi {display:grid;grid-template-rows:minmax(30px,auto) auto minmax(36px,auto);justify-items:center;align-content:center;align-items:center;}
+.u3-kpi strong {margin:5px 0 7px;}
+.u4-budget>.u4-head {display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px;}
+.u4-budget #u4-budget-form {width:min(100%,360px);text-align:left;}
+.u5-zone-form {justify-content:center;}
+.u5-settings>.u5-panel>p {text-align:center;}
+.weather-refresh {background:transparent;color:inherit;border:0;border-radius:6px;min-width:28px;min-height:28px;cursor:pointer;padding:0 4px;line-height:1;opacity:.8;}
+@media(max-width:600px){
+ .topbar {padding:8px 10px;gap:5px;}
+ .u2-page-head {margin:17px auto 15px;}
+ #u2-today>.u2-tip {padding:13px 12px;margin-bottom:12px;}
+ .u2-overview {margin-bottom:15px;}
+ .u2-mini {padding:12px 8px;}
+ .u3-kpi {grid-template-rows:minmax(28px,auto) auto minmax(34px,auto);}
+ .u4-budget #u4-budget-form {width:100%;}
+}
+
 </style>
 </head>
 <body data-view="today" data-u5-locked>
 <div id="u5-boot" role="status"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="><strong>Skin Diary</strong><p id="u5-boot-text">Проверяем аккаунт…</p><button class="btn" type="button" onclick="location.reload()">Повторить загрузку</button></div>
 
 <div class="container">
-    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 08 · v2.8.0</div></nav>
+    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 08.1 · v2.8.1</div></nav>
     <div id="uv-alert"></div>
 
     <div class="topbar">
@@ -957,8 +1211,8 @@
         <div class="nav-group center">
             <div class="weather-widget">
                 <div class="weather-pill">
-                    <input type="text" id="city-input" value="Казань" onkeydown="if(event.key === 'Enter') setCity()" onblur="setCity()">
-                    <span style="cursor:pointer; opacity:0.5; padding: 0 4px;" onclick="setCity()">🔄</span>
+                    <input type="text" aria-label="Город для прогноза погоды" id="city-input" value="Казань" onkeydown="if(event.key === 'Enter') setCity()" onblur="setCity()">
+                    <button class="weather-refresh" type="button" aria-label="Обновить погоду" onclick="setCity()">🔄</button>
                 </div>
                 <div class="weather-pill" id="weather-temp" style="display:none;">🌡️ --°C</div>
                 <div class="weather-pill" id="weather-uv" style="display:none;">☀️ UV: --</div>
@@ -971,7 +1225,7 @@
                 <span id="sync-icon" class="sync-indicator" style="display: none;">✅</span>
                 <div id="user-info" class="auth-info-pill" style="display: none;">
                     <span id="user-email" class="auth-email-text">mail@example.com</span>
-                    <button class="btn-logout-icon" onclick="logout()">🚪</button>
+                    <button class="btn-logout-icon" aria-label="Выйти из аккаунта" onclick="logout()">🚪</button>
                 </div>
                 <button id="auth-btn" class="btn btn-auth" onclick="openAuthModal()">🔑 Войти</button>
             </div>
@@ -1020,7 +1274,7 @@
       <div class="u5-menu-group"><h2 class="u3-title">Резервные копии и журнал ошибок</h2>
       <details class="u2-card u5-panel u8-details" id="u8-backups"><summary>История резервных копий</summary><p class="u3-muted">До 5 локальных снимков этого дневника. Создаются при ручном экспорте, по кнопке ниже и перед заменой данных или удалением архива. Не заменяют скачанный файл.</p><button class="btn" type="button" id="u8-create">Сохранить локальную копию</button><div id="u8-backup-list"></div></details>
       <details class="u2-card u5-panel u8-details" id="u8-logs"><summary>Журнал ошибок</summary><p class="u3-muted">До 50 записей на устройстве. Только время и тип ошибки, без текста заметок, адресов и токенов.</p><div id="u8-log-list"></div><div class="u8-actions"><button class="btn" type="button" id="u8-log-copy">Скачать журнал</button><button class="btn" type="button" id="u8-log-clear">Очистить журнал</button></div></details></div>
-      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 08 · v2.8.0</span></div></div></section>
+      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 08.1 · v2.8.1</span></div></div></section>
     <section id="u3-analytics" hidden aria-label="Расширенная аналитика">
       <div class="u2-card">
         <div class="u3-controls">
@@ -1266,18 +1520,18 @@
     </div>
 </div>
 
-<div id="authModal" class="modal"><div class="modal-content" style="max-width: 400px;"><span class="close-btn" onclick="closeAuthModal()">&times;</span><h2 style="text-align:center;" id="authTitle">🔑 Вход</h2><div class="auth-form"><input type="email" id="authEmail" placeholder="Email"><input type="password" id="authPassword" placeholder="Пароль" onkeydown="if(event.key==='Enter') submitAuth()"><button class="btn btn-primary" id="authSubmitBtn" style="padding: 12px;" onclick="submitAuth()">Войти</button><div class="auth-error" id="authError"></div><div class="auth-switch" onclick="toggleAuthMode()"><span id="authSwitchText">Регистрация</span></div></div></div></div>
+<div id="authModal" class="modal"><div class="modal-content" style="max-width: 400px;"><button type="button" class="close-btn" aria-label="Закрыть окно" onclick="closeAuthModal()">&times;</button><h2 style="text-align:center;" id="authTitle">🔑 Вход</h2><div class="auth-form"><input type="email" id="authEmail" placeholder="Email"><input type="password" id="authPassword" placeholder="Пароль" onkeydown="if(event.key==='Enter') submitAuth()"><button class="btn btn-primary" id="authSubmitBtn" style="padding: 12px;" onclick="submitAuth()">Войти</button><div class="auth-error" id="authError"></div><div class="auth-switch" onclick="toggleAuthMode()"><span id="authSwitchText">Регистрация</span></div></div></div></div>
 
 <div id="u8-restore-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="u8-restore-title"><div class="modal-content" style="max-width:540px"><button type="button" class="close-btn" aria-label="Закрыть" onclick="u8ClosePreview()">×</button><h2 id="u8-restore-title">Проверка резервной копии</h2><p id="u8-restore-source"></p><div id="u8-preview-content"></div><p class="u3-muted">Восстановление заменяет текущий дневник, не объединяет записи. Перед заменой создаётся страховочная копия. После входа изменения могут быть отправлены в облако, если нет конфликта.</p><div class="u8-actions"><button class="btn" type="button" onclick="u8ClosePreview()">Отмена</button><button class="btn btn-primary" type="button" id="u8-apply">Восстановить</button></div></div></div>
-<div id="tagsModal" class="modal"><div class="modal-content" style="max-width: 500px;"><span class="close-btn" onclick="closeTagsModal()">&times;</span><h2>🏷️ Теги</h2><div class="manage-list" id="manageTagsList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newTagName" class="form-input" placeholder="Новый тег"></div><button class="btn btn-primary" onclick="addCustomTag()" style="height: 40px;">➕</button></div><div style="margin-top: 20px; text-align: right;"><button class="btn btn-primary" onclick="closeTagsModal()">Готово</button></div></div></div>
+<div id="tagsModal" class="modal"><div class="modal-content" style="max-width: 500px;"><button type="button" class="close-btn" aria-label="Закрыть окно" onclick="closeTagsModal()">&times;</button><h2>🏷️ Теги</h2><div class="manage-list" id="manageTagsList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newTagName" class="form-input" placeholder="Новый тег"></div><button class="btn btn-primary" onclick="addCustomTag()" style="height: 40px;">➕</button></div><div style="margin-top: 20px; text-align: right;"><button class="btn btn-primary" onclick="closeTagsModal()">Готово</button></div></div></div>
 
-<div id="manageItemsModal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeManageItems()">&times;</span><h2>⚙️ Процедуры</h2><h3 style="color: var(--primary); font-size:16px;">🧴 Кожа</h3><div class="manage-list" id="manageSkinList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newSkinName" class="form-input" placeholder="Название"></div><div class="form-group" style="flex: 1;"><select id="newSkinType" class="form-input"><option value="morning">Утро</option><option value="evening">Вечер</option><option value="body">Тело</option></select></div><button class="btn btn-primary" onclick="addCustomSkin()" style="height: 40px;">➕</button></div><h3 style="color: var(--primary); font-size:16px; margin-top:25px;">🧠 Привычки</h3><div class="manage-list" id="manageHabitsList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newHabitName" class="form-input" placeholder="Название"></div><button class="btn btn-primary" onclick="addCustomHabit()" style="height: 40px;">➕</button></div><div style="margin-top: 25px; text-align: right;"><button class="btn btn-primary" onclick="closeManageItems()">Готово</button></div></div></div>
+<div id="manageItemsModal" class="modal"><div class="modal-content"><button type="button" class="close-btn" aria-label="Закрыть окно" onclick="closeManageItems()">&times;</button><h2>⚙️ Процедуры</h2><h3 style="color: var(--primary); font-size:16px;">🧴 Кожа</h3><div class="manage-list" id="manageSkinList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newSkinName" class="form-input" placeholder="Название"></div><div class="form-group" style="flex: 1;"><select id="newSkinType" class="form-input"><option value="morning">Утро</option><option value="evening">Вечер</option><option value="body">Тело</option></select></div><button class="btn btn-primary" onclick="addCustomSkin()" style="height: 40px;">➕</button></div><h3 style="color: var(--primary); font-size:16px; margin-top:25px;">🧠 Привычки</h3><div class="manage-list" id="manageHabitsList"></div><div class="add-form-row"><div class="form-group" style="flex: 2;"><input type="text" id="newHabitName" class="form-input" placeholder="Название"></div><button class="btn btn-primary" onclick="addCustomHabit()" style="height: 40px;">➕</button></div><div style="margin-top: 25px; text-align: right;"><button class="btn btn-primary" onclick="closeManageItems()">Готово</button></div></div></div>
 
-<div id="achievementsModal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeAchievements()">&times;</span><h2>🏆 Достижения</h2><div class="achievements-grid" id="achievementsList"></div></div></div>
+<div id="achievementsModal" class="modal"><div class="modal-content"><button type="button" class="close-btn" aria-label="Закрыть окно" onclick="closeAchievements()">&times;</button><h2>🏆 Достижения</h2><div class="achievements-grid" id="achievementsList"></div></div></div>
 
-<div id="historyModal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeHistory()">&times;</span><h2>📜 Архив</h2><label class="u6-field">Поиск по архиву и текущим заметкам<input id="u6-archive-search" type="search" class="form-input" placeholder="Дата, заметка или название задачи"></label><div id="u6-archive-results" aria-live="polite"></div><div id="historyList"></div><div style="margin-top: 20px;"><button class="btn btn-danger" onclick="clearHistory()">Удалить весь архив</button></div></div></div>
+<div id="historyModal" class="modal"><div class="modal-content"><button type="button" class="close-btn" aria-label="Закрыть окно" onclick="closeHistory()">&times;</button><h2>📜 Архив</h2><label class="u6-field">Поиск по архиву и текущим заметкам<input id="u6-archive-search" type="search" class="form-input" placeholder="Дата, заметка или название задачи"></label><div id="u6-archive-results" aria-live="polite"></div><div id="historyList"></div><div style="margin-top: 20px;"><button class="btn btn-danger" onclick="clearHistory()">Удалить весь архив</button></div></div></div>
 
-<div id="settingsModal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeSettings()">&times;</span><h2>⚙️ Настройка расписания</h2><button class="btn btn-primary" onclick="closeSettings(); openManageItems();" style="width: 100%; margin-bottom: 15px;">Управление процедурами</button><h3 style="color: var(--primary); font-size:16px;">Кожа</h3><div class="settings-table-wrapper"><table class="settings-table"><thead><tr><th>Процедура</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody id="settingsBody"></tbody></table></div><h3 style="color: var(--primary); font-size:16px; margin-top:25px;">Привычки</h3><div class="settings-table-wrapper"><table class="settings-table"><thead><tr><th>Привычка</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody id="habitsSettingsBody"></tbody></table></div><div style="margin-top: 25px; text-align: right;"><button class="btn" onclick="closeSettings()">Отмена</button><button class="btn btn-primary" onclick="saveSettings()">Сохранить</button></div></div></div>
+<div id="settingsModal" class="modal"><div class="modal-content"><button type="button" class="close-btn" aria-label="Закрыть окно" onclick="closeSettings()">&times;</button><h2>⚙️ Настройка расписания</h2><button class="btn btn-primary" onclick="closeSettings(); openManageItems();" style="width: 100%; margin-bottom: 15px;">Управление процедурами</button><h3 style="color: var(--primary); font-size:16px;">Кожа</h3><div class="settings-table-wrapper"><table class="settings-table"><thead><tr><th>Процедура</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody id="settingsBody"></tbody></table></div><h3 style="color: var(--primary); font-size:16px; margin-top:25px;">Привычки</h3><div class="settings-table-wrapper"><table class="settings-table"><thead><tr><th>Привычка</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody id="habitsSettingsBody"></tbody></table></div><div style="margin-top: 25px; text-align: right;"><button class="btn" onclick="closeSettings()">Отмена</button><button class="btn btn-primary" onclick="saveSettings()">Сохранить</button></div></div></div>
 
 <button class="floating-achievement-btn" onclick="openAchievements()">🏆</button>
 <button class="floating-theme-btn" id="themeToggleBtn" onclick="toggleDarkMode()">🌙</button>
