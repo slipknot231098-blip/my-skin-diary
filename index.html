@@ -794,12 +794,41 @@
         }
         @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
         @media print { .app-nav,.topbar,.container > .tabs,.u2-menu-grid { display:none !important; } .container { padding-left:0; } body { padding:0; } }
+    
+        /* ===== Update 02.1: centered header and daily tip ===== */
+        .topbar {
+            display:grid;
+            grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+            align-items:center;
+        }
+        .topbar .nav-group.center { grid-column:2; justify-content:center; min-width:0; width:auto; }
+        .topbar .weather-widget { justify-content:center; width:auto; }
+        .topbar .nav-group.right { grid-column:3; justify-content:flex-end; min-width:0; width:auto; }
+        .topbar #auth-status, .topbar .auth-info-pill { min-width:0; max-width:100%; }
+        .topbar .auth-email-text { min-width:0; }
+        .topbar .sync-indicator, .topbar .btn-logout-icon { flex-shrink:0; }
+        #u2-today > .u2-page-head { text-align:center; }
+        #u2-today > .u2-tip {
+            margin:0 0 18px;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+        }
+        #u2-today > .u2-tip > div:last-child { min-width:0; max-width:800px; }
+        @media (max-width:1100px) {
+            .topbar { grid-template-columns:minmax(0,1fr); gap:8px; }
+            .topbar .nav-group.center, .topbar .nav-group.right { grid-column:1; justify-content:center; }
+            .topbar #auth-status { margin-right:0 !important; }
+        }
+        @media (max-width:480px) {
+            #u2-today > .u2-tip { flex-direction:column; gap:8px; padding:14px; }
+        }
     </style>
 </head>
 <body data-view="today">
 
 <div class="container">
-    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 02 · v2.0</div></nav>
+    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 02.1 · v2.0</div></nav>
     <div id="uv-alert"></div>
 
     <div class="topbar">
@@ -846,13 +875,13 @@
 
     <section id="u2-today" aria-labelledby="u2-greeting">
         <header class="u2-page-head"><div class="u2-eyebrow">Мой личный дневник</div><h1 id="u2-greeting">Сегодня</h1><p class="u2-sub" id="u2-date">Загрузка…</p></header>
+        <div class="u2-card u2-tip"><div class="u2-group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0l-1 3H9z"/></svg></div><div><h3>Совет по уходу</h3><p id="u2-tip-text">Загрузка…</p></div></div>
         <div class="u2-overview">
             <div class="u2-card u2-progress"><div><div class="u2-eyebrow">Прогресс дня</div><strong id="u2-count">—</strong><p class="u2-sub" id="u2-status" aria-live="polite">Загрузка расписания…</p></div><svg class="u2-ring" viewBox="0 0 100 100" role="img" aria-label="Прогресс выполнения" id="u2-ring"><circle class="track" cx="50" cy="50" r="40"/><circle class="fill" id="u2-ring-fill" cx="50" cy="50" r="40" stroke-dasharray="0 251.327"/><text id="u2-percent" x="50" y="56">—</text></svg></div>
             <div class="u2-mini-grid"><div class="u2-card u2-mini"><div class="u2-eyebrow">Серия дней</div><strong id="u2-streak">—</strong><small>Уход и привычки</small></div><div class="u2-card u2-mini"><div class="u2-eyebrow">Личный рекорд</div><strong id="u2-best">—</strong><small>Дней подряд по общему плану</small></div></div>
         </div>
         <div class="u2-section-head"><h2>План на сегодня</h2><button class="btn" type="button" onclick="openSettings()">Расписание</button></div>
         <div class="u2-task-grid" id="u2-task-groups"></div>
-        <div class="u2-card u2-tip"><div class="u2-group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0l-1 3H9z"/></svg></div><div><h3>Совет по уходу</h3><p id="u2-tip-text">Загрузка…</p></div></div>
     </section>
     <header id="u2-section-heading" class="u2-page-head" hidden><div class="u2-eyebrow">Skin Diary</div><h1 id="u2-section-title"></h1><p class="u2-sub" id="u2-section-description"></p></header>
     <section id="u2-menu" hidden aria-label="Настройки и данные"><div class="u2-menu-grid">
@@ -866,7 +895,7 @@
 <button type="button" class="u2-card u2-menu-item" onclick="document.getElementById('restoreInput').click()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 17v4h16v-4"/></svg></span><span><strong>Восстановить</strong><small>Импорт резервной копии</small></span></button>
 <button type="button" class="u2-card u2-menu-item" onclick="u2PrintDiary()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></svg></span><span><strong>Печать / PDF</strong><small>Сохранить недельный дневник</small></span></button>
 <button type="button" class="u2-card u2-menu-item" onclick="openTagsModal()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11Z"/></svg></span><span><strong>Теги кожи</strong><small>Настроить быстрые заметки</small></span></button>
-</div><p class="u2-sub" style="margin:20px 0;text-align:center">Skin Diary · Update 02 · v2.0</p></section>
+</div><p class="u2-sub" style="margin:20px 0;text-align:center">Skin Diary · Update 02.1 · v2.0</p></section>
     <div class="tabs" id="u2-category-tabs">
         <button class="tab-btn active" id="tab-skin" onclick="switchTab('skin')">🧴 Уход за кожей</button>
         <button class="tab-btn" id="tab-habits" onclick="switchTab('habits')">🧠 Мои привычки</button>
