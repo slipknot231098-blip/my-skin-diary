@@ -1238,13 +1238,92 @@ body.u6-compact #u2-today > .u2-tip {margin:0;padding:9px 12px;}
 }
 body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!important;}
 
+
+/* Update 08.3 — task-first dashboard, no empty task cards. */
+body[data-view="today"] #u2-today {gap:12px;margin-top:12px;}
+#u2-today .u82-dayline {padding:0;gap:4px 8px;}
+#u2-today .u82-dayline h1 {font-size:17px;}
+#u2-today > .u2-tip {display:flex;flex-flow:row wrap;align-items:baseline;justify-content:center;gap:4px 8px;padding:8px 12px;border:1px solid var(--border-color);background:var(--card-bg);box-shadow:none;border-radius:12px;}
+#u2-today > .u2-tip .u2-group-icon {display:none;}
+#u2-today > .u2-tip > div:last-child {display:contents;}
+#u2-today > .u2-tip h3 {font-size:12px;flex:none;}
+#u2-today > .u2-tip p {font-size:12px;max-width:none;line-height:1.45;margin:0;text-wrap:pretty;}
+#u2-today .u2-overview {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;align-items:center;}
+#u2-today .u2-overview .u2-card {background:none;border:0;border-radius:0;box-shadow:none;padding:0;min-height:0;}
+#u2-today .u2-progress {justify-content:center;gap:12px;}
+#u2-today .u2-overview .u2-eyebrow {font-size:11px;letter-spacing:.2px;text-transform:none;font-weight:600;}
+#u2-today .u2-progress strong,#u2-today .u2-mini strong {font-size:24px;line-height:1.2;letter-spacing:-.4px;margin:3px 0;color:var(--action);}
+#u2-today .u2-progress .u2-sub {font-size:11px;line-height:1.3;}
+#u2-today .u2-ring {width:58px;max-width:38%;}
+#u2-today .u2-ring text {font-size:22px;}
+#u2-today .u2-mini-grid {gap:0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;}
+#u2-today .u2-overview .u2-mini {border-inline-start:1px solid var(--border-color);padding:3px 7px;}
+#u2-today .u2-mini small {display:none;}
+#u2-today .u6-plan {background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:10px 14px;}
+#u2-today .u6-plan .u2-section-head {display:flex;justify-content:space-between;align-items:center;margin:0;gap:8px;padding:0 0 7px;}
+#u2-today .u6-plan .u2-section-head h2 {font-size:15px;text-align:left;}
+#u2-today .u6-plan .u2-section-head button {font-size:12px;min-height:32px;padding:5px 10px;}
+#u2-today .u2-task-grid {display:flex;flex-direction:column;gap:0;align-items:stretch;}
+#u2-today .u2-group {display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr);gap:8px 16px;align-items:start;background:none;border:0;border-top:1px solid var(--border-color);border-radius:0;box-shadow:none;padding:10px 0;}
+#u2-today .u2-group:last-child {padding-bottom:2px;}
+#u2-today .u2-group-head {display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px;min-height:38px;margin:0;text-align:left;}
+#u2-today .u2-group-head h3 {font-size:13px;font-weight:650;}
+#u2-today .u2-group-icon {width:24px;height:24px;border-radius:6px;background:transparent;color:var(--text-muted);}
+#u2-today .u2-group-icon svg {width:18px;height:18px;}
+#u2-today .u2-group-count {font-size:11px;}
+#u2-today .u83-tasks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;align-items:start;min-width:0;}
+#u2-today .u2-task {min-height:40px;padding:6px 5px;border:0;border-radius:7px;gap:8px;font-size:13px;}
+#u2-today .u2-check {width:19px;height:19px;border-radius:5px;font-size:13px;}
+#u2-today .u6-task-quantity {grid-column:1/-1;border-top:1px solid var(--border-color);padding:8px 5px 0;margin:3px 0 0;display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,2fr);gap:5px 12px;align-items:center;}
+#u2-today .u6-task-quantity > strong {font-size:13px;}
+#u2-today .u6-quantity {gap:4px;min-width:0;}
+#u2-today .u6-qty-actions {max-width:260px;}
+#u2-today .u6-qty-actions input {min-width:0;}
+#u2-today .u6-skin,#u2-today [data-u6-widget="insights"] {padding:10px 14px;border-radius:14px;box-shadow:none;}
+#u2-today [data-u6-widget="skin"] {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;}
+#u2-today [data-u6-widget="skin"] h2 {font-size:14px;margin:0;text-align:left;}
+#u2-today [data-u6-widget="skin"] > p {display:none;}
+#u2-today .u6-scores {display:flex;gap:5px;max-width:none;margin:0;}
+#u2-today .u6-score {font-size:14px;min-height:40px;min-width:42px;padding:5px 6px;border-radius:8px;}
+#u2-today [data-u6-widget="skin"] .u6-setting-row {padding:0;margin:0;gap:6px;min-height:0;font-size:12px;}
+#u2-today .u83-details summary {cursor:pointer;font-size:14px;font-weight:650;color:var(--text);padding:5px 0;}
+#u2-today .u83-details summary:focus-visible {outline:2px solid var(--action);outline-offset:3px;border-radius:4px;}
+#u2-today .u83-details .u7-insight {padding:8px 10px;margin:6px 0;border-radius:8px;}
+#u2-today .u83-details .u5-actions {margin-top:8px;}
+#u2-today .u83-details #u6-products-list + button {display:block;margin:8px auto 0;}
+#u2-today > [hidden] {display:none!important;}
+body.u6-compact[data-view="today"] #u2-today {gap:9px;margin-top:9px;}
+@media(max-width:700px) {
+ #u2-today .u2-group {grid-template-columns:1fr;gap:3px;padding:7px 0;}
+ #u2-today .u2-group-head {min-height:30px;grid-template-columns:24px minmax(0,1fr) auto;}
+ #u2-today .u2-task {min-height:44px;}
+ #u2-today .u6-task-quantity {grid-template-columns:1fr;}
+ #u2-today .u6-qty-actions {max-width:none;}
+ #u2-today .u6-qty-actions button {min-height:40px;}
+ #u2-today [data-u6-widget="skin"] {justify-content:center;}
+ #u2-today [data-u6-widget="skin"] h2 {flex-basis:100%;text-align:center;}
+ #u2-today [data-u6-widget="skin"] .u6-setting-row {flex-basis:100%;}
+}
+@media(max-width:450px) {
+ #u2-today .u2-overview {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:9px 5px;}
+ #u2-today .u2-progress {gap:4px;}
+ #u2-today .u2-ring {width:43px;}
+ #u2-today .u2-progress strong,#u2-today .u2-mini strong {font-size:19px;}
+ #u2-today .u2-overview .u2-eyebrow {font-size:10px;}
+ #u2-today .u2-mini {padding:3px 4px;}
+ #u2-today .u2-progress .u2-sub {font-size:10px;}
+ #u2-today .u6-plan {padding:8px 10px;}
+ #u2-today .u83-tasks {grid-template-columns:1fr;}
+ #u2-today .u6-score {min-width:40px;min-height:44px;}
+}
+
 </style>
 </head>
 <body data-view="today" data-u5-locked>
 <div id="u5-boot" role="status"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="><strong>Skin Diary</strong><p id="u5-boot-text">Проверяем аккаунт…</p><button class="btn" type="button" onclick="location.reload()">Повторить загрузку</button></div>
 
 <div class="container">
-    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 08.2 · v2.8.2</div></nav>
+    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 08.3 · v2.8.3</div></nav>
     <div id="uv-alert"></div>
 
     <div class="topbar">
@@ -1299,8 +1378,8 @@ body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!im
         <div class="u2-section-head"><h2>План на сегодня</h2><button class="btn" type="button" onclick="openSettings()">Расписание</button></div>
         <div class="u2-task-grid" id="u2-task-groups"></div>
         <article class="u2-card u6-skin" data-u6-widget="skin"><h2>Как сегодня чувствует себя кожа?</h2><p class="u3-muted">Личная оценка от 1 до 5. Не медицинский показатель.</p><div id="u6-skin-options" class="u6-scores"></div><div class="u6-setting-row"><span id="u6-skin-status" aria-live="polite">Оценка не указана</span><button type="button" class="btn" id="u6-skin-clear" hidden>Сбросить</button></div></article>
-        <article class="u2-card u6-skin" data-u6-widget="products" hidden><h2>Средства, требующие внимания</h2><div id="u6-products-list"></div><button type="button" class="btn" onclick="u2Navigate('products')">Открыть косметичку</button></article>
-        <article class="u2-card" data-u6-widget="insights"><h2>Персональный обзор</h2><div id="u7-insights"></div><div class="u5-actions"><button type="button" class="btn" id="u7-open-cal">Календарь / отдых</button><button type="button" class="btn" id="u7-open-library">Библиотека советов</button></div></article>
+        <article class="u2-card u6-skin" data-u6-widget="products" hidden><details class="u83-details"><summary>Средства, требующие внимания</summary><div id="u6-products-list"></div><button type="button" class="btn" onclick="u2Navigate('products')">Открыть косметичку</button></details></article>
+        <article class="u2-card" data-u6-widget="insights"><details class="u83-details"><summary>Персональный обзор</summary><div id="u7-insights"></div><div class="u5-actions"><button type="button" class="btn" id="u7-open-cal">Календарь / отдых</button><button type="button" class="btn" id="u7-open-library">Библиотека советов</button></div></details></article>
     </section>
     <header id="u2-section-heading" class="u2-page-head" hidden><div class="u2-eyebrow">Skin Diary</div><h1 id="u2-section-title"></h1><p class="u2-sub" id="u2-section-description"></p></header>
     <section id="u2-menu" hidden aria-label="Настройки и данные"><div class="u5-settings">
@@ -1318,7 +1397,7 @@ body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!im
       <div class="u5-menu-group"><h2 class="u3-title">Резервные копии и журнал ошибок</h2>
       <details class="u2-card u5-panel u8-details" id="u8-backups"><summary>История резервных копий</summary><p class="u3-muted">До 5 локальных снимков этого дневника. Создаются при ручном экспорте, по кнопке ниже и перед заменой данных или удалением архива. Не заменяют скачанный файл.</p><button class="btn" type="button" id="u8-create">Сохранить локальную копию</button><div id="u8-backup-list"></div></details>
       <details class="u2-card u5-panel u8-details" id="u8-logs"><summary>Журнал ошибок</summary><p class="u3-muted">До 50 записей на устройстве. Только время и тип ошибки, без текста заметок, адресов и токенов.</p><div id="u8-log-list"></div><div class="u8-actions"><button class="btn" type="button" id="u8-log-copy">Скачать журнал</button><button class="btn" type="button" id="u8-log-clear">Очистить журнал</button></div></details></div>
-      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 08.2 · v2.8.2</span></div></div></section>
+      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 08.3 · v2.8.3</span></div></div></section>
     <section id="u3-analytics" hidden aria-label="Расширенная аналитика">
       <div class="u2-card">
         <div class="u3-controls">
@@ -1585,7 +1664,7 @@ body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!im
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script>
     // Update 05 — separate browser data per authenticated Firebase UID.
-    const U5_VERSION='2.8.2', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
+    const U5_VERSION='2.8.3', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
     const U5_SCOPE=sessionStorage.getItem('skinDiary:v5:scope')||'guest';
     const U5_DATA_KEY=U5_PREFIX+'data:'+U5_SCOPE, U5_META_KEY=U5_PREFIX+'sync:'+U5_SCOPE, U5_RECOVERY_KEY=U5_PREFIX+'recovery:'+U5_SCOPE;
     const U8_HISTORY=U5_PREFIX+'backupHistory:'+U5_SCOPE,U8_LOG=U5_PREFIX+'diagnostics:'+U5_SCOPE;
@@ -3704,17 +3783,19 @@ body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!im
         const container=document.getElementById('u2-task-groups');
         const focusKey=container.contains(document.activeElement)?document.activeElement.dataset.key:null;
         container.replaceChildren();
-        groups.forEach(group=>{
+        const activeGroups=groups.filter(group=>group.tasks.length);
+        if(!activeGroups.length) container.append(u6El('p','u2-empty','На сегодня нет запланированных задач.'));
+        activeGroups.forEach(group=>{
             const card=document.createElement('section'); card.className='u2-card u2-group';card.dataset.kind=group.kind;
             const head=document.createElement('div');head.className='u2-group-head';
             const icon=document.createElement('span');icon.className='u2-group-icon';icon.innerHTML=group.icon;
             const title=document.createElement('h3');title.textContent=group.title;
             const counter=document.createElement('span');counter.className='u2-group-count';counter.textContent=`${group.tasks.filter(t=>t.done).length}/${group.tasks.length}`;
             head.append(icon,title,counter);card.append(head);
-            if(!group.tasks.length){const empty=document.createElement('div');empty.className='u2-empty';empty.textContent='Сегодня нет задач в этой группе.';card.append(empty);}
+            const list=u6El('div','u83-tasks');card.append(list);
             group.tasks.forEach(task=>{
                 const goal=group.kind==='habit'?u6Quantity(task.id,info.date):null;
-                if(goal){const block=u6El('div','u6-task-quantity');block.append(u6El('strong','',task.name+(task.done?' ✓':'')),u6QuantityControls(task.id,info.date,goal,task.done));card.append(block);return;}
+                if(goal){const block=u6El('div','u6-task-quantity');block.append(u6El('strong','',task.name+(task.done?' ✓':'')),u6QuantityControls(task.id,info.date,goal,task.done));list.append(block);return;}
                 const button=document.createElement('button');button.type='button';button.className='u2-task';button.dataset.key=task.key;button.setAttribute('aria-pressed',String(task.done));
                 const check=document.createElement('span');check.className='u2-check';check.textContent='✓';check.setAttribute('aria-hidden','true');
                 const name=document.createElement('span');name.className='u2-task-name';name.textContent=task.name;
@@ -3723,7 +3804,7 @@ body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!im
                     if(diaryDateInfo().date!==info.date){window.dispatchEvent(new Event('focus'));u2RenderToday();return;}
                     const input=document.getElementById(task.key);
                     if(input){input.checked=!input.checked;input.dispatchEvent(new Event('change',{bubbles:true}));u2ScheduleToday();}
-                });card.append(button);
+                });list.append(button);
             });container.append(card);
         });
         if(focusKey){const button=[...container.querySelectorAll('button[data-key]')].find(b=>b.dataset.key===focusKey);if(button)button.focus({preventScroll:true});}
@@ -3921,7 +4002,7 @@ body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!im
     function u6ScheduleAchievements(){if(u6AchievementQueued)return;u6AchievementQueued=true;queueMicrotask(()=>{u6AchievementQueued=false;const key=u5Data();if(u7AchievementData?.key===key&&u7AchievementData.date===diaryDateInfo().date)return;u6EvaluateAchievements();u7AchievementData={key:u5Data(),date:diaryDateInfo().date};});}
     function u6RenderAchievements(){const root=document.getElementById('achievementsList');root.replaceChildren();const unlocked=new Set(getUnlockedAchievements()),progress=u6AchievementProgress();for(const a of allAchievements){const [value,target]=progress[a.id]||[0,1],got=unlocked.has(a.id),card=u6El('div','achievement-card '+(got?'unlocked':'u6-in-progress'));card.append(u6El('div','icon',a.icon),u6El('div','title',a.title),u6El('p','u3-muted',a.desc));const meter=u6El('progress','u6-progress');meter.max=target;meter.value=got?target:Math.min(target,value);card.append(meter,u6El('div','u3-muted',got?'Получено!':`${Math.min(target,value)} / ${target}${a.id==='perfect_week'?'%':''}`));root.append(card);}}
     function u6SearchArchive(){const input=document.getElementById('u6-archive-search'),root=document.getElementById('u6-archive-results'),original=document.getElementById('historyList'),q=input.value.trim().toLocaleLowerCase('ru');root.replaceChildren();original.hidden=!!q;if(!q)return;const today=diaryDateInfo(),live=snapshotWeek(u5Store.getItem(WEEK_KEY)||today.week),records=[...getHistory().map(w=>({w,live:false})),{w:live,live:true}].reverse();let found=0;for(const {w,live:isLive} of records){if(!w||typeof w!=='object')continue;for(let d=0;d<=(isLive?today.day:6);d++){const date=u3ValidDate(w.weekStart)?shiftDate(w.weekStart,d):null,notes=String(w.notes?.['note-'+d]??''),skin=(w.skinColumns||skinColumns).filter(c=>[true,'true'].includes(w.skinChecks?.['check-'+d+'-'+c.id])).map(c=>c.name),habits=(w.habitColumns||habitColumns).filter(c=>[true,'true'].includes(w.habitChecks?.['habit-'+d+'-'+c.id])).map(c=>c.name),label=date?formatDiaryDate(date):`${daysOfWeek[d]} · неделя от ${w.date||'неизвестной даты'}`;const text=[label,date,notes,...skin,...habits].join(' ').toLocaleLowerCase('ru');if(!text.includes(q))continue;found++;const card=u6El('div','history-card');card.append(u6El('strong','',label+(isLive?' · текущая неделя':'')));if(notes)card.append(u6El('p','u6-note',notes));if(skin.length)card.append(u6El('p','u3-muted','Уход: '+skin.join(', ')));if(habits.length)card.append(u6El('p','u3-muted','Привычки: '+habits.join(', ')));if(date)card.append(u6Button('Открыть день',()=>{closeHistory();u2Navigate('analytics');u3SelectedDate=date;u3RenderDay();}));root.append(card);}}root.prepend(u6El('p','u3-muted',found?`Найдено дней: ${found}`:'Ничего не найдено.'));}
-    function u6RenderProductAlert(){const root=document.getElementById('u6-products-list');if(!root)return;root.replaceChildren();const records=products.filter(p=>p&&typeof p==='object'&&u4Attention(p));if(!records.length){root.append(u6El('p','u3-muted','Нет средств, требующих внимания.'));return;}for(const p of records.slice(0,5)){const line=u6El('div','u6-setting-row');const details=[];const remaining=u4Remaining(p),expiry=u4Expiry(p);if(remaining!==null&&remaining<=20)details.push('Остаток '+remaining+'%');if(expiry.level)details.push(expiry.text);line.append(u6El('span','',String(p.name||'Средство')),u6El('span','u3-muted',details.join(' · ')));root.append(line);}if(records.length>5)root.append(u6El('p','u3-muted','И ещё: '+(records.length-5)));}
+    function u6RenderProductAlert(){const root=document.getElementById('u6-products-list');if(!root)return;root.replaceChildren();const records=products.filter(p=>p&&typeof p==='object'&&u4Attention(p));const summary=root.closest('details')?.querySelector('summary');if(summary)summary.textContent=records.length?`Средства, требующие внимания · ${records.length}`:'Средства, требующие внимания';if(!records.length){root.append(u6El('p','u3-muted','Нет средств, требующих внимания.'));return;}for(const p of records.slice(0,5)){const line=u6El('div','u6-setting-row');const details=[];const remaining=u4Remaining(p),expiry=u4Expiry(p);if(remaining!==null&&remaining<=20)details.push('Остаток '+remaining+'%');if(expiry.level)details.push(expiry.text);line.append(u6El('span','',String(p.name||'Средство')),u6El('span','u3-muted',details.join(' · ')));root.append(line);}if(records.length>5)root.append(u6El('p','u3-muted','И ещё: '+(records.length-5)));}
     function u6Init(){const today=document.getElementById('u2-today');today.querySelector('.u2-page-head').dataset.u6Widget='greeting';today.querySelector('.u2-tip').dataset.u6Widget='tip';today.querySelector('.u2-overview').dataset.u6Widget='progress';const plan=u6El('div','u6-plan');plan.dataset.u6Widget='plan';plan.append(today.querySelector('.u2-section-head'),document.getElementById('u2-task-groups'));today.append(plan);u6ApplyPrefs();u6RenderPrefs();u6RenderGoals();u6RenderFavorites();u6RenderSkin();u6TipButton();u6RenderProductAlert();for(const [id,key] of [['u6-compact','compact'],['u6-weather','weather']])document.getElementById(id).addEventListener('change',e=>{const p=u6Prefs();p[key]=e.target.checked;u6ChangePrefs(p);});document.getElementById('u6-theme').addEventListener('change',e=>{const p=u6Prefs();p.theme=e.target.value;u6ChangePrefs(p);});document.getElementById('u6-reset').addEventListener('click',()=>u6ChangePrefs({order:U6_WIDGETS.map(x=>x[0]),hidden:['products'],weather:true,compact:false,theme:'sage'}));document.getElementById('u6-add-water').addEventListener('click',u6AddWater);document.getElementById('u6-skin-clear').addEventListener('click',()=>{u5Store.removeItem('u6-skin-'+diaryDateInfo().date);u6RenderSkin();});document.getElementById('u6-archive-search').addEventListener('input',u6SearchArchive);u6ScheduleAchievements();}
 
     // Update 07 — date-specific rest, calendar, editable history, monthly goals and local insights.
@@ -3933,7 +4014,7 @@ body.u6-no-weather[data-view="today"] .topbar .nav-group.center {display:none!im
     function u7Range(month){const start=month+'-01',d=new Date(start+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+1);return {start,end:shiftDate(d.toISOString().slice(0,10),-1)};}
     function u7MonthShift(month,n){const d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7);}
     function u7MonthName(month){return new Date(month+'-01T12:00:00Z').toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'});}
-    function u7Overview(){const root=document.getElementById('u7-insights');if(!root||!u5ReadyFlag)return;const today=diaryDateInfo(),days=u7Model().days,a=u3Summarize(days,shiftDate(today.date,-6),today.date,'all'),b=u3Summarize(days,shiftDate(today.date,-13),shiftDate(today.date,-7),'all'),tasks=u2Tasks(today.day).flatMap(g=>g.tasks),pending=tasks.filter(t=>!t.done),r=u7Rest(today.date);root.replaceChildren();const line=(label,msg)=>{const box=u6El('div','u7-insight');box.append(u6El('strong','',label),u6El('p','u3-muted',msg));root.append(box);};line('Сегодня',r.all?'Запланирован отдых. Серия не прерывается.':!tasks.length?'Сегодня нет задач по плану.':pending.length?`Осталось ${pending.length} из ${tasks.length} задач.`:'Все задачи выполнены.');line('Последние 7 дней',a.pct===null?'Пока нет достаточных записей.':`${a.pct}% · ${a.done} из ${a.planned} задач · данные за ${a.covered}/7 дн.`+(a.covered===7&&b.covered===7&&b.pct!==null?` · ${a.pct-b.pct>=0?'+':''}${a.pct-b.pct} п. п. к предыдущим 7 дням.`:''));const weak=a.ranking.filter(t=>t.planned>=2&&t.done<t.planned).at(-1);if(weak)line('Зона внимания',`${weak.name}: ${weak.done} из ${weak.planned}. Если цель неудобна, можно пересмотреть расписание.`);const attention=products.filter(p=>p&&u4Attention(p)).length;if(attention)line('Косметичка',`Требуют внимания: ${attention}. Проверь остатки и сроки годности.`);const prefs=u6Obj('u7Reminder_v1');if(prefs.enabled===true&&today.hour>=Number(prefs.hour??18)&&pending.length&&!r.all)line('Напоминание',`Сегодня ещё не отмечены: ${pending.slice(0,5).map(t=>t.name).join(', ')}${pending.length>5?'…':''}.`);}
+    function u7Overview(){const root=document.getElementById('u7-insights');if(!root||!u5ReadyFlag)return;const today=diaryDateInfo(),days=u7Model().days,a=u3Summarize(days,shiftDate(today.date,-6),today.date,'all'),b=u3Summarize(days,shiftDate(today.date,-13),shiftDate(today.date,-7),'all'),tasks=u2Tasks(today.day).flatMap(g=>g.tasks),pending=tasks.filter(t=>!t.done),r=u7Rest(today.date);root.replaceChildren();const line=(label,msg)=>{const box=u6El('div','u7-insight');box.append(u6El('strong','',label),u6El('p','u3-muted',msg));root.append(box);};line('Сегодня',r.all?'Запланирован отдых. Серия не прерывается.':!tasks.length?'Сегодня нет задач по плану.':pending.length?`Осталось ${pending.length} из ${tasks.length} задач.`:'Все задачи выполнены.');line('Последние 7 дней',a.pct===null?'Пока нет достаточных записей.':`${a.pct}% · ${a.done} из ${a.planned} задач · данные за ${a.covered}/7 дн.`+(a.covered===7&&b.covered===7&&b.pct!==null?` · ${a.pct-b.pct>=0?'+':''}${a.pct-b.pct} п. п. к предыдущим 7 дням.`:''));const weak=a.ranking.filter(t=>t.planned>=2&&t.done<t.planned).at(-1);if(weak)line('Зона внимания',`${weak.name}: ${weak.done} из ${weak.planned}. Если цель неудобна, можно пересмотреть расписание.`);const attention=products.filter(p=>p&&u4Attention(p)).length;if(attention)line('Косметичка',`Требуют внимания: ${attention}. Проверь остатки и сроки годности.`);const prefs=u6Obj('u7Reminder_v1'),remind=prefs.enabled===true&&today.hour>=Number(prefs.hour??18)&&pending.length&&!r.all;const summary=root.closest('details')?.querySelector('summary');if(summary)summary.textContent=remind?`Персональный обзор · осталось задач: ${pending.length}`:'Персональный обзор';if(remind)line('Напоминание',`Сегодня ещё не отмечены: ${pending.slice(0,5).map(t=>t.name).join(', ')}${pending.length>5?'…':''}.`);}
     function u7RenderCalendar(){const today=diaryDateInfo().date;u7Month ||= today.slice(0,7);u7Date ||= today;const {start,end}=u7Range(u7Month),days=u7Model().days,root=document.getElementById('u7-calendar');root.replaceChildren();document.getElementById('u7-month-label').textContent=u7MonthName(u7Month);document.getElementById('u7-prev-month').disabled=u7Month<='1900-01';document.getElementById('u7-next-month').disabled=u7Month>='2099-12';for(const label of ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'])root.append(u6El('span','u7-weekday',label));for(let i=0;i<(new Date(start+'T00:00:00Z').getUTCDay()+6)%7;i++)root.append(u6El('span'));for(let date=start;date<=end;date=shiftDate(date,1)){const d=date,task=u3TasksFor(days.get(date),'all'),r=u7Rest(date),pct=task?.length?Math.round(task.filter(t=>t.done).length/task.length*100):null;const button=u6Button(String(Number(date.slice(-2))),()=>{u7Date=d;u7RenderCalendar();},'u7-day');button.setAttribute('aria-pressed',String(date===u7Date));button.classList.toggle('u7-current',date===today);button.classList.toggle('u7-future',date>today);button.dataset.level=r.all?'rest':pct===null?'none':pct===100?'full':pct>0?'partial':'zero';button.append(u6El('small','',r.all?'Отдых':pct!==null?pct+'%':date>today?'·':task?.length===0?'—':'?'));button.setAttribute('aria-label',formatDiaryDate(date)+(r.all?', отдых':pct!==null?', '+pct+'%':''));root.append(button);}u7RenderEditor();u7RenderReport();}
     function u7SelectDate(date){if(!u3ValidDate(date))return;u7Date=date;u7Month=date.slice(0,7);u7RenderCalendar();}
     function u7RawRecord(date){const week=shiftDate(date,-((new Date(date+'T00:00:00Z').getUTCDay()+6)%7)),live=week===u5Store.getItem(WEEK_KEY);const history=getHistory();const index=history.findLastIndex(r=>r?.weekStart===week);const record=live?snapshotWeek(week):index>=0?history[index]:null;return {week,live,history,index,record,day:Math.round((Date.parse(date)-Date.parse(week))/86400000)};}
