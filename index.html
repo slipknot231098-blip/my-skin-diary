@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мой Дневник Ухода</title>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
+    <meta name="theme-color" content="#426b53">
     
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -914,12 +910,24 @@
         .u4-expense-row strong {text-align:right;font-size:12px;overflow-wrap:anywhere;}
         @media(max-width:650px){.u4-summary{grid-template-columns:1fr;gap:8px}.u4-cards,.u4-fields,.u4-search{grid-template-columns:1fr}.u4-wide{grid-column:auto}.u4-expense-row{grid-template-columns:52px minmax(0,1fr) minmax(60px,auto);gap:6px}.u4-budget form{width:100%}.u4-budget input{flex:1;min-width:90px}.u4-tabs button{font-size:11px;padding:8px}.u4-head .btn{white-space:normal}}
 
+
+        /* Update 05 — settings, account status and startup guard */
+        [data-u5-locked] .container,[data-u5-locked] .modal,[data-u5-locked] .floating-theme-btn,[data-u5-locked] .floating-achievement-btn {visibility:hidden!important;pointer-events:none!important}
+        #u5-boot {display:none} body[data-u5-locked] #u5-boot {display:grid;place-content:center;text-align:center;position:fixed;inset:0;z-index:20000;background:var(--bg);padding:24px;gap:12px;visibility:visible}
+        #u5-boot img {width:64px;height:64px;margin:auto} #u5-boot p {max-width:400px;color:var(--text-muted);font-size:14px;line-height:1.5}
+        .u5-brand-mark {display:inline-block;width:29px;height:29px;vertical-align:middle;margin-right:8px;flex-shrink:0}
+        #sync-icon {font-size:11px;max-width:170px;white-space:normal;line-height:1.3;text-align:center;font-weight:700;animation:none!important;overflow-wrap:anywhere}
+        [data-state=saved] {color:var(--today-text)} [data-state=pending],[data-state=loading] {color:var(--text-muted)} [data-state=offline],[data-state=conflict] {color:#b77c31} [data-state=error] {color:var(--red)}
+        .u5-settings {display:grid;gap:16px;max-width:940px;margin:0 auto}.u5-panel {padding:20px;min-width:0}.u5-panel h2 {margin:0 0 12px;font-size:17px}.u5-panel p {margin:6px 0;color:var(--text-muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}.u5-settings-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.u5-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.u5-actions .btn {white-space:normal;text-align:left;min-height:40px;border-color:var(--border-color)}.u5-state {font-size:16px;font-weight:800}.u5-zone-form {display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.u5-zone-form input {flex:1;min-width:0;max-width:100%;font-size:14px}.u5-menu-group {display:grid;gap:10px}.u5-menu-group .u2-menu-grid {margin:0}.u5-settings .u2-menu-item {min-width:0}.u5-settings .u2-menu-item span {min-width:0;overflow-wrap:anywhere}.u5-version {text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;color:var(--text-muted);font-size:12px}.u5-version img {width:32px;height:32px}
+        @media(max-width:700px){.u5-settings-grid{grid-template-columns:1fr}.u5-panel{padding:14px}.u5-zone-form .btn{width:100%;justify-content:center}.u5-zone-form input{flex-basis:100%}#sync-icon{max-width:120px}.u5-actions .btn{flex:1 1 120px}.u5-settings .u2-menu-grid{grid-template-columns:1fr}}
+
     </style>
 </head>
-<body data-view="today">
+<body data-view="today" data-u5-locked>
+<div id="u5-boot" role="status"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="><strong>Skin Diary</strong><p id="u5-boot-text">Проверяем аккаунт…</p><button class="btn" type="button" onclick="location.reload()">Повторить загрузку</button></div>
 
 <div class="container">
-    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 04 · v2.0</div></nav>
+    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 05 · v2.5.0</div></nav>
     <div id="uv-alert"></div>
 
     <div class="topbar">
@@ -975,18 +983,14 @@
         <div class="u2-task-grid" id="u2-task-groups"></div>
     </section>
     <header id="u2-section-heading" class="u2-page-head" hidden><div class="u2-eyebrow">Skin Diary</div><h1 id="u2-section-title"></h1><p class="u2-sub" id="u2-section-description"></p></header>
-    <section id="u2-menu" hidden aria-label="Настройки и данные"><div class="u2-menu-grid">
-<button type="button" class="u2-card u2-menu-item" onclick="openSettings()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span><span><strong>Расписание</strong><small>План ухода и привычек</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="openManageItems()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4M4 15l2 2 4-4m3-6h7m-7 8h7"/></svg></span><span><strong>Процедуры и привычки</strong><small>Добавить, удалить или изменить порядок</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="showWeeklyReport()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg></span><span><strong>Итоги недели</strong><small>Отчёт по выполненным задачам</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="openHistory()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v13h14V8m-9 4h4"/></svg></span><span><strong>Архив</strong><small>Прошлые недели и заметки</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="openAchievements()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v5m-4 1h8"/></svg></span><span><strong>Достижения</strong><small>Награды и личные цели</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="toggleDarkMode()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></span><span><strong>Тема оформления</strong><small>Светлая / тёмная</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="downloadBackup()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></span><span><strong>Скачать бэкап</strong><small>Резервная копия данных JSON</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="document.getElementById('restoreInput').click()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 17v4h16v-4"/></svg></span><span><strong>Восстановить</strong><small>Импорт резервной копии</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="u2PrintDiary()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></svg></span><span><strong>Печать / PDF</strong><small>Сохранить недельный дневник</small></span></button>
-<button type="button" class="u2-card u2-menu-item" onclick="openTagsModal()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11Z"/></svg></span><span><strong>Теги кожи</strong><small>Настроить быстрые заметки</small></span></button>
-</div><p class="u2-sub" style="margin:20px 0;text-align:center">Skin Diary · Update 04 · v2.0</p></section>
+    <section id="u2-menu" hidden aria-label="Настройки и данные"><div class="u5-settings">
+      <div class="u5-settings-grid"><article class="u2-card u5-panel"><h2>Аккаунт</h2><strong id="u5-account">—</strong><p>Данные каждого аккаунта и гостевого дневника хранятся отдельно в этом браузере.</p><div class="u5-actions"><button class="btn btn-primary" type="button" id="u5-account-action" onclick="currentUser?logout():openAuthModal()">Войти</button></div></article>
+      <article class="u2-card u5-panel"><h2>Синхронизация</h2><div class="u5-state" id="u5-sync-state" role="status" aria-live="polite">Подключение…</div><p id="u5-sync-detail"></p><div class="u5-actions"><button class="btn" type="button" onclick="u5Retry()">Повторить</button><button class="btn" type="button" onclick="u5LoadCloud()">Загрузить из облака</button></div></article></div>
+      <article class="u2-card u5-panel"><h2>Часовой пояс</h2><p>Определяет дату, приветствие, расписание и статистику сайта. Telegram остаётся на прежнем времени.</p><form class="u5-zone-form" onsubmit="u5SaveZone(event)"><input class="form-input" id="u5-zone" list="u5-zone-list" aria-label="Часовой пояс IANA" autocomplete="off" required><datalist id="u5-zone-list"><option value="Europe/Moscow"><option value="Europe/Vienna"><option value="Asia/Yekaterinburg"><option value="UTC"></datalist><button class="btn btn-primary" type="submit">Сохранить</button></form></article>
+      <div class="u5-menu-group"><h2 class="u3-title">Персонализация и расписание</h2><div class="u2-menu-grid"><button type="button" class="u2-card u2-menu-item" onclick="openSettings()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span><span><strong>Расписание</strong><small>План ухода и привычек</small></span></button><button type="button" class="u2-card u2-menu-item" onclick="openManageItems()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4M4 15l2 2 4-4m3-6h7m-7 8h7"/></svg></span><span><strong>Процедуры и привычки</strong><small>Добавить, удалить или изменить порядок</small></span></button><button type="button" class="u2-card u2-menu-item" onclick="toggleDarkMode()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></span><span><strong>Тема оформления</strong><small>Светлая / тёмная</small></span></button><button type="button" class="u2-card u2-menu-item" onclick="openTagsModal()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11Z"/></svg></span><span><strong>Теги кожи</strong><small>Настроить быстрые заметки</small></span></button></div></div>
+      <div class="u5-menu-group"><h2 class="u3-title">История и достижения</h2><div class="u2-menu-grid"><button type="button" class="u2-card u2-menu-item" onclick="showWeeklyReport()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg></span><span><strong>Итоги недели</strong><small>Отчёт по выполненным задачам</small></span></button><button type="button" class="u2-card u2-menu-item" onclick="openHistory()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v13h14V8m-9 4h4"/></svg></span><span><strong>Архив</strong><small>Прошлые недели и заметки</small></span></button><button type="button" class="u2-card u2-menu-item" onclick="openAchievements()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v5m-4 1h8"/></svg></span><span><strong>Достижения</strong><small>Награды и личные цели</small></span></button></div></div>
+      <div class="u5-menu-group"><h2 class="u3-title">Резервные копии и данные</h2><div class="u2-menu-grid"><button type="button" class="u2-card u2-menu-item" onclick="downloadBackup()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></span><span><strong>Скачать бэкап</strong><small>Резервная копия данных JSON</small></span></button><button type="button" class="u2-card u2-menu-item" onclick="document.getElementById('restoreInput').click()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 17v4h16v-4"/></svg></span><span><strong>Восстановить</strong><small>Импорт резервной копии</small></span></button><button type="button" class="u2-card u2-menu-item" onclick="u2PrintDiary()"><span class="u2-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></svg></span><span><strong>Печать / PDF</strong><small>Сохранить недельный дневник</small></span></button></div><article class="u2-card u5-panel" id="u5-recovery" hidden><h2>Страховочная копия</h2><p>Предыдущая локальная версия, сохранённая перед восстановлением или ручной загрузкой из облака.</p><button class="btn" type="button" onclick="u5DownloadRecovery()">Скачать страховочную копию</button></article><article class="u2-card u5-panel" id="u5-legacy" hidden><h2>Записи прежней версии</h2><p>Если старые локальные записи не были перенесены в облако, сохрани отдельную копию. Восстановление не объединяет две версии автоматически.</p><button class="btn" type="button" onclick="u5DownloadLegacy()">Скачать старый бэкап</button></article></div>
+      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 05 · v2.5.0</span></div></div></section>
     <section id="u3-analytics" hidden aria-label="Расширенная аналитика">
       <div class="u2-card">
         <div class="u3-controls">
@@ -1244,7 +1248,60 @@
 <button class="floating-achievement-btn" onclick="openAchievements()">🏆</button>
 <button class="floating-theme-btn" id="themeToggleBtn" onclick="toggleDarkMode()">🌙</button>
 
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script>
+    // Update 05 — separate browser data per authenticated Firebase UID.
+    const U5_VERSION='2.5.0', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
+    const U5_SCOPE=sessionStorage.getItem('skinDiary:v5:scope')||'guest';
+    const U5_DATA_KEY=U5_PREFIX+'data:'+U5_SCOPE, U5_META_KEY=U5_PREFIX+'sync:'+U5_SCOPE, U5_RECOVERY_KEY=U5_PREFIX+'recovery:'+U5_SCOPE;
+    const u5Key=k=>/^(?:check-[0-6]-.+|habit-[0-6]-.+|note-[0-6]|habit_perfect_[0-6]|weeklyHistory|userSchedule|userHabitSchedule|customSkinColumns_v2|customHabitColumns_v2|userProducts|userProductsBudget_v1|quickTags|diaryWeekStart_v1|weekRolloverPending_v1|weekRolloverRecovery_v1|unlockedAchievements|darkMode|userCity|customHeaderTitle|routine_timer_end|diaryTimeZone_v1|daily_advice_\d{4}-\d{2}-\d{2}_block\d+)$/.test(k);
+    function u5ReadJSON(key,fallback){const raw=U5_NATIVE.getItem(key);return raw===null?fallback:JSON.parse(raw);}
+    let u5CachedRaw=null,u5CachedData=Object.create(null),u5StorageError=false;
+    function u5Data(){const raw=U5_NATIVE.getItem(U5_DATA_KEY);if(raw!==u5CachedRaw){const obj=raw===null?{}:JSON.parse(raw);if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Повреждено локальное хранилище');u5CachedData=Object.assign(Object.create(null),obj);u5CachedRaw=raw;}return u5CachedData;}
+    function u5Write(data){const raw=JSON.stringify(data);try{U5_NATIVE.setItem(U5_DATA_KEY,raw);u5CachedRaw=raw;u5CachedData=Object.assign(Object.create(null),data);u5StorageError=false;}catch(e){u5StorageError=true;u5Status('error','Не удалось записать на устройство. Освободите место и повторите.');throw e;}}
+    const u5Store=new Proxy({getItem(k){return u5Data()[String(k)]??null;},setItem(k,v){k=String(k);v=String(v);if(!u5Key(k))throw Error('Неизвестный ключ дневника');if(u5Data()[k]===v)return;u5Write({...u5Data(),[k]:v});if(u5SyncKey(k))queueSync();},removeItem(k){k=String(k);if(!Object.hasOwn(u5Data(),k))return;const next={...u5Data()};delete next[k];u5Write(next);if(u5SyncKey(k))queueSync();},key(i){return Object.keys(u5Data())[i]??null;}},{get(t,k){return k==='length'?Object.keys(u5Data()).length:Reflect.get(t,k);},ownKeys(){return Object.keys(u5Data());},getOwnPropertyDescriptor(t,k){return Object.hasOwn(u5Data(),k)?{enumerable:true,configurable:true}:undefined;}});
+    const u5SyncKey=k=>u5Key(k)&&!k.startsWith('daily_advice_');
+    function u5Clean(obj, syncOnly=false){const out=Object.create(null);if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Неверный формат дневника');for(const k of Object.keys(obj)){if(!(syncOnly?u5SyncKey(k):u5Key(k)))continue;const v=obj[k];if(typeof v!=='string')throw Error('Неверное значение: '+k);out[k]=v;}return out;}
+    function u5Canonical(obj){return JSON.stringify(Object.fromEntries(Object.keys(obj).sort().map(k=>[k,obj[k]])));}
+    function u5Snapshot(){return u5Clean(u5Data(),true);}
+    function u5LegacyRaw(){const obj=Object.create(null);for(let i=0;i<U5_NATIVE.length;i++){const k=U5_NATIVE.key(i);if(u5Key(k))obj[k]=U5_NATIVE.getItem(k);}return obj;}
+    function u5LegacyOwner(){return U5_NATIVE.getItem(U5_PREFIX+'legacyOwner');}
+    function u5Legacy(){return u5LegacyOwner()===U5_SCOPE?u5LegacyRaw():{};}
+    function u5ClaimLegacy(){const owner=u5LegacyOwner();if(owner&&owner!==U5_SCOPE)return false;if(!owner){if(!confirm('Старое хранилище не имеет владельца. Подтвердите, что эти записи принадлежат вам и их можно привязать к текущему дневнику.'))return false;U5_NATIVE.setItem(U5_PREFIX+'legacyOwner',U5_SCOPE);}return true;}
+    function u5Substantive(obj){return Object.keys(obj).some(k=>!/^daily_advice_|^habit_perfect_|^weekRollover|^diaryWeekStart_v1$|^userCity$/.test(k));}
+    function u5Zone(value){try{if(typeof value!=='string'||value.length>100)return null;return new Intl.DateTimeFormat('en',{timeZone:value}).resolvedOptions().timeZone;}catch{return null;}}
+    let u5ReadyFlag=false,u5AuthVerified=false,u5DomReady=false,u5BootCallbacks=[],u5Switching=false,u5Conflict=false,u5Pulling=false,u5StatusName='loading',u5StatusDetail='Проверяем аккаунт…',u5RetryTimer=null;
+    function u5Status(state,detail){u5StatusName=state;u5StatusDetail=detail||'';const labels={loading:'Подключение…',saved:'Сохранено в облаке',pending:'Синхронизация…',offline:'Сохранено на устройстве',local:'Локальный дневник',error:'Ошибка сохранения',conflict:'Разные версии данных'};const label=labels[state]||state;for(const id of ['sync-icon','u5-sync-state']){const el=document.getElementById(id);if(el){el.textContent=label;el.dataset.state=state;el.title=u5StatusDetail;el.classList.toggle('syncing',state==='pending');}}const el=document.getElementById('u5-sync-detail');if(el)el.textContent=u5StatusDetail;const boot=document.getElementById('u5-boot-text');if(boot&&!u5ReadyFlag)boot.textContent=detail||label;}
+    function u5WhenReady(fn){u5BootCallbacks.push(fn);u5TryBoot();}
+    function u5TryBoot(){if(!u5DomReady||!u5AuthVerified||u5ReadyFlag||u5Switching)return;u5ReadyFlag=true;for(const fn of u5BootCallbacks.splice(0)){try{fn();}catch(e){console.error('Init',e);u5Status('error','Ошибка запуска дневника');}}document.body.removeAttribute('data-u5-locked');u5UpdateMenu();if(!currentUser)u5Status('local','Записи сохраняются только в этом браузере. Вход нужен для облака.');else if(!navigator.onLine)u5Status('offline','Изменения останутся в этом браузере до восстановления связи.');}
+    function u5SwitchScope(scope){u5Switching=true;clearTimeout(syncTimeout);clearTimeout(u5RetryTimer);document.body.setAttribute('data-u5-locked','');sessionStorage.setItem('skinDiary:v5:scope',scope);location.reload();}
+    function u5Meta(){try{return u5ReadJSON(U5_META_KEY,null);}catch{return null;}}
+    function u5SetMeta(raw){U5_NATIVE.setItem(U5_META_KEY,JSON.stringify({raw}));cloudBaseline=raw;cloudBaselineUid=currentUser?.uid||null;}
+    function u5RemoteData(raw){return raw===null?{}:u5Clean(JSON.parse(raw),true);}
+    function u5Dirty(raw){return u5Canonical(u5Snapshot())!==u5Canonical(u5RemoteData(raw));}
+    function u5CloudInstall(raw){const remote=u5Validate(u5RemoteData(raw));const next={...remote};for(const [k,v] of Object.entries(u5Data()))if(!u5SyncKey(k))next[k]=v;u5Write(next);u5SetMeta(raw);u5SwitchScope(U5_SCOPE);}
+    function u5OfferLegacy(){if(u5Substantive(u5Data())||!u5Substantive(u5LegacyRaw())||(u5LegacyOwner()&&u5LegacyOwner()!==U5_SCOPE)||U5_NATIVE.getItem(U5_PREFIX+'legacyAsked:'+U5_SCOPE))return;U5_NATIVE.setItem(U5_PREFIX+'legacyAsked:'+U5_SCOPE,'1');if(confirm('Найдены записи старой версии, не привязанные к аккаунту. Перенести их в '+(currentUser?'текущий аккаунт':'гостевой дневник')+'? Выбирайте ОК только если это ваши данные. Исходная копия останется в браузере.')){U5_NATIVE.setItem(U5_PREFIX+'legacyOwner',U5_SCOPE);u5Write(u5Validate(u5Legacy()));u5SwitchScope(U5_SCOPE);}}
+    function u5OnAuth(user){clearTimeout(syncTimeout);clearTimeout(u5RetryTimer);isCloudDataLoaded=false;cloudBaseline=null;cloudBaselineUid=null;u5Conflict=false;currentUser=user;const target=user?'uid:'+user.uid:'guest';if(target!==U5_SCOPE){u5SwitchScope(target);return;}const authBtn=document.getElementById('auth-btn'),userInfo=document.getElementById('user-info'),icon=document.getElementById('sync-icon');authBtn.style.display=user?'none':'inline-flex';userInfo.style.display=user?'flex':'none';icon.style.display='inline-flex';document.getElementById('user-email').textContent=user?.email||'';if(!user){try{u5OfferLegacy();}catch(e){console.warn('Legacy',e);u5Status('error','Старые данные сохранены, перенос не выполнен.');}u5AuthVerified=true;u5TryBoot();return;}const meta=u5Meta();if(meta&&Object.hasOwn(meta,'raw')){cloudBaseline=meta.raw;cloudBaselineUid=user.uid;}if(u5Substantive(u5Data())||meta){u5AuthVerified=true;u5TryBoot();}pullFromCloud(user.uid);setTimeout(()=>{if(!u5Switching&&currentUser?.uid===user.uid&&!u5AuthVerified){u5AuthVerified=true;u5Status(navigator.onLine?'loading':'offline','Облако ещё не ответило; локальный дневник доступен.');u5TryBoot();}},5000);}
+    function u5Retry(){if(!currentUser||u5Switching)return;if(!navigator.onLine){u5Status('offline','Локальные записи сохранены. Повторим после подключения.');return;}pullFromCloud(currentUser.uid);}
+    function u5ScheduleRetry(){clearTimeout(u5RetryTimer);if(navigator.onLine&&!u5Conflict)u5RetryTimer=setTimeout(u5Retry,15000);}
+    function queueSync(){if(!u5ReadyFlag||u5Switching||u5StorageError)return;if(!currentUser){u5Status('local','Записи сохраняются только на этом устройстве.');return;}if(u5Conflict)return;if(!navigator.onLine){u5Status('offline','Локальные записи сохранены. Отправим после подключения.');return;}if(!isCloudDataLoaded||!db||cloudBaselineUid!==currentUser.uid){if(!u5Pulling)u5ScheduleRetry();return;}if(!u5Dirty(cloudBaseline)){if(!syncInFlight)u5Status('saved','Локальная версия совпадает с последней подтверждённой облачной версией.');return;}u5Status('pending','Изменения записаны на устройство. Отправляем в облако.');clearTimeout(syncTimeout);const uid=currentUser.uid;syncTimeout=setTimeout(async()=>{if(u5Switching||currentUser?.uid!==uid||!isCloudDataLoaded||u5Conflict)return;if(syncInFlight){queueSync();return;}if(!navigator.onLine){u5Status('offline','Изменения сохранены на устройстве.');return;}const ref=db.collection('users').doc(uid),expected=cloudBaseline;const snapshot=u5Snapshot();const old=expected===null?{}:JSON.parse(expected);const unknown=Object.fromEntries(Object.entries(old).filter(([k])=>!u5SyncKey(k)));const serialized=JSON.stringify({...unknown,...snapshot});syncInFlight=true;try{await db.runTransaction(async tx=>{const doc=await tx.get(ref);const actual=doc.exists?(doc.data().diaryData??null):null;if(actual!==expected)throw Error('SYNC_CONFLICT');tx.set(ref,{diaryData:serialized,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});});if(u5Switching||currentUser?.uid!==uid)return;u5SetMeta(serialized);u5Status('saved','Изменения подтверждены Firebase.');}catch(e){if(u5Switching||currentUser?.uid!==uid)return;isCloudDataLoaded=false;if(e.message==='SYNC_CONFLICT'){u5Conflict=true;u5Status('conflict','Облако изменилось на другом устройстве. Обе версии сохранены. Используйте бэкап или загрузку облачной версии в настройках.');}else{u5Status(navigator.onLine?'error':'offline','Локальные записи сохранены; отправка не подтверждена.');u5ScheduleRetry();}}finally{syncInFlight=false;if(!u5Conflict&&isCloudDataLoaded&&u5Dirty(cloudBaseline))queueSync();}},900);}
+    async function pullFromCloud(uid){if(!db||u5Pulling||syncInFlight||u5Switching)return;u5Pulling=true;clearTimeout(syncTimeout);u5Status('loading','Проверяем облачную версию…');try{const doc=await db.collection('users').doc(uid).get({source:'server'});if(u5Switching||currentUser?.uid!==uid)return;const raw=doc.exists?(doc.data().diaryData??null):null,remote=u5RemoteData(raw),meta=u5Meta(),local=u5Snapshot();const same=u5Canonical(local)===u5Canonical(remote);if(meta&&Object.hasOwn(meta,'raw')){if(raw!==meta.raw&&!same){if(u5Canonical(local)===u5Canonical(u5RemoteData(meta.raw))){u5CloudInstall(raw);return;}u5Conflict=true;u5Status('conflict','Локальная и облачная версии изменились. Автоматическая перезапись остановлена.');return;}}else if(raw!==null&&!same){if(!u5Substantive(local)){u5CloudInstall(raw);return;}u5Conflict=true;u5Status('conflict','Найдены разные версии дневника. Обе сохранены; выберите резервную копию или загрузку облака.');return;}else if(raw===null&&!u5Substantive(local)){u5SetMeta(raw);u5OfferLegacy();if(u5Switching)return;}u5SetMeta(raw);u5Conflict=false;isCloudDataLoaded=true;u5Status('saved','Облачная версия проверена.');}catch(e){console.warn('Cloud load',e);isCloudDataLoaded=false;u5Status(navigator.onLine?'error':'offline','Не удалось проверить облако. Локальные данные доступны.');u5ScheduleRetry();}finally{u5Pulling=false;if(!u5Switching&&currentUser?.uid===uid){u5AuthVerified=true;u5TryBoot();if(isCloudDataLoaded)queueSync();}}}
+    async function u5LoadCloud(){if(!currentUser||!db||!navigator.onLine||syncInFlight||u5Pulling)return alert('Нужны вход, интернет и завершение текущего сохранения.');if(!confirm('Скачать резервную копию локального дневника и заменить его облачной версией? Изменения из копии автоматически не объединятся.'))return;try{const uid=currentUser.uid;const doc=await db.collection('users').doc(uid).get({source:'server'});if(currentUser?.uid!==uid||u5Switching)return;const raw=doc.exists?(doc.data().diaryData??null):null;if(raw===null)return alert('В облаке пока нет дневника.');u5Validate(u5RemoteData(raw));u5KeepRecovery();downloadBackup();u5CloudInstall(raw);}catch(e){alert('Не удалось загрузить облако: '+e.message);}}
+    function u5Validate(obj){const data=u5Clean(obj);for(const [k,v] of Object.entries(data)){if(/^check-|^habit-|^habit_perfect_/.test(k)&&!['true','false'].includes(v))throw Error('Неверная отметка '+k);if(k==='diaryTimeZone_v1'&&!u5Zone(v))throw Error('Неверный часовой пояс');if(k==='diaryWeekStart_v1'&&(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v+'T00:00:00Z').getUTCDay()!==1))throw Error('Неверная дата недели');if(['weeklyHistory','customSkinColumns_v2','customHabitColumns_v2','userProducts','quickTags','unlockedAchievements'].includes(k)){const a=JSON.parse(v);if(!Array.isArray(a))throw Error('Ожидается список: '+k);if(k.includes('Columns')&&a.some(c=>!c||typeof c.id!=='string'||!c.id||typeof c.name!=='string'))throw Error('Неверный список процедур');if(k==='quickTags'&&a.some(t=>typeof t!=='string'))throw Error('Неверные теги');if(['weeklyHistory','userProducts'].includes(k)&&a.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Неверные записи: '+k);}if(['userSchedule','userHabitSchedule'].includes(k)){const s=JSON.parse(v);if(!s||typeof s!=='object'||Array.isArray(s)||Object.values(s).some(a=>!Array.isArray(a)||a.length!==7||a.some(x=>x!==0&&x!==1)))throw Error('Неверное расписание');}if(k==='userProductsBudget_v1'&&(!Number.isFinite(Number(v))||Number(v)<0))throw Error('Неверный бюджет');}return data;}
+    function u5SaveFile(data,name,scope){const payload={format:'SkinDiaryBackup',version:2,createdAt:new Date().toISOString(),account:scope==='legacy'?null:scope,data};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+    function u5KeepRecovery(){U5_NATIVE.setItem(U5_RECOVERY_KEY,JSON.stringify({createdAt:new Date().toISOString(),data:u5Clean(u5Data())}));}
+    function u5DownloadRecovery(){try{const r=u5ReadJSON(U5_RECOVERY_KEY,null);if(!r)return alert('Страховочной копии ещё нет.');u5SaveFile(u5Validate(r.data),'skin-diary-before-restore.json',U5_SCOPE);}catch(e){alert('Не удалось открыть страховочную копию: '+e.message);}}
+    function downloadBackup(){u5SaveFile(u5Clean(u5Data()),`skin-diary-${diaryDateInfo().date}.json`,U5_SCOPE);}
+    function u5DownloadLegacy(){if(!u5ClaimLegacy())return;const d=u5Legacy();if(!Object.keys(d).length)return alert('Старых локальных записей нет.');u5SaveFile(d,'skin-diary-legacy.json','legacy');}
+    async function restoreBackup(event){const f=event.target.files?.[0];event.target.value='';if(!f)return;try{if(f.size>8*1024*1024)throw Error('Файл слишком большой');const parsed=JSON.parse(await f.text());if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('Неверный JSON');const modern=parsed.format==='SkinDiaryBackup';if(modern&&parsed.version!==2)throw Error('Неизвестная версия бэкапа');if(modern&&typeof parsed.account==='string'&&parsed.account.startsWith('uid:')&&parsed.account!==U5_SCOPE)throw Error('Копия принадлежит другому аккаунту');const data=u5Validate(modern?parsed.data:parsed);if(!Object.keys(data).length)throw Error('Нет записей дневника');if(!confirm(`В копии ${Object.keys(data).length} записей. Скачать текущий бэкап и заменить локальный дневник выбранной копией?`))return;u5KeepRecovery();downloadBackup();u5Write(data);u5SwitchScope(U5_SCOPE);}catch(e){alert('Восстановление не выполнено: '+e.message);}}
+    function u5UpdateMenu(){const e=document.getElementById('u5-account');if(e)e.textContent=currentUser?.email||'Гостевой дневник';const b=document.getElementById('u5-account-action');if(b)b.textContent=currentUser?'Выйти':'Войти';const z=document.getElementById('u5-zone');if(z)z.value=DIARY_TZ;const l=document.getElementById('u5-legacy');if(l)l.hidden=!auth||!!(u5LegacyOwner()&&u5LegacyOwner()!==U5_SCOPE)||!Object.keys(u5LegacyRaw()).length;const rec=document.getElementById('u5-recovery');if(rec)rec.hidden=!U5_NATIVE.getItem(U5_RECOVERY_KEY);u5Status(u5StatusName,u5StatusDetail);}
+    function u5SaveZone(event){event.preventDefault();const zone=u5Zone(document.getElementById('u5-zone').value.trim());if(!zone)return alert('Укажите часовой пояс IANA, например Europe/Moscow или Europe/Vienna.');const now=new Date();const before=diaryDateInfo(now).week;const old=DIARY_TZ;DIARY_TZ=zone;const after=diaryDateInfo(now).week;DIARY_TZ=old;if(before!==after)return alert('Сейчас в этих часовых поясах разные календарные недели. Измените пояс, когда недели совпадут, чтобы не перенести отметки в архив преждевременно.');try{u5Store.setItem('diaryTimeZone_v1',zone);u5SwitchScope(U5_SCOPE);}catch(e){alert('Не удалось сохранить часовой пояс.');}}
+    const u5Formatters=new Map();function u5DateFormatter(zone){if(!u5Formatters.has(zone))u5Formatters.set(zone,new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}));return u5Formatters.get(zone);}
+    const u5Libraries={};function u5Library(name,url){if(window[name])return Promise.resolve();if(u5Libraries[name])return u5Libraries[name];return u5Libraries[name]=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.async=true;s.onload=resolve;s.onerror=()=>{delete u5Libraries[name];s.remove();reject(Error(name+' недоступен'));};document.head.append(s);});}
+    function u5LoadCharts(){return u5Library('Chart','https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js').then(()=>{updateSkinStats();updateHabitsStats();u2ResizeCharts();}).catch(()=>{console.warn('Графики Chart.js недоступны; новая аналитика работает без библиотеки.');});}
+
     document.addEventListener('click', function(e) {
         const target = e.target.closest('.btn, .tab-btn, .chart-tab-btn');
         if (!target) return;
@@ -1263,13 +1320,13 @@
     let noteSaveTimeout = null;
     let timerInterval = null;
     function toggleTimer() {
-        const end = parseInt(localStorage.getItem('routine_timer_end') || '0');
+        const end = parseInt(u5Store.getItem('routine_timer_end') || '0');
         if (end > Date.now()) {
-            localStorage.removeItem('routine_timer_end');
+            u5Store.removeItem('routine_timer_end');
             updateTimerUI();
         } else {
             const newEnd = Date.now() + 3600000;
-            localStorage.setItem('routine_timer_end', newEnd);
+            u5Store.setItem('routine_timer_end', newEnd);
             updateTimerUI();
             playDing();
         }
@@ -1278,7 +1335,7 @@
     function updateTimerUI() {
         const btn = document.getElementById('global-timer-btn');
         if (!btn) return;
-        const end = parseInt(localStorage.getItem('routine_timer_end') || '0');
+        const end = parseInt(u5Store.getItem('routine_timer_end') || '0');
         
         if (!end || end < Date.now()) {
             if (end && end < Date.now()) {
@@ -1290,7 +1347,7 @@
                 document.body.appendChild(toast);
                 setTimeout(() => toast.classList.add('show'), 100);
                 setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 500); }, 6000);
-                localStorage.removeItem('routine_timer_end');
+                u5Store.removeItem('routine_timer_end');
             }
             btn.innerHTML = '⏱️ Таймер';
             btn.classList.remove('active');
@@ -1307,24 +1364,21 @@
             }
         }
     }
-    setInterval(updateTimerUI, 1000);
+
 
     function safeParse(key, defaultVal) {
         try {
-            const val = localStorage.getItem(key);
+            const val = u5Store.getItem(key);
             if (!val || val === 'undefined' || val === 'null') return defaultVal;
             const parsed = JSON.parse(val);
             return parsed !== null ? parsed : defaultVal;
         } catch(e) { return defaultVal; }
     }
 
-    const DIARY_TZ = 'Europe/Moscow';
+    let DIARY_TZ = u5Zone(u5Store.getItem('diaryTimeZone_v1')) || 'Europe/Moscow';
     const WEEK_KEY = 'diaryWeekStart_v1';
     function diaryDateInfo(now = new Date()) {
-        const parts = new Intl.DateTimeFormat('en-GB', {
-            timeZone: DIARY_TZ, year: 'numeric', month: '2-digit', day: '2-digit',
-            hour: '2-digit', hourCycle: 'h23'
-        }).formatToParts(now);
+        const parts = u5DateFormatter(DIARY_TZ).formatToParts(now);
         const val = k => parts.find(p => p.type === k).value;
         const date = `${val('year')}-${val('month')}-${val('day')}`;
         const utc = new Date(date + 'T00:00:00Z');
@@ -1367,32 +1421,13 @@
             auth = firebase.auth();
             db = firebase.firestore();
 
-            auth.onAuthStateChanged(user => {
-                clearTimeout(syncTimeout);
-                isCloudDataLoaded = false;
-                cloudBaseline = null; cloudBaselineUid = null;
-                currentUser = user;
-                const authBtn = document.getElementById('auth-btn');
-                const userInfo = document.getElementById('user-info');
-                const syncIcon = document.getElementById('sync-icon');
-                
-                if (user) {
-                    if(userInfo) userInfo.style.display = 'flex';
-                    if(authBtn) authBtn.style.display = 'none';
-                    if(syncIcon) syncIcon.style.display = 'inline-block';
-                    document.getElementById('user-email').textContent = user.email;
-                    pullFromCloud(user.uid);
-                } else {
-                    if(userInfo) userInfo.style.display = 'none';
-                    if(authBtn) authBtn.style.display = 'inline-flex';
-                    if(syncIcon) syncIcon.style.display = 'none';
-                    isCloudDataLoaded = false;
-                }
+            auth.onAuthStateChanged(user => u5OnAuth(user), error => {
+                console.warn('Auth',error);u5Status('error','Не удалось подтвердить аккаунт. Обновите страницу для повторной попытки.');
             });
         }
     } catch(e) { console.log("Firebase init error", e); }
 
-    function openAuthModal() { document.getElementById('authModal').style.display = 'block'; }
+    function openAuthModal() { if(!auth){alert('Firebase недоступен. Локальный дневник можно использовать без входа.');return;}document.getElementById('authModal').style.display = 'block'; }
     function closeAuthModal() { document.getElementById('authModal').style.display = 'none'; document.getElementById('authError').style.display = 'none'; }
 
     let isLoginMode = true;
@@ -1430,101 +1465,7 @@
         });
     }
 
-    function logout() { if(auth) auth.signOut(); }
-
-    function queueSync() {
-        if (!currentUser || !isCloudDataLoaded || !db) return;
-        const syncIcon = document.getElementById('sync-icon');
-        if(syncIcon) {
-            syncIcon.textContent = '☁️';
-            syncIcon.classList.add('syncing');
-        }
-
-        clearTimeout(syncTimeout);
-        const uid = currentUser.uid;
-        syncTimeout = setTimeout(() => {
-            if (!currentUser || currentUser.uid !== uid || cloudBaselineUid !== uid || !isCloudDataLoaded) return;
-            if (syncInFlight) { queueSync(); return; }
-            const data = {};
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                data[key] = localStorage.getItem(key);
-            }
-            const ref = db.collection('users').doc(uid);
-            const serialized = JSON.stringify(data);
-            const expected = cloudBaseline;
-            syncInFlight = true;
-            db.runTransaction(async tx => {
-                const remote = await tx.get(ref);
-                const actual = remote.exists ? (remote.data().diaryData ?? null) : null;
-                if (actual !== expected) throw new Error('SYNC_CONFLICT');
-                tx.set(ref, {diaryData: serialized, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge:true});
-            }).then(() => {
-                if (!currentUser || currentUser.uid !== uid) return;
-                cloudBaseline = serialized;
-                if(syncIcon) {
-                    syncIcon.textContent = '✅';
-                    syncIcon.classList.remove('syncing');
-                }
-            }).catch(err => {
-                if (!currentUser || currentUser.uid !== uid) return;
-                if (err.message === 'SYNC_CONFLICT') {
-                    isCloudDataLoaded = false;
-                    alert('Облачные данные изменились на другом устройстве. Локальные записи сохранены; выгрузите резервную копию перед повторным входом. Автоматическая перезапись остановлена.');
-                }
-                if(syncIcon) {
-                    syncIcon.textContent = '❌';
-                    syncIcon.classList.remove('syncing');
-                }
-            }).finally(() => { syncInFlight = false; });
-        }, 2000);
-    }
-
-    function pullFromCloud(uid) {
-        if (!db) return;
-        const syncIcon = document.getElementById('sync-icon');
-        db.collection('users').doc(uid).get().then(doc => {
-            if (!currentUser || currentUser.uid !== uid) return;
-            const raw = doc.exists ? (doc.data().diaryData ?? null) : null;
-            const cloudData = raw ? JSON.parse(raw) : null;
-            const accepted = sessionStorage.getItem('diaryAcceptedCloud_v1');
-            sessionStorage.removeItem('diaryAcceptedCloud_v1');
-            if (accepted === JSON.stringify([uid, raw])) {
-                cloudBaseline = raw; cloudBaselineUid = uid; isCloudDataLoaded = true; queueSync(); return;
-            }
-            const keyPattern = /^(check-|habit-|note-|weeklyHistory$|userSchedule$|userHabitSchedule$|customSkinColumns_v2$|customHabitColumns_v2$|userProducts$|userProductsBudget_v1$|quickTags$|diaryWeekStart_v1$|weekRolloverPending_v1$|weekRolloverRecovery_v1$|habit_perfect_)/;
-            const localKeys = Object.keys(localStorage).filter(k => keyPattern.test(k));
-            const localHasData = localKeys.some(k => k !== WEEK_KEY && !/^habit_perfect_|^weekRollover/.test(k));
-            if (cloudData) {
-                const relevant = new Set([...localKeys, ...Object.keys(cloudData).filter(k => keyPattern.test(k))]);
-                const different = [...relevant].some(k => k !== WEEK_KEY && !/^habit_perfect_|^weekRollover/.test(k) && localStorage.getItem(k) !== (cloudData[k] ?? null));
-                if (different && localHasData) {
-                    if (!confirm('Локальные и облачные записи различаются. ОК: сохранить локальный бэкап и загрузить облачную версию. Отмена: оставить локальные данные без синхронизации.')) {
-                        if (syncIcon) { syncIcon.textContent='⚠️'; syncIcon.title='Синхронизация остановлена: разные версии'; }
-                        return;
-                    }
-                    downloadBackup();
-                }
-                const weekDiff = cloudData[WEEK_KEY] && cloudData[WEEK_KEY] !== localStorage.getItem(WEEK_KEY);
-                if (different || weekDiff || !localHasData) {
-                    // Cloud is authoritative only after explicit consent, or on an empty device.
-                    localKeys.forEach(k => { if (!Object.hasOwn(cloudData,k)) localStorage.removeItem(k); });
-                    Object.entries(cloudData).forEach(([k,v]) => localStorage.setItem(k, v));
-                    // Legacy cloud records are not date-stamped; ensure migration next load.
-                    if (!cloudData[WEEK_KEY]) localStorage.removeItem(WEEK_KEY);
-                    sessionStorage.setItem('diaryAcceptedCloud_v1', JSON.stringify([uid, raw]));
-                    location.reload();
-                    return;
-                }
-            }
-            if (!cloudData && localHasData && !confirm('В этом аккаунте ещё нет дневника. Загрузить текущие локальные записи в этот аккаунт?')) return;
-            cloudBaseline = raw; cloudBaselineUid = uid; isCloudDataLoaded = true;
-            queueSync();
-        }).catch(err => {
-            console.error('Cloud load:',err); isCloudDataLoaded = false;
-            if (syncIcon) { syncIcon.textContent='❌'; syncIcon.title='Не удалось загрузить облачные данные'; }
-        });
-    }
+    function logout() { if(auth&&confirm('Выйти из аккаунта? Несинхронизированные записи останутся на этом устройстве в вашем дневнике.')) auth.signOut().catch(e=>alert('Не удалось выйти: '+e.message)); }
 
     function showAchievementToast(icon, title) {
         const toast = document.createElement('div');
@@ -1548,7 +1489,7 @@
         let unlocked = getUnlockedAchievements();
         if (!unlocked.includes(id)) {
             unlocked.push(id);
-            localStorage.setItem('unlockedAchievements', JSON.stringify(unlocked));
+            u5Store.setItem('unlockedAchievements', JSON.stringify(unlocked));
             const ach = allAchievements.find(a => a.id === id);
             if (ach) showAchievementToast(ach.icon, ach.title);
             if (document.getElementById('achievementsModal').style.display === 'block') renderAchievements();
@@ -1617,8 +1558,8 @@
 
     function saveTitle() {
         const titleText = document.getElementById('mainTitle').innerText.trim();
-        if (titleText) localStorage.setItem('customHeaderTitle', titleText);
-        else { document.getElementById('mainTitle').innerText = 'Мой Дневник Ухода'; localStorage.removeItem('customHeaderTitle'); }
+        if (titleText) u5Store.setItem('customHeaderTitle', titleText);
+        else { document.getElementById('mainTitle').innerText = 'Мой Дневник Ухода'; u5Store.removeItem('customHeaderTitle'); }
         queueSync();
     }
 
@@ -1645,7 +1586,7 @@
     function toggleDarkMode() {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
-        localStorage.setItem('darkMode', isDark);
+        u5Store.setItem('darkMode', isDark);
         const btn = document.getElementById('themeToggleBtn');
         if(btn) btn.textContent = isDark ? '☀️' : '🌙';
         updateSkinStats(); updateHabitsStats();
@@ -1699,8 +1640,8 @@
     function saveSettings() {
         skinColumns.forEach(col => { currentSkinSettings[col.id] = []; for (let i = 0; i < 7; i++) currentSkinSettings[col.id][i] = document.getElementById(`set-${col.id}-${i}`).checked ? 1 : 0; });
         habitColumns.forEach(col => { currentHabitSettings[col.id] = []; for (let i = 0; i < 7; i++) currentHabitSettings[col.id][i] = document.getElementById(`set-habit-${col.id}-${i}`).checked ? 1 : 0; });
-        localStorage.setItem('userSchedule', JSON.stringify(currentSkinSettings));
-        localStorage.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
+        u5Store.setItem('userSchedule', JSON.stringify(currentSkinSettings));
+        u5Store.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
         closeSettings(); renderSkinTable(); renderHabitsTable();
         queueSync();
     }
@@ -1746,12 +1687,12 @@
 
     function deleteWeek(index) {
         if(confirm("Удалить неделю?")) {
-            let hist = safeParse('weeklyHistory', []); hist.splice(index, 1); localStorage.setItem('weeklyHistory', JSON.stringify(hist));
+            let hist = safeParse('weeklyHistory', []); hist.splice(index, 1); u5Store.setItem('weeklyHistory', JSON.stringify(hist));
             openHistory(); updateSkinStats(); updateHabitsStats(); queueSync();
         }
     }
     function closeHistory() { document.getElementById('historyModal').style.display = "none"; }
-    function clearHistory() { if(confirm("Удалить ВЕСЬ архив?")) { localStorage.removeItem('weeklyHistory'); openHistory(); updateSkinStats(); updateHabitsStats(); queueSync(); } }
+    function clearHistory() { if(confirm("Удалить ВЕСЬ архив?")) { u5Store.removeItem('weeklyHistory'); openHistory(); updateSkinStats(); updateHabitsStats(); queueSync(); } }
 
     // --- БАЗА СОВЕТОВ ДЛЯ САЙТА ---
     const siteTips = [
@@ -1866,7 +1807,7 @@
         quickTags.forEach((tag, index) => {
             let div = document.createElement('div');
             div.className = 'manage-item';
-            div.innerHTML = `<div class="manage-item-name">${tag}</div><button class="btn-del-manage" onclick="deleteQuickTag(${index})">🗑️</button>`;
+            div.innerHTML = `<div class="manage-item-name">${escapeHTML(tag)}</div><button class="btn-del-manage" onclick="deleteQuickTag(${index})">🗑️</button>`;
             list.appendChild(div);
         });
     }
@@ -1876,7 +1817,7 @@
         const val = input.value.trim();
         if (!val) return;
         quickTags.push(val);
-        localStorage.setItem('quickTags', JSON.stringify(quickTags));
+        u5Store.setItem('quickTags', JSON.stringify(quickTags));
         input.value = '';
         renderManageTagsList();
         queueSync();
@@ -1884,7 +1825,7 @@
 
     function deleteQuickTag(index) {
         quickTags.splice(index, 1);
-        localStorage.setItem('quickTags', JSON.stringify(quickTags));
+        u5Store.setItem('quickTags', JSON.stringify(quickTags));
         renderManageTagsList();
         queueSync();
     }
@@ -1912,7 +1853,7 @@
             targetInput.selectionStart = newCursorPos;
             targetInput.selectionEnd = newCursorPos;
             
-            localStorage.setItem(targetInput.id, targetInput.value); 
+            u5Store.setItem(targetInput.id, targetInput.value); 
             targetInput.focus(); 
             autoResize(targetInput);
             updateSkinStats();
@@ -2016,7 +1957,7 @@
         orderedCols.forEach(col => {
             if (currentSkinSettings[col.id] && currentSkinSettings[col.id][todayIdx] === 1) {
                 count++;
-                const isDone = localStorage.getItem(`check-${todayIdx}-${col.id}`) === 'true';
+                const isDone = u5Store.getItem(`check-${todayIdx}-${col.id}`) === 'true';
                 let cleanName = col.name.replace(/^\d+\.\s*/, '');
                 html += `<button type="button" class="rec-today-item ${isDone ? 'done' : ''}" data-task="${escapeHTML(col.id)}" aria-pressed="${isDone}">${isDone ? '✅' : '⏳'} ${escapeHTML(cleanName)}</button>`;
             }
@@ -2044,10 +1985,10 @@
         const block = Math.floor(dateInfo.hour / 3);
         const cacheKey = 'daily_advice_' + todayStr + '_block' + block;
         
-        let advice = localStorage.getItem(cacheKey);
+        let advice = u5Store.getItem(cacheKey);
         if (!advice) {
             advice = siteTips[Math.floor(Math.random() * siteTips.length)];
-            localStorage.setItem(cacheKey, advice);
+            u5Store.setItem(cacheKey, advice);
         }
 
         recText.innerHTML = `
@@ -2227,11 +2168,11 @@
                 const label = document.createElement('label'); label.className = 'checkbox-container';
                 const input = document.createElement('input'); input.type = 'checkbox'; input.id = `check-${dayIndex}-${col.id}`;
                 
-                const saved = localStorage.getItem(input.id);
+                const saved = u5Store.getItem(input.id);
                 if (saved === 'true' || saved === true) input.checked = true;
 
                 input.addEventListener('change', () => { 
-                    localStorage.setItem(input.id, input.checked); 
+                    u5Store.setItem(input.id, input.checked); 
                     if(input.checked) unlockAchievement('first_check');
                     updateSkinStats(dayIndex); 
                 });
@@ -2241,12 +2182,12 @@
 
             const tdStreak = document.createElement('td'); tdStreak.className = 'streak-cell'; tdStreak.id = `streak-${dayIndex}`; tdStreak.setAttribute('data-label', 'Стрик'); tr.appendChild(tdStreak);
             const tdNotes = document.createElement('td'); tdNotes.className = 'notes-cell'; tdNotes.setAttribute('data-label', 'Заметки');
-            const noteInput = document.createElement('textarea'); noteInput.className = 'notes-input'; noteInput.placeholder = 'Заметки...'; noteInput.id = `note-${dayIndex}`; noteInput.value = localStorage.getItem(noteInput.id) || '';
+            const noteInput = document.createElement('textarea'); noteInput.className = 'notes-input'; noteInput.placeholder = 'Заметки...'; noteInput.id = `note-${dayIndex}`; noteInput.value = u5Store.getItem(noteInput.id) || '';
             
             noteInput.addEventListener('focus', () => { lastFocusedNoteInput = noteInput; });
             noteInput.addEventListener('input', (e) => { 
                 autoResize(e.target); 
-                localStorage.setItem(e.target.id, e.target.value);
+                u5Store.setItem(e.target.id, e.target.value);
                 queueSync();
                 clearTimeout(noteSaveTimeout);
                 noteSaveTimeout = setTimeout(() => updateSkinStats(), 800); 
@@ -2263,11 +2204,11 @@
         const record = {weekStart, date: formatDiaryDate(weekStart), skinChecks:{}, habitChecks:{}, notes:{},
             skinColumns: JSON.parse(JSON.stringify(skinColumns)), habitColumns: JSON.parse(JSON.stringify(habitColumns)),
             skinSchedule: JSON.parse(JSON.stringify(currentSkinSettings)), habitSchedule: JSON.parse(JSON.stringify(currentHabitSettings))};
-        for (let i=0; i<localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (/^check-[0-6]-/.test(key)) record.skinChecks[key] = localStorage.getItem(key) === 'true';
-            else if (/^habit-[0-6]-/.test(key)) record.habitChecks[key] = localStorage.getItem(key) === 'true';
-            else if (/^note-[0-6]$/.test(key)) record.notes[key] = localStorage.getItem(key);
+        for (let i=0; i<u5Store.length; i++) {
+            const key = u5Store.key(i);
+            if (/^check-[0-6]-/.test(key)) record.skinChecks[key] = u5Store.getItem(key) === 'true';
+            else if (/^habit-[0-6]-/.test(key)) record.habitChecks[key] = u5Store.getItem(key) === 'true';
+            else if (/^note-[0-6]$/.test(key)) record.notes[key] = u5Store.getItem(key);
         }
         record.skinPercent = weekPercent(record, 'skin');
         record.habitPercent = weekPercent(record, 'habit');
@@ -2298,20 +2239,20 @@
     }
     function ensureCurrentWeek(now = new Date()) {
         const {week} = diaryDateInfo(now);
-        const previous = localStorage.getItem(WEEK_KEY);
+        const previous = u5Store.getItem(WEEK_KEY);
         // Legacy keys have no calendar date: keep them as the current week on first launch.
-        if (!previous) { localStorage.setItem(WEEK_KEY, week); return false; }
+        if (!previous) { u5Store.setItem(WEEK_KEY, week); return false; }
         if (previous === week) return false;
         // Never clear a future/invalid week, e.g. after changing the system clock.
         if (!/^\d{4}-\d{2}-\d{2}$/.test(previous) || !Number.isFinite(Date.parse(previous)) || previous > week) {
             throw new Error('Дата сохранённой недели некорректна. Записи не удалены.');
         }
-        const rawHistory = localStorage.getItem('weeklyHistory');
+        const rawHistory = u5Store.getItem('weeklyHistory');
         const history = rawHistory === null ? [] : JSON.parse(rawHistory);
         if (!Array.isArray(history)) throw new Error('Архив повреждён. Записи не удалены.');
         // Save before clearing, retain a recovery snapshot until next successful rollover.
         const record = snapshotWeek(previous);
-        localStorage.setItem('weekRolloverRecovery_v1', JSON.stringify(record));
+        u5Store.setItem('weekRolloverRecovery_v1', JSON.stringify(record));
         const existing = history.findIndex(w => w.weekStart === previous);
         if (existing < 0) history.push(record);
         else {
@@ -2321,23 +2262,23 @@
             merged.habitPercent = weekPercent(merged,'habit');
             history[existing] = merged;
         }
-        localStorage.setItem('weeklyHistory', JSON.stringify(history));
-        const keys = Object.keys(localStorage).filter(k => /^(check|habit)-[0-6]-|^note-[0-6]$|^habit_perfect_[0-6]$/.test(k));
+        u5Store.setItem('weeklyHistory', JSON.stringify(history));
+        const keys = Object.keys(u5Store).filter(k => /^(check|habit)-[0-6]-|^note-[0-6]$|^habit_perfect_[0-6]$/.test(k));
         // Journal allows recovery if the tab closes during the reset.
-        localStorage.setItem('weekRolloverPending_v1', week);
-        keys.forEach(k => localStorage.removeItem(k));
-        localStorage.setItem(WEEK_KEY, week);
-        localStorage.removeItem('weekRolloverPending_v1');
+        u5Store.setItem('weekRolloverPending_v1', week);
+        keys.forEach(k => u5Store.removeItem(k));
+        u5Store.setItem(WEEK_KEY, week);
+        u5Store.removeItem('weekRolloverPending_v1');
         return true;
     }
     function recoverRollover() {
-        const next = localStorage.getItem('weekRolloverPending_v1');
+        const next = u5Store.getItem('weekRolloverPending_v1');
         if (!next) return;
-        if (localStorage.getItem(WEEK_KEY) !== next) {
-            Object.keys(localStorage).filter(k => /^(check|habit)-[0-6]-|^note-[0-6]$|^habit_perfect_[0-6]$/.test(k)).forEach(k => localStorage.removeItem(k));
-            localStorage.setItem(WEEK_KEY, next);
+        if (u5Store.getItem(WEEK_KEY) !== next) {
+            Object.keys(u5Store).filter(k => /^(check|habit)-[0-6]-|^note-[0-6]$|^habit_perfect_[0-6]$/.test(k)).forEach(k => u5Store.removeItem(k));
+            u5Store.setItem(WEEK_KEY, next);
         }
-        localStorage.removeItem('weekRolloverPending_v1');
+        u5Store.removeItem('weekRolloverPending_v1');
     }
     function streakStats(kind, now = new Date()) {
         let current=0, best=0, perfect=0, previousWeek=null;
@@ -2699,11 +2640,11 @@
                 const label = document.createElement('label'); label.className = 'checkbox-container';
                 const input = document.createElement('input'); input.type = 'checkbox'; input.id = `habit-${dayIndex}-${col.id}`;
                 
-                const saved = localStorage.getItem(input.id);
+                const saved = u5Store.getItem(input.id);
                 if (saved === 'true' || saved === true) input.checked = true;
 
                 input.addEventListener('change', () => { 
-                    localStorage.setItem(input.id, input.checked); 
+                    u5Store.setItem(input.id, input.checked); 
                     if(input.checked) unlockAchievement('first_check');
                     updateHabitsStats(dayIndex); 
                 });
@@ -2762,12 +2703,12 @@
                 perfectDays++;
                 if(tr) tr.classList.add('perfect-row');
                 if (changedDayIndex === dayIndex) {
-                    const was = localStorage.getItem(`habit_perfect_${dayIndex}`) === 'true';
-                    if (!was) { triggerCelebration(dayIndex); localStorage.setItem(`habit_perfect_${dayIndex}`, 'true'); }
+                    const was = u5Store.getItem(`habit_perfect_${dayIndex}`) === 'true';
+                    if (!was) { triggerCelebration(dayIndex); u5Store.setItem(`habit_perfect_${dayIndex}`, 'true'); }
                 }
             } else { 
                 if(tr) tr.classList.remove('perfect-row');
-                localStorage.setItem(`habit_perfect_${dayIndex}`, 'false'); 
+                u5Store.setItem(`habit_perfect_${dayIndex}`, 'false'); 
             }
         });
 
@@ -2966,10 +2907,11 @@
     let skinSortable = null;
     let habitSortable = null;
 
-    function openManageItems() { 
+    async function openManageItems() { 
         document.getElementById('manageItemsModal').style.display = 'block'; 
         renderManageLists(); 
         
+        try { await u5Library('Sortable','https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js'); } catch(e) { console.warn('Перетаскивание недоступно без библиотеки'); return; }
         if (!skinSortable) {
             skinSortable = new Sortable(document.getElementById('manageSkinList'), {
                 animation: 150,
@@ -2983,7 +2925,7 @@
                         if (col) newCols.push(col);
                     });
                     skinColumns = newCols;
-                    localStorage.setItem('customSkinColumns_v2', JSON.stringify(skinColumns));
+                    u5Store.setItem('customSkinColumns_v2', JSON.stringify(skinColumns));
                     queueSync();
                 }
             });
@@ -3002,7 +2944,7 @@
                         if (col) newCols.push(col);
                     });
                     habitColumns = newCols;
-                    localStorage.setItem('customHabitColumns_v2', JSON.stringify(habitColumns));
+                    u5Store.setItem('customHabitColumns_v2', JSON.stringify(habitColumns));
                     queueSync();
                 }
             });
@@ -3053,8 +2995,8 @@
         let newId = 'custom_skin_' + Date.now();
         skinColumns.push({ id: newId, name: name, type: type });
         currentSkinSettings[newId] = [1, 1, 1, 1, 1, 1, 1];
-        localStorage.setItem('customSkinColumns_v2', JSON.stringify(skinColumns));
-        localStorage.setItem('userSchedule', JSON.stringify(currentSkinSettings));
+        u5Store.setItem('customSkinColumns_v2', JSON.stringify(skinColumns));
+        u5Store.setItem('userSchedule', JSON.stringify(currentSkinSettings));
         document.getElementById('newSkinName').value = '';
         renderManageLists(); queueSync();
     }
@@ -3065,8 +3007,8 @@
         let newId = 'custom_habit_' + Date.now();
         habitColumns.push({ id: newId, name: name });
         currentHabitSettings[newId] = [1, 1, 1, 1, 1, 1, 1];
-        localStorage.setItem('customHabitColumns_v2', JSON.stringify(habitColumns));
-        localStorage.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
+        u5Store.setItem('customHabitColumns_v2', JSON.stringify(habitColumns));
+        u5Store.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
         document.getElementById('newHabitName').value = '';
         renderManageLists(); queueSync();
     }
@@ -3075,8 +3017,8 @@
         if(!confirm("Удалить?")) return;
         skinColumns = skinColumns.filter(c => c.id !== id);
         delete currentSkinSettings[id];
-        localStorage.setItem('customSkinColumns_v2', JSON.stringify(skinColumns));
-        localStorage.setItem('userSchedule', JSON.stringify(currentSkinSettings));
+        u5Store.setItem('customSkinColumns_v2', JSON.stringify(skinColumns));
+        u5Store.setItem('userSchedule', JSON.stringify(currentSkinSettings));
         renderManageLists(); queueSync();
     }
 
@@ -3084,8 +3026,8 @@
         if(!confirm("Удалить?")) return;
         habitColumns = habitColumns.filter(c => c.id !== id);
         delete currentHabitSettings[id];
-        localStorage.setItem('customHabitColumns_v2', JSON.stringify(habitColumns));
-        localStorage.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
+        u5Store.setItem('customHabitColumns_v2', JSON.stringify(habitColumns));
+        u5Store.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
         renderManageLists(); queueSync();
     }
 
@@ -3121,7 +3063,7 @@
         let missing=0;for(const p of records){if(!p||typeof p!=='object'||u4Status(p)==='wish')continue;if(!u4ValidDate(p.buyDate)||p.buyDate>today||u4Number(p.price)===null||Number(p.price)<0){missing++;continue;}const m=p.buyDate.slice(0,7);if(totals.has(m))totals.set(m,totals.get(m)+u4Price(p));}
         return {totals,missing};
     }
-    function u4Save(next=products){try{localStorage.setItem('userProducts',JSON.stringify(next));products=next;}catch(e){alert('Не удалось сохранить косметичку. Проверьте свободное место и сделайте бэкап.');return false;}queueSync();return true;}
+    function u4Save(next=products){try{u5Store.setItem('userProducts',JSON.stringify(next));products=next;}catch(e){alert('Не удалось сохранить косметичку. Проверьте свободное место и сделайте бэкап.');return false;}queueSync();return true;}
     function u4Patch(index,patch){if(!products[index])return false;const next=products.slice();next[index]={...next[index],...patch};return u4Save(next);}
     function openProductsModal(){u2Navigate('products');}
     function closeProductsModal(){cancelEditProduct();u2Navigate('today');}
@@ -3199,7 +3141,7 @@
         const query=u4Get('u4-search').value.trim().toLocaleLowerCase('ru');const shown=indexed.filter(({p})=>(u4Filter==='all'||(u4Filter==='attention'?u4Attention(p):u4Status(p)===u4Filter))&&(!select.value||String(p.category||'Другое')===select.value)&&(!query||[p.name,p.category,p.notes,p.volume].join(' ').toLocaleLowerCase('ru').includes(query)));
         u4Get('u4-results').textContent=`Показано: ${shown.length} из ${records.length}`;container.replaceChildren();if(!shown.length)container.append(u4El('p','u2-card u4-muted',records.length?'По выбранным условиям ничего не найдено.':'Добавьте первое средство или будущую покупку.'));for(const {p,index} of shown)container.append(u4Card(p,index));u4RenderExpenses(records);
     }
-    function u4Init(){u4Get('u4-editor').addEventListener('submit',e=>{e.preventDefault();addProduct();});u4Get('u4-budget-form').addEventListener('submit',e=>{e.preventDefault();const n=u4Number(u4Get('u4-budget-input').value)??0;try{localStorage.setItem(u4BudgetKey,JSON.stringify(n));}catch{alert('Не удалось сохранить бюджет.');return;}queueSync();renderProducts();});
+    function u4Init(){u4Get('u4-editor').addEventListener('submit',e=>{e.preventDefault();addProduct();});u4Get('u4-budget-form').addEventListener('submit',e=>{e.preventDefault();const n=u4Number(u4Get('u4-budget-input').value)??0;try{u5Store.setItem(u4BudgetKey,JSON.stringify(n));}catch{alert('Не удалось сохранить бюджет.');return;}queueSync();renderProducts();});
         document.querySelectorAll('[data-u4-filter]').forEach(b=>b.addEventListener('click',()=>{u4Filter=b.dataset.u4Filter;renderProducts();}));u4Get('u4-search').addEventListener('input',renderProducts);u4Get('u4-category').addEventListener('change',renderProducts);
         window.addEventListener('focus',()=>{if(document.body.dataset.view==='products')renderProducts();});
         window.addEventListener('storage',e=>{if(e.key==='userProducts'||e.key===null){const next=safeParse('userProducts',[]);if(Array.isArray(next))products=next;cancelEditProduct();}if((e.key==='userProducts'||e.key===u4BudgetKey||e.key===null)&&document.body.dataset.view==='products')renderProducts();});
@@ -3227,28 +3169,12 @@
     function saveSettings() {
         skinColumns.forEach(col => { currentSkinSettings[col.id] = []; for (let i = 0; i < 7; i++) currentSkinSettings[col.id][i] = document.getElementById(`set-${col.id}-${i}`).checked ? 1 : 0; });
         habitColumns.forEach(col => { currentHabitSettings[col.id] = []; for (let i = 0; i < 7; i++) currentHabitSettings[col.id][i] = document.getElementById(`set-habit-${col.id}-${i}`).checked ? 1 : 0; });
-        localStorage.setItem('userSchedule', JSON.stringify(currentSkinSettings));
-        localStorage.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
+        u5Store.setItem('userSchedule', JSON.stringify(currentSkinSettings));
+        u5Store.setItem('userHabitSchedule', JSON.stringify(currentHabitSettings));
         closeSettings(); renderSkinTable(); renderHabitsTable();
         queueSync();
     }
     function closeSettings() { document.getElementById('settingsModal').style.display = "none"; }
-
-    function downloadBackup() {
-        let d = {};
-        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); d[k] = localStorage.getItem(k); }
-        const a = document.createElement('a'); a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(d, null, 2)); a.download = "backup.json";
-        document.body.appendChild(a); a.click(); a.remove();
-    }
-    function restoreBackup(event) {
-        const f = event.target.files[0]; if (!f) return;
-        const r = new FileReader();
-        r.onload = function(e) {
-            try { const d = JSON.parse(e.target.result); for (let k in d) localStorage.setItem(k, d[k]); alert("Успешно! Перезагрузка."); location.reload(); } 
-            catch (err) { alert("Ошибка."); }
-        };
-        r.readAsText(f);
-    }
 
     let pendingWeekData = null;
 
@@ -3343,13 +3269,13 @@
         if (event.target == document.getElementById('tagsModal')) closeTagsModal();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    u5WhenReady(() => {
         try {
-            const isDark = localStorage.getItem('darkMode') === 'true';
+            const isDark = u5Store.getItem('darkMode') === 'true';
             if (isDark) { document.body.classList.add('dark-mode'); } 
             document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
 
-            const savedCity = localStorage.getItem('userCity') || 'Казань'; 
+            const savedCity = u5Store.getItem('userCity') || 'Казань'; 
             document.getElementById('city-input').value = savedCity; 
 
             recoverRollover();
@@ -3397,7 +3323,8 @@
         const loading = document.getElementById('weather-loading'); 
         const tempEl = document.getElementById('weather-temp'); 
         const uvEl = document.getElementById('weather-uv');
-        if (!city) return; localStorage.setItem('userCity', city);
+        if (!city) return; u5Store.setItem('userCity', city);
+        if(!navigator.onLine){loading.style.display='inline-flex';loading.textContent='☁️ Офлайн';return;}
         tempEl.style.display = 'none'; uvEl.style.display = 'none'; loading.style.display = 'inline-flex'; loading.textContent = '⏳ ...';
         const cl = city.toLowerCase().trim();
         try {
@@ -3408,7 +3335,7 @@
                 let gd; try { const r = await fetch(g); gd = await r.json(); } catch(e) { const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(g)}`); gd = await r.json(); }
                 if (!gd.results || gd.results.length === 0) { loading.textContent = '❌ Не найден'; return; }
                 lat = gd.results[0].latitude; lon = gd.results[0].longitude; n = gd.results[0].name;
-                document.getElementById('city-input').value = n; localStorage.setItem('userCity', n);
+                document.getElementById('city-input').value = n; u5Store.setItem('userCity', n);
             }
             const w = await getWeatherData(lat, lon, n);
             const t = w.current.temperature_2m; const uv = w.daily.uv_index_max[0];
@@ -3449,7 +3376,7 @@
             const schedule = habit ? currentHabitSettings : currentSkinSettings;
             return {...group,tasks:cols.filter(c=>schedule[c.id]?.[day]===1).map(c=>{
                 const key=`${habit?'habit':'check'}-${day}-${c.id}`;
-                return {key,name:String(c.name??'').replace(/^\d+\.\s*/,''),done:localStorage.getItem(key)==='true'};
+                return {key,name:String(c.name??'').replace(/^\d+\.\s*/,''),done:u5Store.getItem(key)==='true'};
             })};
         });
     }
@@ -3478,7 +3405,7 @@
         const greeting=info.hour<6?'Доброй ночи':info.hour<12?'Доброе утро':info.hour<18?'Добрый день':'Добрый вечер';
         const set=(id,value)=>{document.getElementById(id).textContent=value;};
         set('u2-greeting',greeting+'!');
-        set('u2-date',new Date(info.date+'T12:00:00Z').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+' · МСК');
+        set('u2-date',new Date(info.date+'T12:00:00Z').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+' · '+DIARY_TZ);
         set('u2-count',total?`${done} из ${total}`:'Отдых');
         set('u2-status',!total?'На сегодня ничего не запланировано.':done===total?'Все задачи на сегодня выполнены!':`Осталось задач: ${total-done}`);
         set('u2-percent',total?`${percent}%`:'—');
@@ -3535,7 +3462,7 @@
         window.addEventListener('afterprint',()=>u2Navigate(previous),{once:true});
         exportToPDF();
     }
-    // Update 03. Analytics never writes to localStorage or Firebase.
+    // Update 03. Analytics never writes to u5Store or Firebase.
     let u3Filter='all', u3Period='week', u3SelectedDate=null, u3Days=new Map(), u3Queued=false;
     function u3ValidDate(s) {
         return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s+'T00:00:00Z')) && new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
@@ -3632,10 +3559,10 @@
         root.append(u3El('h3','u3-title','Заметки'),u3El('div','u3-notes',entry?.note||'Нет заметок за эту дату.'));
     }
     function u3Render(){
-        const today=diaryDateInfo(),week=localStorage.getItem(WEEK_KEY);
+        const today=diaryDateInfo(),week=u5Store.getItem(WEEK_KEY);
         const model=u3BuildDays(getHistory(),u3ValidDate(week)&&week<=today.week?snapshotWeek(week):null,today.date);u3Days=model.days;
         const r=u3DateRange(today.date,u3Period),s=u3Summarize(u3Days,r.start,r.end,u3Filter),a=u3Summarize(u3Days,r.start,r.compareEnd,u3Filter),b=u3Summarize(u3Days,r.previous,r.previousEnd,u3Filter);
-        u3Set('u3-range',`${u3FormatRange(r.start,r.end)} · по текущий день (МСК)`);
+        u3Set('u3-range',`${u3FormatRange(r.start,r.end)} · по текущий день (${DIARY_TZ})`);
         u3Set('u3-coverage',`Доступно дней с расписанием: ${s.covered} из ${r.elapsed}. Дни без данных исключены. Для архива используется расписание на момент сохранения недели, для текущей недели — действующее расписание.${model.excluded?` Старых архивных недель без точной даты: ${model.excluded} (не включены).`:''}`);
         u3Set('u3-pct',s.pct===null?'—':`${s.pct}%`);u3Set('u3-count',s.covered?String(s.done):'—');u3Set('u3-planned',s.covered?`Из ${s.planned} запланированных`:'Нет данных');u3Set('u3-perfect',s.covered?String(s.perfect):'—');u3Set('u3-active',`Из ${s.active} дней с задачами`);u3Set('u3-best',s.covered?String(s.best):'—');
         const comparable=a.pct!==null&&b.pct!==null&&a.covered===r.comparable&&b.covered===r.comparable;
@@ -3657,18 +3584,31 @@
         document.getElementById('u3-prev-day').addEventListener('click',()=>{u3SelectedDate=shiftDate(u3SelectedDate,-1);u3RenderDay();});
         document.getElementById('u3-next-day').addEventListener('click',()=>{u3SelectedDate=shiftDate(u3SelectedDate,1);u3RenderDay();});
         document.getElementById('u3-today-btn').addEventListener('click',()=>{u3SelectedDate=diaryDateInfo().date;u3RenderDay();});
-        document.getElementById('u3-legacy-toggle').addEventListener('click',e=>{const open=document.body.classList.toggle('u3-legacy');e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Скрыть прежние недельные графики и теги':'Показать прежние недельные графики и теги';if(open)u2ResizeCharts();});
+        document.getElementById('u3-legacy-toggle').addEventListener('click',e=>{const open=document.body.classList.toggle('u3-legacy');e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Скрыть прежние недельные графики и теги':'Показать прежние недельные графики и теги';if(open)u5LoadCharts();});
         window.addEventListener('storage',u3ScheduleRender);
         window.addEventListener('focus',u3ScheduleRender);
     }
 
-    window.addEventListener('DOMContentLoaded',()=>{
+    u5WhenReady(()=>{
         u3Init();
         u4Init();
         u2Navigate('today');
         document.querySelectorAll('.checkbox-container input').forEach(input=>{const td=input.closest('td');if(td)input.setAttribute('aria-label',td.dataset.label||'Отметка');});
         document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const modal=[...document.querySelectorAll('.modal')].reverse().find(el=>getComputedStyle(el).display!=='none');if(modal){const close=modal.querySelector('.close-btn');if(close)close.click();else if(modal.id==='weeklyReportModal')closeWeeklyReport();}});
     });
+
+    // Start only once the account is verified and all DOM callbacks are registered.
+    document.addEventListener('DOMContentLoaded',()=>{
+      u5DomReady=true;
+      if(!auth){if(U5_SCOPE==='guest'){u5AuthVerified=true;u5TryBoot();}else u5Status('error','Firebase недоступен. Для защиты данных аккаунта требуется подтверждение входа.');}
+      u5TryBoot();
+      const zones=document.getElementById('u5-zone-list');if(typeof Intl.supportedValuesOf==='function'){for(const zone of Intl.supportedValuesOf('timeZone')){if(![...zones.options].some(o=>o.value===zone)){const opt=document.createElement('option');opt.value=zone;zones.append(opt);}}}
+      const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,1000));idle(()=>{if(navigator.onLine)u5Library('confetti','https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js').catch(()=>{});});
+    });
+    window.addEventListener('offline',()=>{clearTimeout(syncTimeout);clearTimeout(u5RetryTimer);if(u5ReadyFlag&&!u5Conflict)u5Status('offline','Записи сохраняются в браузере. Для облака нужно подключение.');});
+    window.addEventListener('online',()=>{if(currentUser)u5Retry();else if(u5ReadyFlag)u5Status('local','Записи сохраняются в браузере.');});
+    window.addEventListener('storage',e=>{if(e.key===U5_DATA_KEY&&u5ReadyFlag&&!u5Switching){u5SwitchScope(U5_SCOPE);}});
+
 </script>
 </body>
 </html>
