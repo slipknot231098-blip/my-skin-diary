@@ -1581,13 +1581,63 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
 @media(max-width:600px){body[data-view="journal"] #u86-journal{gap:12px}#u86-journal .u86-card{padding:13px 12px}#u86-journal .u86-week{gap:3px}#u86-journal .u86-day{min-height:68px;border-radius:10px;gap:4px}#u86-journal .u86-num{font-size:17px}#u86-journal .u86-day-progress{font-size:9px}#u86-journal .u86-groups{grid-template-columns:1fr;gap:12px}#u86-journal .u86-link{min-height:44px}#u86-journal .u86-week-head{margin-bottom:8px}#u86-journal .u86-tools{justify-content:flex-start}}
 @media print{body[data-view="journal"] #u86-journal,body[data-view="journal"] #u86-switch{display:none!important}body[data-view="journal"] .container>.tab-content.active{display:block!important}}
 
+
+/* Update 09 — focused Apple-style dashboard and activity rings. */
+#u9-plan-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 11px;min-width:0}
+#u9-plan-tools label{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--text-muted)}
+#u9-mode{width:auto;min-width:0;max-width:100%;margin:0;min-height:40px;padding:7px 10px;font-size:13px;border-radius:12px}
+#u9-plan-hint{flex:1;min-width:120px;text-align:right;font-size:12px;color:var(--text-muted);line-height:1.4;margin:0}
+#u9-plan-tools .btn{min-height:40px;margin:0;white-space:normal}
+#u2-task-groups>[hidden]{display:none!important}
+#u2-task-groups>.u9-focus-wide{grid-column:1/-1}
+#u9-health{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:center;gap:8px 24px;padding:18px 22px;min-width:0}
+#u9-health h2{grid-column:1/-1;text-align:center;margin:0;font-size:17px;font-weight:700;letter-spacing:-.3px}
+#u9-health .u9-ring-svg{width:100%;max-width:200px;display:block;margin:auto;overflow:visible}
+#u9-health .u9-track{opacity:.15}#u9-health .u9-fill{transition:stroke-dasharray .5s cubic-bezier(.2,.8,.2,1)}
+#u9-health .u9-ring-labels{display:grid;gap:13px;min-width:0}
+#u9-health .u9-ring-label{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 9px;align-items:center;text-align:left}
+#u9-health .u9-dot{height:9px;width:9px;border-radius:50%}#u9-health strong{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+#u9-health .u9-ring-label small{grid-column:2/-1;color:var(--text-muted);font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#u9-health .u9-ring-caption{grid-column:1/-1;font-size:11px;color:var(--text-muted);margin:3px 0 0;text-align:center;line-height:1.5}
+#u9-value-skin{color:var(--u9-skin)}#u9-value-habit{color:var(--u9-habit)}#u9-value-qty{color:var(--u9-qty)}
+#u9-health .u9-ring-label span:not(.u9-dot){font-size:13px;font-weight:650;overflow-wrap:anywhere}
+#u9-health{--u9-skin:#d66b9c;--u9-habit:#538cc5;--u9-qty:#369579}
+body.dark-mode #u9-health,body[data-theme="dark"] #u9-health{--u9-skin:#efa2c4;--u9-habit:#92bdeb;--u9-qty:#8bd5b2}
+#u9-health .u9-ring-svg text{fill:var(--text);font-family:inherit;text-anchor:middle}
+#u9-product-detail{width:min(560px,calc(100% - 24px));max-width:560px;max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--border-color);border-radius:24px;padding:0;background:var(--card-bg);color:var(--text);box-shadow:0 20px 70px #0005;box-sizing:border-box}
+#u9-product-detail::backdrop{background:#10141ca6;backdrop-filter:blur(3px)}
+#u9-product-detail .u9-detail-inner{padding:20px;display:grid;gap:16px;min-width:0}
+#u9-product-detail .u9-detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#u9-product-detail .u9-detail-top h2{margin:0;font-size:14px;color:var(--text-muted);font-weight:600}
+#u9-product-detail .u9-detail-hero{display:flex;align-items:center;gap:14px;min-width:0}
+#u9-product-detail .u9-detail-icon{flex:0 0 58px;height:58px;display:grid;place-items:center;border-radius:18px;background:var(--primary-light);color:var(--action);font-size:27px}
+#u9-product-detail h3{margin:0 0 4px;font-size:22px;line-height:1.25;overflow-wrap:anywhere;text-align:left}
+#u9-product-detail p{margin:0;line-height:1.5;overflow-wrap:anywhere;text-align:left}
+#u9-product-detail .u9-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#u9-product-detail .u9-detail-tile{background:var(--hover-bg);padding:12px;border-radius:14px;display:grid;gap:5px;min-width:0;align-content:start}
+#u9-product-detail .u9-detail-tile small{font-size:11px;color:var(--text-muted)}#u9-product-detail .u9-detail-tile strong{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+#u9-product-detail .u9-detail-section{display:grid;gap:8px;min-width:0}#u9-product-detail h4{font-size:14px;margin:0;text-align:left}
+#u9-product-detail .u9-detail-line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:13px}#u9-product-detail .u9-detail-line span{color:var(--text-muted)}
+#u9-product-detail .u9-detail-meter{display:block;width:100%;height:8px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--hover-bg);accent-color:var(--action)}
+#u9-product-detail .u9-detail-meter::-webkit-progress-bar{background:var(--hover-bg)}#u9-product-detail .u9-detail-meter::-webkit-progress-value{background:var(--action);border-radius:20px}#u9-product-detail .u9-detail-meter::-moz-progress-bar{background:var(--action);border-radius:20px}
+#u9-product-detail .u9-detail-notes{white-space:pre-wrap;font-size:13px}#u9-product-detail .u9-detail-actions{display:flex;gap:8px;flex-wrap:wrap}#u9-product-detail .u9-detail-actions .btn{flex:1;min-height:44px}
+#u9-product-detail .btn{margin:0;min-height:40px}#u9-product-detail a{color:var(--action);overflow-wrap:anywhere}
+#u2-today .u2-task,#u86-journal .u86-task,#u9-mode,.u4-actions .btn,#u9-product-detail .btn{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .15s ease}
+#u2-today .u2-task:active,#u86-journal .u86-task:active,.u4-actions .btn:active,#u9-product-detail .btn:active{transform:scale(.985)}
+#u2-today .u2-check,#u86-journal .u86-check{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+@keyframes u9-check-pop{0%{transform:scale(.88)}65%{transform:scale(1.13)}100%{transform:scale(1)}}
+#u2-today .u9-just-marked .u2-check{animation:u9-check-pop .22s ease-out}
+#u2-ring-fill{transition:stroke-dasharray .45s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:600px){#u9-plan-hint{text-align:left;flex-basis:100%}#u9-plan-tools label{flex:1}#u9-mode{flex:1}#u9-health{grid-template-columns:minmax(0,1fr);padding:16px;gap:10px}#u9-health .u9-ring-svg{max-width:168px}#u9-health .u9-ring-labels{gap:9px}#u9-product-detail .u9-detail-inner{padding:15px;gap:12px}#u9-product-detail h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#u9-health *,#u2-ring-fill,#u2-today .u2-task,#u2-today .u2-check,#u86-journal .u86-task,#u86-journal .u86-check,.u4-actions .btn,#u9-product-detail *{transition:none!important;animation:none!important;transform:none!important}}
+
 </style>
 </head>
 <body data-view="today" data-u5-locked>
 <div id="u5-boot" role="status"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="><strong>Skin Diary</strong><p id="u5-boot-text">Проверяем аккаунт…</p><button class="btn" type="button" onclick="location.reload()">Повторить загрузку</button></div>
 
 <div class="container">
-    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 08.6 · v2.8.6</div></nav>
+    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 09 · v2.9.0</div></nav>
     <div id="uv-alert"></div>
 
     <div class="topbar">
@@ -1661,7 +1711,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
       <div class="u5-menu-group"><h2 class="u3-title">Резервные копии и журнал ошибок</h2>
       <details class="u2-card u5-panel u8-details" id="u8-backups"><summary>История резервных копий</summary><p class="u3-muted">До 5 локальных снимков этого дневника. Создаются при ручном экспорте, по кнопке ниже и перед заменой данных или удалением архива. Не заменяют скачанный файл.</p><button class="btn" type="button" id="u8-create">Сохранить локальную копию</button><div id="u8-backup-list"></div></details>
       <details class="u2-card u5-panel u8-details" id="u8-logs"><summary>Журнал ошибок</summary><p class="u3-muted">До 50 записей на устройстве. Только время и тип ошибки, без текста заметок, адресов и токенов.</p><div id="u8-log-list"></div><div class="u8-actions"><button class="btn" type="button" id="u8-log-copy">Скачать журнал</button><button class="btn" type="button" id="u8-log-clear">Очистить журнал</button></div></details></div>
-      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 08.6 · v2.8.6</span></div></div></section>
+      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 09 · v2.9.0</span></div></div></section>
     <section id="u3-analytics" hidden aria-label="Расширенная аналитика">
       <div class="u2-card">
         <div class="u3-controls">
@@ -1671,6 +1721,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
         <p id="u3-range" class="u3-range" aria-live="polite"></p>
         <p id="u3-coverage" class="u3-range"></p>
       </div>
+      <article id="u9-health" class="u2-card" aria-label="Кольца активности"><h2>Кольца активности</h2><svg class="u9-ring-svg" viewBox="0 0 200 200" role="img" aria-label="Активность за выбранный период" id="u9-ring-svg"><circle class="u9-track" cx="100" cy="100" r="83" fill="none" stroke="var(--u9-skin)" stroke-width="15"/><circle id="u9-fill-skin" class="u9-fill" cx="100" cy="100" r="83" fill="none" stroke="var(--u9-skin)" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 521.5043804959057" transform="rotate(-90 100 100)" visibility="hidden"/><circle class="u9-track" cx="100" cy="100" r="61" fill="none" stroke="var(--u9-habit)" stroke-width="15"/><circle id="u9-fill-habit" class="u9-fill" cx="100" cy="100" r="61" fill="none" stroke="var(--u9-habit)" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 383.27430373795477" transform="rotate(-90 100 100)" visibility="hidden"/><circle class="u9-track" cx="100" cy="100" r="39" fill="none" stroke="var(--u9-qty)" stroke-width="15"/><circle id="u9-fill-qty" class="u9-fill" cx="100" cy="100" r="39" fill="none" stroke="var(--u9-qty)" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 245.04422698000386" transform="rotate(-90 100 100)" visibility="hidden"/><text x="100" y="96" font-size="12" font-weight="650">Период</text><text x="100" y="112" font-size="11" id="u9-ring-period">Неделя</text></svg><div class="u9-ring-labels"><div class="u9-ring-label"><span class="u9-dot" style="background:var(--u9-skin)"></span><span>Уход</span><strong id="u9-value-skin">—</strong><small id="u9-meta-skin">Нет данных</small></div><div class="u9-ring-label"><span class="u9-dot" style="background:var(--u9-habit)"></span><span>Привычки</span><strong id="u9-value-habit">—</strong><small id="u9-meta-habit">Нет данных</small></div><div class="u9-ring-label"><span class="u9-dot" style="background:var(--u9-qty)"></span><span>Количественные цели</span><strong id="u9-value-qty">—</strong><small id="u9-meta-qty">Нет данных</small></div></div><p class="u9-ring-caption">Все категории за выбранный период. Количественное кольцо — средний процент цели по сохранённым измерениям (не более 100% на каждую запись). Без измерений — нет данных.</p></article>
       <div class="u3-kpis">
         <div class="u2-card u3-kpi"><div class="u2-eyebrow">Общий прогресс</div><strong id="u3-pct">—</strong><small id="u3-delta">Нет данных</small></div>
         <div class="u2-card u3-kpi"><div class="u2-eyebrow">Выполнено задач</div><strong id="u3-count">—</strong><small id="u3-planned">Нет данных</small></div>
@@ -1930,12 +1981,13 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
 <button class="floating-achievement-btn" onclick="openAchievements()">🏆</button>
 <button class="floating-theme-btn" id="themeToggleBtn" onclick="toggleDarkMode()">🌙</button>
 
+    <dialog id="u9-product-detail" aria-labelledby="u9-product-heading"><div class="u9-detail-inner"><div class="u9-detail-top"><h2 id="u9-product-heading">Карточка средства</h2><button class="btn" type="button" id="u9-product-close" aria-label="Закрыть карточку">Закрыть</button></div><div id="u9-product-content" class="u9-detail-section"></div></div></dialog>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script>
     // Update 05 — separate browser data per authenticated Firebase UID.
-    const U5_VERSION='2.8.6', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
+    const U5_VERSION='2.9.0', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
     const U5_SCOPE=sessionStorage.getItem('skinDiary:v5:scope')||'guest';
     const U5_DATA_KEY=U5_PREFIX+'data:'+U5_SCOPE, U5_META_KEY=U5_PREFIX+'sync:'+U5_SCOPE, U5_RECOVERY_KEY=U5_PREFIX+'recovery:'+U5_SCOPE;
     const U8_HISTORY=U5_PREFIX+'backupHistory:'+U5_SCOPE,U8_LOG=U5_PREFIX+'diagnostics:'+U5_SCOPE;
@@ -3778,7 +3830,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
         if(status==='used')card.append(u4El('p','u4-muted',p.finishedDate?`Использовано: ${p.finishedDate}`:'Дата окончания не указана'));
         if(p.notes)card.append(u4El('p','u4-muted',p.notes));const link=u4SafeLink(p.link);if(link){const a=u4El('a','','Открыть ссылку ↗');a.href=link;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}
         const actions=u4El('div','u4-actions');if(status==='wish')actions.append(u4Button('Куплено',()=>u4Transition(index,'buy'),'btn-primary'));if(status==='stock')actions.append(u4Button('Вскрыть',()=>u4Transition(index,'open'),'btn-primary'));if(status==='active'||status==='stock')actions.append(u4Button('Завершить',()=>u4Transition(index,'finish')));
-        actions.append(u4Button('Изменить',()=>editProduct(index)),u4Button('Дублировать',()=>u4Duplicate(index)),u4Button('Удалить',()=>deleteProduct(index),'btn-danger'));card.append(actions);return card;
+        actions.append(u4Button('Подробнее',()=>u9OpenProduct(index,p),'btn-primary'),u4Button('Изменить',()=>editProduct(index)),u4Button('Дублировать',()=>u4Duplicate(index)),u4Button('Удалить',()=>deleteProduct(index),'btn-danger'));card.append(actions);return card;
     }
     function u4RenderExpenses(records){const {totals,missing}=u4Spending(records),current=totals.get(u4MonthKey())||0,limit=Math.max(0,u4Number(safeParse(u4BudgetKey,0))??0);u4Get('monthlySpendDisplay').textContent=u4Money(current);u4Get('u4-month').textContent=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(u4MonthKey()+'-01T00:00:00Z'));
         if(document.activeElement!==u4Get('u4-budget-input'))u4Get('u4-budget-input').value=limit||'';
@@ -3789,6 +3841,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
     }
     function renderProducts(){
         const container=u4Get('productsContainer');if(!container)return;
+        u9CheckProduct();
         const indexed=products.map((p,index)=>({p,index})).filter(({p})=>p&&typeof p==='object'&&!Array.isArray(p)),records=indexed.map(x=>x.p);
         u4Get('u4-active').textContent=records.filter(p=>['active','stock'].includes(u4Status(p))).length;u4Get('u4-stock').textContent=`В запасе: ${records.filter(p=>u4Status(p)==='stock').length} · Покупки: ${records.filter(p=>u4Status(p)==='wish').length}`;u4Get('u4-alerts').textContent=records.filter(u4Attention).length;
         const select=u4Get('u4-category'),selected=select.value;select.replaceChildren(new Option('Все категории',''));for(const c of [...new Set(records.map(p=>String(p.category||'Другое')))].sort((a,b)=>a.localeCompare(b,'ru')))select.add(new Option(c,c));select.value=[...select.options].some(o=>o.value===selected)?selected:'';
@@ -3944,7 +3997,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
             function refreshCalendar() {
                 try {
                     const date = diaryDateInfo().date;
-                    if (date === renderedDate&&!u8DateBlocked) return;
+                    if (date === renderedDate&&!u8DateBlocked) {u9Clock();return;}
                     recoverRollover();ensureCurrentWeek();
                     updateWeekDates(); renderSkinTable(); renderHabitsTable();
                     renderedDate = date;u8DateBlocked=false;u7ModelCache=null;
@@ -4070,7 +4123,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
                 const goal=group.kind==='habit'?u6Quantity(task.id,info.date):null;
                 if(goal){
                     const block=u6El('div','u2-card u6-task-quantity u84-quantity');
-                    block.append(u6El('strong','',task.name+(task.done?' ✓':'')));
+                    block.dataset.kind='habit';block.dataset.u9Task=task.id;block.append(u6El('strong','',task.name+(task.done?' ✓':'')));
                     if(task.id==='u6_water'&&Number.isInteger(goal.target)&&goal.target>0&&goal.target<=12&&/^стакан/i.test(goal.unit)){
                         const glasses=u6El('div','u84-glasses');glasses.setAttribute('aria-hidden','true');
                         for(let i=0;i<goal.target;i++){
@@ -4088,12 +4141,14 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
                     // A suspended tab may still be showing yesterday. Do not apply a stale click.
                     if(diaryDateInfo().date!==info.date){window.dispatchEvent(new Event('focus'));u2RenderToday();return;}
                     const input=document.getElementById(task.key);
-                    if(input){input.checked=!input.checked;input.dispatchEvent(new Event('change',{bubbles:true}));u2ScheduleToday();}
+                    if(input){u9MarkKey=task.key;input.checked=!input.checked;input.dispatchEvent(new Event('change',{bubbles:true}));u2ScheduleToday();}
                 });list.append(button);
             });if(regularTasks.length)container.append(card);
         });
         const ordinaryCards=container.querySelectorAll('.u2-group');if(ordinaryCards.length%2===1)ordinaryCards[ordinaryCards.length-1].classList.add('u84-wide');
         container.append(...quantityTiles);
+        u9ApplyFocus(groups,info);
+        if(u9MarkKey){[...container.querySelectorAll("button[data-key]")].find(b=>b.dataset.key===u9MarkKey)?.classList.add("u9-just-marked");u9MarkKey=null;}
         if(focusKey){const button=[...container.querySelectorAll('button[data-key]')].find(b=>b.dataset.key===focusKey);if(button)button.focus({preventScroll:true});}
         u6RenderSkin();u6TipButton();u6RenderProductAlert();u7Overview();
     }
@@ -4103,6 +4158,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
     function u2Navigate(page) {
         if(!['today','journal','analytics','products','menu'].includes(page))return;
         if(u8DateBlocked&&['today','journal','analytics'].includes(page)){page='menu';u5Status('error','Проверьте дату или восстановите резервную копию.');}
+        if(page!=='products')u9CloseProduct();
         document.body.dataset.view=page;
         document.getElementById('u2-today').hidden=page!=='today';
         document.getElementById('u2-menu').hidden=page!=='menu';
@@ -4235,7 +4291,7 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
         const cmp=document.getElementById('u3-compare');cmp.replaceChildren();u3Meter(cmp,'Текущий период',a.pct,`${u3FormatRange(r.start,r.compareEnd)} · данные за ${a.covered}/${r.comparable} дн.`);u3Meter(cmp,'Предыдущий период',b.pct,`${u3FormatRange(r.previous,r.previousEnd)} · данные за ${b.covered}/${r.comparable} дн.`,true);
         const rank=document.getElementById('u3-ranking');rank.replaceChildren();if(!s.ranking.length)rank.append(u3El('p','u3-muted','Нет запланированных задач с известным расписанием за период.'));
         for(const t of s.ranking)u3Meter(rank,t.name,Math.round(t.done/t.planned*100),`${t.kind==='skin'?'Уход':'Привычки'} · ${t.done} из ${t.planned}`);
-        u3RenderChart(r);u3RenderDay();
+        u3RenderChart(r);u3RenderDay();u9RenderRings(r);
     }
     function u3ScheduleRender(){if(u3Queued||document.body.dataset.view!=='analytics')return;u3Queued=true;queueMicrotask(()=>{u3Queued=false;if(document.body.dataset.view==='analytics')u3Render();});}
     function u3Init(){
@@ -4407,12 +4463,67 @@ body.u6-compact #u86-journal{gap:10px}body.u6-compact #u86-journal .u86-card{pad
     }
     function u86Init(){const $=id=>document.getElementById(id);$('u86-mode-day').onclick=()=>u86Mode('day');$('u86-mode-table').onclick=()=>u86Mode('table');$('u86-today').onclick=()=>{u86Selected=diaryDateInfo().date;u86Render();};$('u86-calendar').onclick=()=>{const d=u86Selected||diaryDateInfo().date;u2Navigate('analytics');u7SelectDate(d);$('u7-calendar-card').scrollIntoView({block:'start'});};$('u86-manage-tags').onclick=()=>openTagsModal();$('u86-note').addEventListener('input',()=>{const note=$('u86-note'),date=u86NoteDate,week=u5Store.getItem(WEEK_KEY);if(!date||!u8CanEditWeek()||date>diaryDateInfo().date||week!==u86Week){$('u86-note-status').textContent='Дата изменилась. Заметка не сохранена.';return;}const day=Math.round((Date.parse(date)-Date.parse(week))/86400000),original=$('note-'+day);if(!original)return;original.value=note.value;original.dispatchEvent(new Event('input',{bubbles:true}));$('u86-note-status').textContent=(u5Store.getItem('note-'+day)||'')===note.value?'Сохранено на устройстве':'Не удалось сохранить. Скопируйте текст.';});}
 
+
+    // Update 09. UI-only state: no changes to account storage or sync format.
+    let u9Mode='auto',u9LastBucket='',u9ProductRef=null,u9ProductIndex=-1,u9MarkKey=null;
+    const u9Names={morning:'Утренний уход',evening:'Вечерний уход',body:'Уход за телом',habit:'Привычки'};
+    function u9Bucket(hour){return hour<11?'morning':hour<17?'habit':'evening';}
+    function u9ApplyFocus(groups,info){
+        const root=document.getElementById('u2-task-groups'),select=document.getElementById('u9-mode');if(!select)return;
+        const active=groups.filter(g=>g.tasks.length),available=active.map(g=>g.kind),bucket=u9Bucket(info.hour);u9LastBucket=bucket;
+        // Auto prioritises an available unfinished time-of-day group. Manual modes never alter marks.
+        const target=u9Mode==='auto'?(active.some(g=>g.kind===bucket&&g.tasks.some(t=>!t.done))?bucket:'all'):u9Mode;
+        const effective=target==='all'||!available.includes(target)?'all':target;
+        if(u9Mode!=='all'&&u9Mode!=='auto'&&!available.includes(u9Mode))u9Mode='all';
+        for(const opt of select.options)opt.disabled=Object.hasOwn(u9Names,opt.value)&&!available.includes(opt.value);
+        select.value=u9Mode;
+        const hiddenTasks=active.filter(g=>effective!=='all'&&g.kind!==effective).reduce((n,g)=>n+g.tasks.length,0);
+        for(const el of root.children){if(!el.dataset.kind)continue;el.hidden=effective!=='all'&&el.dataset.kind!==effective;el.classList.remove('u84-wide','u9-focus-wide');}
+        const visible=[...root.querySelectorAll('.u2-group')].filter(e=>!e.hidden);if(visible.length%2===1)visible.at(-1).classList.add('u9-focus-wide');
+        const hint=document.getElementById('u9-plan-hint');hint.textContent=effective==='all'?(u9Mode==='auto'?'Авто · весь план':'Все задачи дня'):`${u9Mode==='auto'?'Авто':'Фокус'} · ${u9Names[effective]}${hiddenTasks?' · ещё '+hiddenTasks+' в полном плане':''}`;
+        const all=document.getElementById('u9-show-all');all.hidden=effective==='all';
+    }
+    function u9Clock(){if(document.body.dataset.view!=='today'||u5Switching||!u5ReadyFlag)return;const info=diaryDateInfo();if(u9Mode==='auto'&&u9LastBucket!==u9Bucket(info.hour))u9ApplyFocus(u2Tasks(info.day),info);}
+    function u9RenderRings(range){
+        const root=document.getElementById('u9-health');if(!root)return;
+        const model=u7Model().days,skin=u3Summarize(model,range.start,range.end,'skin'),habit=u3Summarize(model,range.start,range.end,'habit');let n=0,sum=0;
+        for(let date=range.start;date<=range.end;date=shiftDate(date,1)){
+            const tasks=u3TasksFor(model.get(date),'habit');if(!tasks)continue;const values=u6DayValues(date);
+            for(const task of tasks){const g=values[task.id.slice(6)];if(u6ValidGoal(g)&&Number.isFinite(g.value)&&g.value>=0){sum+=Math.min(1,g.value/g.target);n++;}}
+        }
+        const data=[['skin',skin.pct,skin.planned?`${skin.done} из ${skin.planned} задач`:'Нет запланированных задач с данными',83],['habit',habit.pct,habit.planned?`${habit.done} из ${habit.planned} задач`:'Нет запланированных задач с данными',61],['qty',n?Math.round(sum/n*100):null,n?`Измерений: ${n}`:'Нет сохранённых измерений',39]];
+        for(const [id,pct,meta,r] of data){const circle=document.getElementById('u9-fill-'+id),c=2*Math.PI*r;circle.setAttribute('stroke-dasharray',`${c*(pct??0)/100} ${c}`);circle.setAttribute('visibility',pct===null||pct===0?'hidden':'visible');document.getElementById('u9-value-'+id).textContent=pct===null?'—':pct+'%';document.getElementById('u9-meta-'+id).textContent=meta;}
+        const period={week:'Неделя',month:'Месяц',year:'Год'}[u3Period];document.getElementById('u9-ring-period').textContent=period;document.getElementById('u9-ring-svg').setAttribute('aria-label',`${period}. ${data.map(([id,pct])=>({skin:'Уход',habit:'Привычки',qty:'Количественные цели'}[id])+': '+(pct===null?'нет данных':pct+'%')).join('. ')}`);
+    }
+    function u9CloseProduct(){const d=document.getElementById('u9-product-detail');if(d?.open)d.close();u9ProductRef=null;u9ProductIndex=-1;}
+    function u9CheckProduct(){if(u9ProductRef&&(products[u9ProductIndex]!==u9ProductRef||u5Switching))u9CloseProduct();}
+    function u9OpenProduct(index,p){
+        if(!u5ReadyFlag||u5Switching||document.body.dataset.view!=='products'||products[index]!==p)return;
+        const d=document.getElementById('u9-product-detail'),root=document.getElementById('u9-product-content');root.replaceChildren();u9ProductRef=p;u9ProductIndex=index;
+        const status=u4Status(p),rest=u4Remaining(p),expiry=u4Expiry(p),today=u4Today(),fmt=v=>u4ValidDate(v)?formatDiaryDate(v):'Не указано';
+        const hero=u6El('div','u9-detail-hero'),icon=u6El('span','u9-detail-icon',({'СПФ':'☀','Очищение':'💧','Тело':'🧴','Активы':'✦','Уход':'🌿'})[p.category]||'🧴'),name=u6El('div','');name.append(u6El('h3','',p.name||'Без названия'),u6El('p','u4-muted',[p.category||'Другое',p.volume,u4Statuses[status]].filter(Boolean).join(' · ')));hero.append(icon,name);root.append(hero);
+        const grid=u6El('div','u9-detail-grid');function tile(label,value){const el=u6El('div','u9-detail-tile');el.append(u6El('small','',label),u6El('strong','',value));grid.append(el);}
+        tile(status==='wish'?'Планируемая цена':'Цена',u4Number(p.price)===null?'Не указана':u4Money(u4Price(p)));
+        tile('Объём',p.volume||'Не указан');
+        if(status!=='wish'){const until=status==='used'?p.finishedDate:today;const days=u4ValidDate(p.openDate)&&u4ValidDate(until)&&until>=p.openDate?Math.round((Date.parse(until)-Date.parse(p.openDate))/86400000):null;tile('Дней после вскрытия',days===null?'—':String(days));tile('Остаток',rest===null?'Не указан':rest+'%');}else tile('Статус','В списке покупок');root.append(grid);
+        if((status==='active'||status==='stock')&&rest!==null){const sec=u6El('div','u9-detail-section'),meter=u6El('progress','u9-detail-meter');meter.max=100;meter.value=rest;meter.setAttribute('aria-label','Остаток средства');sec.append(u6El('h4','','Остаток средства · '+rest+'%'),meter);if(rest<=20)sec.append(u6El('p','u4-muted',rest===0?'Средство закончилось':'Осталось 20% или меньше'));root.append(sec);}
+        const dates=u6El('div','u9-detail-section');dates.append(u6El('h4','','Сроки и даты'));function line(label,value){const el=u6El('div','u9-detail-line');el.append(u6El('span','',label),u6El('strong','',value));dates.append(el);}
+        if(status!=='wish'){line('Покупка',fmt(p.buyDate));line('Вскрытие',fmt(p.openDate));}line('Срок производителя',fmt(expiry.manufacturer));line('PAO',Number.isInteger(Number(p.pao))&&Number(p.pao)>0?Number(p.pao)+' мес.':'Не указан');if(expiry.pao)line('После вскрытия до',fmt(expiry.pao));if(status==='active'||status==='stock'){line('Использовать до',fmt(expiry.date));dates.append(u6El('span','u4-status '+(expiry.level?'u4-'+expiry.level:''),expiry.text));}if(status==='used')line('Завершено',fmt(p.finishedDate));root.append(dates);
+        if(p.notes){const sec=u6El('div','u9-detail-section');sec.append(u6El('h4','','Заметки'),u6El('p','u9-detail-notes',p.notes));root.append(sec);}const link=u4SafeLink(p.link);if(link){const a=u6El('a','','Открыть ссылку ↗');a.href=link;a.target='_blank';a.rel='noopener noreferrer';root.append(a);}
+        const actions=u6El('div','u9-detail-actions');const valid=()=>!u5Switching&&u5ReadyFlag&&products[index]===p;actions.append(u4Button('Изменить',()=>{if(!valid()){u9CloseProduct();return;}u9CloseProduct();editProduct(index);},'btn-primary'),u4Button('Назад к средствам',u9CloseProduct));root.append(actions);if(!d.open)d.showModal();
+    }
+    function u9Init(){
+        const plan=document.querySelector('[data-u6-widget="plan"]'),root=document.getElementById('u2-task-groups');if(plan&&!document.getElementById('u9-plan-tools')){const tools=u6El('div','');tools.id='u9-plan-tools';const label=u6El('label','','Показывать'),sel=u6El('select','form-input');sel.id='u9-mode';sel.setAttribute('aria-label','Режим плана на сегодня');for(const [v,t] of [['auto','Авто по времени'],['all','Весь план'],...Object.entries(u9Names)])sel.add(new Option(t,v));sel.value=u9Mode;const apply=()=>{const info=diaryDateInfo();u9ApplyFocus(u2Tasks(info.day),info);};sel.addEventListener('change',()=>{u9Mode=sel.value;apply();});label.append(sel);const all=u6Button('Весь план',()=>{u9Mode='all';apply();});all.id='u9-show-all';all.hidden=true;const hint=u6El('p','');hint.id='u9-plan-hint';hint.setAttribute('aria-live','polite');tools.append(label,all,hint);plan.insertBefore(tools,root);}
+        const dialog=document.getElementById('u9-product-detail');document.getElementById('u9-product-close').onclick=u9CloseProduct;dialog.addEventListener('close',()=>{u9ProductRef=null;u9ProductIndex=-1;});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)u9CloseProduct();}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)u9Clock();});window.addEventListener('focus',u9Clock);
+    }
+
     u5WhenReady(()=>{
         u86Init();
         u8Init();
         u3Init();
         u4Init();
         u6Init();
+        u9Init();
         u7Init();
         u2Navigate('today');
         document.querySelectorAll('.checkbox-container input').forEach(input=>{const td=input.closest('td');if(td)input.setAttribute('aria-label',td.dataset.label||'Отметка');});
