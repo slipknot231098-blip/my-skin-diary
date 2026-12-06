@@ -1842,13 +1842,73 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
  #u2-today > .u2-tip p {font-size:13px;}
 }
 
+
+/* Update 09.4 — adaptive lists, without changing the existing single-flow design. */
+@media screen {
+ [data-u94-list]>[hidden],.u94-list-footer>[hidden],.u94-list-footer[hidden]{display:none!important;}
+ .u94-tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 10px;min-width:0;}
+ #u86-journal>.u94-tools{margin:0;}
+ .u94-tools .btn,.u94-more{font-size:13px;min-height:36px;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:10px;}
+ .u94-tools .btn[aria-pressed=true]{color:var(--action);background:var(--primary-light);border-color:var(--action);}
+ .u94-list-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 0 0;min-width:0;}
+ .u94-list-note{font-size:12px;color:var(--text-muted);overflow-wrap:anywhere;text-align:center;}
+ .u94-list-note:empty{display:none;}
+ #u2-today .u2-task-grid,#u86-journal .u86-groups{gap:var(--u92-gap);}
+ #u2-today .u2-group,#u2-today .u2-group:last-child{align-items:center;min-width:0;}
+ #u2-today .u83-tasks,#u86-journal .u94-journal-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 14px;min-width:0;align-items:start;}
+ #u86-journal .u86-groups>.u86-card{grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;}
+ #u2-today .u2-task,#u86-journal .u86-task{min-width:0;max-width:100%;min-height:44px;white-space:normal;align-items:center;}
+ #u2-today .u2-check,#u86-journal .u86-check{flex:0 0 23px;}
+ #u2-today .u94-large-group>.u2-group-head{align-self:start;margin-top:3px;}
+ #u2-today .u2-task-name,#u86-journal .u86-task>span:last-child,.u94-qty-heading strong,#u2-today .u84-quantity>strong,#u86-journal .u86-qty>strong,.u6-quantity-label,.u6-goal-row strong{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
+ .u94-qty-section{display:grid;gap:8px;min-width:0;grid-column:1/-1;}
+ .u94-qty-section[hidden]{display:none!important;}
+ .u94-qty-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:0 3px;}
+ .u94-qty-grid,#u86-journal .u94-journal-quantities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;min-width:0;align-items:stretch;}
+ #u2-today .u94-qty-grid>.u84-quantity{grid-column:auto;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr);gap:7px;align-content:start;}
+ #u2-today .u94-qty-grid>.u84-quantity .u6-quantity{grid-column:1;grid-row:auto;min-width:0;}
+ #u2-today .u94-qty-grid>.u84-quantity .u6-qty-actions{max-width:none;}
+ #u2-today .u94-qty-grid[data-u94-visible="1"]>.u84-quantity:not([hidden]){grid-column:1/-1;}
+ #u86-journal .u94-journal-quantities>.u86-qty{grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;border:1px solid var(--border-color);border-radius:14px;padding:12px;min-width:0;}
+ #u86-journal .u94-journal-quantities>.u86-qty .u6-quantity{margin:0;}
+ #u2-today .u84-quantity .u6-qty-actions,#u86-journal .u86-qty .u6-qty-actions{grid-template-columns:36px minmax(0,1fr) 36px 40px;gap:5px;width:100%;min-width:0;}
+ #u2-today .u84-quantity .u6-qty-actions :is(button,input),#u86-journal .u86-qty .u6-qty-actions :is(button,input){min-width:0;max-width:100%;padding-inline:3px;}
+ #productsModal .u4-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));}
+ #productsModal .u4-cards>.u4-product:last-child:nth-child(odd){grid-column:auto;}
+ #productsModal .u4-cards[data-u94-visible="1"]>.u4-product:not([hidden]){grid-column:1/-1;}
+ #productsModal .u4-product{min-width:0;overflow-wrap:anywhere;}
+ #productsModal .u4-product :is(h3,p,a,.u4-status,.u4-product-name){white-space:normal;overflow-wrap:anywhere;min-width:0;}
+ #productsModal .u4-actions .btn{min-width:0;max-width:100%;overflow-wrap:anywhere;}
+ #u3-analytics :is(.u3-ranking,.u91-detail-content,.u3-rank-row),#u2-menu :is(.u6-goal-row,.u6-goal-fields,.u5-panel,.u2-menu-item){min-width:0;max-width:100%;overflow-wrap:anywhere;}
+ #u3-analytics .u3-ranking{grid-template-columns:minmax(0,1fr);padding:2px 0;box-sizing:border-box;}
+ #u3-analytics .u3-ranking .u3-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;}
+ #u3-analytics .u3-ranking :is(strong,span,div),#u2-menu .u6-goal-row :is(strong,label){overflow-wrap:anywhere;min-width:0;}
+ #u2-menu .u6-goal-row :is(select,input){min-width:0;max-width:100%;}
+ #u2-menu .u6-goal-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+ #u2-menu .u6-goal-fields{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));}
+ #u2-menu .u6-goal-row>button{grid-column:1/-1;justify-self:end;}
+ body[data-view=journal] .table-wrapper{max-width:100%;overflow-x:auto;}
+ body[data-view=journal] .table-wrapper :is(th,td){overflow-wrap:anywhere;}
+}
+@media screen and (min-width:1080px){
+ #u2-today .u94-qty-grid[data-u94-visible="1"]>.u84-quantity:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+ #u2-today .u94-qty-grid[data-u94-visible="1"]>.u84-quantity:not([hidden]) .u6-quantity{grid-column:2;grid-row:1/span 2;}
+}
+@media screen and (max-width:600px){
+ #u2-today .u83-tasks,#u86-journal .u94-journal-tasks{grid-template-columns:minmax(0,1fr);}
+ .u94-tools .btn,.u94-more{min-height:44px;}
+ #u2-menu .u6-goal-row{grid-template-columns:minmax(0,1fr);}
+ #u2-menu .u6-goal-fields{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #u2-menu .u6-goal-fields .u6-field:first-child{grid-column:1/-1;}
+}
+
 </style>
 </head>
 <body data-view="today" data-u5-locked>
 <div id="u5-boot" role="status"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="><strong>Skin Diary</strong><p id="u5-boot-text">Проверяем аккаунт…</p><button class="btn" type="button" onclick="location.reload()">Повторить загрузку</button></div>
 
 <div class="container">
-    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 09.3 · v2.9.3</div></nav>
+    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 09.4 · v2.9.4</div></nav>
     <div id="uv-alert"></div>
 
     <div class="topbar">
@@ -1922,7 +1982,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
       <div class="u5-menu-group"><h2 class="u3-title">Резервные копии и журнал ошибок</h2>
       <details class="u2-card u5-panel u8-details" id="u8-backups"><summary>История резервных копий</summary><p class="u3-muted">До 5 локальных снимков этого дневника. Создаются при ручном экспорте, по кнопке ниже и перед заменой данных или удалением архива. Не заменяют скачанный файл.</p><button class="btn" type="button" id="u8-create">Сохранить локальную копию</button><div id="u8-backup-list"></div></details>
       <details class="u2-card u5-panel u8-details" id="u8-logs"><summary>Журнал ошибок</summary><p class="u3-muted">До 50 записей на устройстве. Только время и тип ошибки, без текста заметок, адресов и токенов.</p><div id="u8-log-list"></div><div class="u8-actions"><button class="btn" type="button" id="u8-log-copy">Скачать журнал</button><button class="btn" type="button" id="u8-log-clear">Очистить журнал</button></div></details></div>
-      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 09.3 · v2.9.3</span></div></div></section>
+      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 09.4 · v2.9.4</span></div></div></section>
     <section id="u3-analytics" hidden aria-label="Аналитика">
       <div class="u91-controls"><div class="u3-controls">
           <div class="u3-segment" role="group" aria-label="Категория"><button type="button" data-u3-filter="all" aria-pressed="true">Всё</button><button type="button" data-u3-filter="skin" aria-pressed="false">Уход</button><button type="button" data-u3-filter="habit" aria-pressed="false">Привычки</button></div>
@@ -2196,7 +2256,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script>
     // Update 05 — separate browser data per authenticated Firebase UID.
-    const U5_VERSION='2.9.3', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
+    const U5_VERSION='2.9.4', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
     const U5_SCOPE=sessionStorage.getItem('skinDiary:v5:scope')||'guest';
     const U5_DATA_KEY=U5_PREFIX+'data:'+U5_SCOPE, U5_META_KEY=U5_PREFIX+'sync:'+U5_SCOPE, U5_RECOVERY_KEY=U5_PREFIX+'recovery:'+U5_SCOPE;
     const U8_HISTORY=U5_PREFIX+'backupHistory:'+U5_SCOPE,U8_LOG=U5_PREFIX+'diagnostics:'+U5_SCOPE;
@@ -4056,7 +4116,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
         const select=u4Get('u4-category'),selected=select.value;select.replaceChildren(new Option('Все категории',''));for(const c of [...new Set(records.map(p=>String(p.category||'Другое')))].sort((a,b)=>a.localeCompare(b,'ru')))select.add(new Option(c,c));select.value=[...select.options].some(o=>o.value===selected)?selected:'';
         document.querySelectorAll('[data-u4-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u4Filter===u4Filter)));
         const query=u4Get('u4-search').value.trim().toLocaleLowerCase('ru');const shown=indexed.filter(({p})=>(u4Filter==='all'||(u4Filter==='attention'?u4Attention(p):u4Status(p)===u4Filter))&&(!select.value||String(p.category||'Другое')===select.value)&&(!query||[p.name,p.category,p.notes,p.volume].join(' ').toLocaleLowerCase('ru').includes(query)));
-        u4Get('u4-results').textContent=`Показано: ${shown.length} из ${records.length}`;container.replaceChildren();if(!shown.length)container.append(u4El('p','u2-card u4-muted',records.length?'По выбранным условиям ничего не найдено.':'Добавьте первое средство или будущую покупку.'));for(const {p,index} of shown)container.append(u4Card(p,index));u4RenderExpenses(records);
+        u4Get('u4-results').textContent=`Показано: ${shown.length} из ${records.length}`;container.replaceChildren();if(!shown.length)container.append(u4El('p','u2-card u4-muted',records.length?'По выбранным условиям ничего не найдено.':'Добавьте первое средство или будущую покупку.'));for(const {p,index} of shown)container.append(u4Card(p,index));if(shown.length)u94List(container,'products-list',12,{filter:false,sort:false});u4RenderExpenses(records);
     }
     function u4Init(){u4Get('u4-editor').addEventListener('submit',e=>{e.preventDefault();addProduct();});u4Get('u4-budget-form').addEventListener('submit',e=>{e.preventDefault();const n=u4Number(u4Get('u4-budget-input').value)??0;try{u5Store.setItem(u4BudgetKey,JSON.stringify(n));}catch{alert('Не удалось сохранить бюджет.');return;}queueSync();renderProducts();});
         document.querySelectorAll('[data-u4-filter]').forEach(b=>b.addEventListener('click',()=>{u4Filter=b.dataset.u4Filter;renderProducts();}));u4Get('u4-search').addEventListener('input',renderProducts);u4Get('u4-category').addEventListener('change',renderProducts);
@@ -4315,6 +4375,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
         const streak=u2CombinedStreak(); set('u2-streak',streak.current);set('u2-best',streak.best);
         const container=document.getElementById('u2-task-groups');
         const focusKey=container.contains(document.activeElement)?document.activeElement.dataset.key:null;
+        const adaptiveFocus=u94CaptureFocus(container);
         container.replaceChildren();
         const activeGroups=groups.filter(group=>group.tasks.length);
         if(!activeGroups.length) container.append(u6El('p','u2-empty','На сегодня нет запланированных задач.'));
@@ -4332,7 +4393,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
                 const goal=group.kind==='habit'?u6Quantity(task.id,info.date):null;
                 if(goal){
                     const block=u6El('div','u2-card u6-task-quantity u84-quantity');
-                    block.dataset.kind='habit';block.dataset.u9Task=task.id;block.append(u6El('strong','',task.name+(task.done?' ✓':'')));
+                    block.dataset.kind='habit';block.dataset.u9Task=task.id;block.dataset.u94Done=String(task.done);block.append(u6El('strong','',task.name+(task.done?' ✓':'')));
                     if(task.id==='u6_water'&&Number.isInteger(goal.target)&&goal.target>0&&goal.target<=12&&/^стакан/i.test(goal.unit)){
                         const glasses=u6El('div','u84-glasses');glasses.setAttribute('aria-hidden','true');
                         for(let i=0;i<goal.target;i++){
@@ -4341,9 +4402,9 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
                             const water=document.createElementNS(svg.namespaceURI,'path');water.setAttribute('d','M6.5 12q5.5 2 11 0l-1 11h-9z');water.setAttribute('class','water');svg.append(water,outline);glasses.append(svg);
                         }block.append(glasses);
                     }
-                    block.append(u6QuantityControls(task.id,info.date,goal,task.done));quantityTiles.push(block);return;
+                    block.append(u6QuantityControls(task.id,info.date,goal,task.done));u94NameControls(block,task.key);quantityTiles.push(block);return;
                 }
-                const button=document.createElement('button');button.type='button';button.className='u2-task';button.dataset.key=task.key;button.setAttribute('aria-pressed',String(task.done));
+                const button=document.createElement('button');button.type='button';button.className='u2-task';button.dataset.key=task.key;button.dataset.u94Done=String(task.done);button.dataset.u94Focus=task.key;button.setAttribute('aria-pressed',String(task.done));
                 const check=document.createElement('span');check.className='u2-check';check.textContent='✓';check.setAttribute('aria-hidden','true');
                 const name=document.createElement('span');name.className='u2-task-name';name.textContent=task.name;
                 button.append(check,name);button.addEventListener('click',()=>{
@@ -4352,13 +4413,19 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
                     const input=document.getElementById(task.key);
                     if(input){u9MarkKey=task.key;input.checked=!input.checked;input.dispatchEvent(new Event('change',{bubbles:true}));u2ScheduleToday();}
                 });list.append(button);
-            });if(regularTasks.length)container.append(card);
+            });if(regularTasks.length){if(regularTasks.length>8)card.classList.add('u94-large-group');u94List(list,'today-'+group.kind,8);container.append(card);}
         });
         const ordinaryCards=container.querySelectorAll('.u2-group');if(ordinaryCards.length%2===1)ordinaryCards[ordinaryCards.length-1].classList.add('u84-wide');
-        container.append(...quantityTiles);
+        if(quantityTiles.length){
+            const section=u6El('section','u94-qty-section');section.dataset.kind='habit';
+            const list=u6El('div','u94-qty-grid');list.append(...quantityTiles);
+            if(quantityTiles.length>1){const h=u6El('div','u94-qty-heading');h.append(u6El('strong','','Количественные привычки'),u6El('span','u3-muted',`${quantityTiles.filter(x=>x.dataset.u94Done==='true').length}/${quantityTiles.length}`));section.append(h);}
+            section.append(list);u94List(list,'today-quantity',4);container.append(section);
+        }
         u9ApplyFocus(groups,info);
         if(u9MarkKey){[...container.querySelectorAll("button[data-key]")].find(b=>b.dataset.key===u9MarkKey)?.classList.add("u9-just-marked");u9MarkKey=null;}
         if(focusKey){const button=[...container.querySelectorAll('button[data-key]')].find(b=>b.dataset.key===focusKey);if(button)button.focus({preventScroll:true});}
+        u94RestoreFocus(container,adaptiveFocus);
         u6RenderSkin();u6TipButton();u6RenderProductAlert();u7Overview();
     }
     function u2ResizeCharts() {
@@ -4501,6 +4568,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
         const cmp=document.getElementById('u3-compare');cmp.replaceChildren();u3Meter(cmp,'Текущий период',a.pct,`${u3FormatRange(r.start,r.compareEnd)} · данные за ${a.covered}/${r.comparable} дн.`);u3Meter(cmp,'Предыдущий период',b.pct,`${u3FormatRange(r.previous,r.previousEnd)} · данные за ${b.covered}/${r.comparable} дн.`,true);
         const rank=document.getElementById('u3-ranking');rank.replaceChildren();if(!s.ranking.length)rank.append(u3El('p','u3-muted','Нет запланированных задач с известным расписанием за период.'));
         for(const t of s.ranking)u3Meter(rank,t.name,Math.round(t.done/t.planned*100),`${t.kind==='skin'?'Уход':'Привычки'} · ${t.done} из ${t.planned}`);
+        if(s.ranking.length)u94List(rank,'analytics-ranking',10,{filter:false,sort:false});
         u3RenderChart(r);u3RenderDay();u9RenderRings(r);
     }
     function u3ScheduleRender(){if(u3Queued||document.body.dataset.view!=='analytics')return;u3Queued=true;queueMicrotask(()=>{u3Queued=false;if(document.body.dataset.view==='analytics')u3Render();});}
@@ -4561,7 +4629,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
     function u6QuantityControls(id,date,goal,done){const box=u6El('div','u6-quantity');const shown=goal.value===null?'Не указано':`${goal.value} / ${goal.target} ${goal.unit}`;box.append(u6El('span','u6-quantity-label',shown+(goal.value===null&&done?' · отметка уже есть':'')));const meter=u6El('progress','u6-progress');meter.max=goal.target;meter.value=goal.value??0;box.append(meter);const row=u6El('div','u6-qty-actions');const num=u6El('input','form-input');num.type='number';num.min='0';num.max='100000000';num.step='any';num.placeholder='Количество';num.value=goal.value??'';num.setAttribute('aria-label','Количество '+goal.unit);const update=(v)=>{if(u6WriteQuantity(id,date,v,goal)){u6RefreshHabitCell(id,date);u2ScheduleToday();}};const minus=u6Button('−',()=>update(Math.max(0,(goal.value??0)-goal.step))),plus=u6Button('+',()=>update((goal.value??0)+goal.step));minus.setAttribute('aria-label','Уменьшить количество');plus.setAttribute('aria-label','Увеличить количество');const save=u6Button('OK',()=>{if(num.value!==''&&num.checkValidity())update(Number(num.value));else num.reportValidity();});num.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save.click();}});row.append(minus,num,plus,save);box.append(row);return box;}
     function u6RefreshHabitCell(id,date){const week=u5Store.getItem(WEEK_KEY);if(!week)return;const d=Math.round((Date.parse(date)-Date.parse(week))/86400000),input=document.getElementById('habit-'+d+'-'+id);if(!input)return;u6DecorateHabitCell(input,id,d);}
     function u6DecorateHabitCell(input,id,day){const td=input.closest('td'),date=u6WeekDate(day),g=u6Quantity(id,date);td.querySelector('.u6-quantity')?.remove();const label=input.closest('label');if(g&&date<=diaryDateInfo().date){label.hidden=true;td.append(u6QuantityControls(id,date,g,input.checked));}else{label.hidden=false;}}
-    function u6RenderGoals(){const root=document.getElementById('u6-goals-list');if(!root)return;root.replaceChildren();const goals=u6Goals();if(!habitColumns.length)root.append(u6El('p','u3-muted','Добавьте привычку в управлении процедурами.'));for(const col of habitColumns){const g=u6ValidGoal(goals[col.id])?goals[col.id]:null,form=u6El('form','u6-goal-row');const name=u6El('strong','',col.name);const type=u6El('select','form-input');type.setAttribute('aria-label','Тип привычки '+col.name);for(const [v,t] of [['check','Обычная галочка'],['quantity','Количественная цель']]){const opt=u6El('option','',t);opt.value=v;type.append(opt);}type.value=g?'quantity':'check';const field=(label,value,number)=>{const l=u6El('label','u6-field',label),i=u6El('input','form-input');i.type=number?'number':'text';i.value=value;if(number){i.min='0.001';i.max='1000000';i.step='any';}else i.maxLength=40;l.append(i);return [l,i];};const [unitL,unit]=field('Единица',g?.unit??'раз',false),[targetL,target]=field('Цель',g?.target??1,true),[stepL,step]=field('Шаг ±',g?.step??1,true);const fields=u6El('div','u6-goal-fields');fields.append(unitL,targetL,stepL);const refresh=()=>fields.hidden=type.value!=='quantity';type.addEventListener('change',refresh);refresh();const save=u6El('button','btn btn-primary','Сохранить');save.type='submit';form.append(name,type,fields,save);form.addEventListener('submit',e=>{e.preventDefault();const next=u6Goals();if(type.value==='check')delete next[col.id];else{const entry={unit:unit.value.trim(),target:Number(target.value),step:Number(step.value)};if(!u6ValidGoal(entry))return alert('Введите единицу, положительную цель и шаг не больше цели.');next[col.id]=entry;}if(u6Set('u6Goals_v1',next)){renderHabitsTable();u6RenderGoals();u2ScheduleToday();}});root.append(form);}const water=document.getElementById('u6-add-water');water.disabled=habitColumns.some(c=>c.id===U6_WATER);water.textContent=water.disabled?'Счётчик воды добавлен':'＋ Добавить счётчик воды';}
+    function u6RenderGoals(){const root=document.getElementById('u6-goals-list');if(!root)return;root.replaceChildren();const goals=u6Goals();if(!habitColumns.length)root.append(u6El('p','u3-muted','Добавьте привычку в управлении процедурами.'));for(const col of habitColumns){const g=u6ValidGoal(goals[col.id])?goals[col.id]:null,form=u6El('form','u6-goal-row');const name=u6El('strong','',col.name);const type=u6El('select','form-input');type.setAttribute('aria-label','Тип привычки '+col.name);for(const [v,t] of [['check','Обычная галочка'],['quantity','Количественная цель']]){const opt=u6El('option','',t);opt.value=v;type.append(opt);}type.value=g?'quantity':'check';const field=(label,value,number)=>{const l=u6El('label','u6-field',label),i=u6El('input','form-input');i.type=number?'number':'text';i.value=value;if(number){i.min='0.001';i.max='1000000';i.step='any';}else i.maxLength=40;l.append(i);return [l,i];};const [unitL,unit]=field('Единица',g?.unit??'раз',false),[targetL,target]=field('Цель',g?.target??1,true),[stepL,step]=field('Шаг ±',g?.step??1,true);const fields=u6El('div','u6-goal-fields');fields.append(unitL,targetL,stepL);const refresh=()=>fields.hidden=type.value!=='quantity';type.addEventListener('change',refresh);refresh();const save=u6El('button','btn btn-primary','Сохранить');save.type='submit';form.append(name,type,fields,save);form.addEventListener('submit',e=>{e.preventDefault();const next=u6Goals();if(type.value==='check')delete next[col.id];else{const entry={unit:unit.value.trim(),target:Number(target.value),step:Number(step.value)};if(!u6ValidGoal(entry))return alert('Введите единицу, положительную цель и шаг не больше цели.');next[col.id]=entry;}if(u6Set('u6Goals_v1',next)){renderHabitsTable();u6RenderGoals();u2ScheduleToday();}});root.append(form);}if(habitColumns.length)u94List(root,'menu-goals',8,{filter:false,sort:false});const water=document.getElementById('u6-add-water');water.disabled=habitColumns.some(c=>c.id===U6_WATER);water.textContent=water.disabled?'Счётчик воды добавлен':'＋ Добавить счётчик воды';}
     function u6AddWater(){if(habitColumns.some(c=>c.id===U6_WATER))return;const cols=[...habitColumns,{id:U6_WATER,name:'💧 Вода'}],schedule={...currentHabitSettings,[U6_WATER]:[1,1,1,1,1,1,1]},goals={...u6Goals(),[U6_WATER]:{unit:'стаканов',target:8,step:1}};try{u5Write({...u5Data(),customHabitColumns_v2:JSON.stringify(cols),userHabitSchedule:JSON.stringify(schedule),u6Goals_v1:JSON.stringify(goals)});}catch(e){return alert('Не удалось добавить счётчик.');}habitColumns=cols;currentHabitSettings=schedule;queueSync();renderHabitsTable();u6RenderGoals();u2ScheduleToday();}
     function u6SchedulePresets(){const tbody=document.getElementById('habitsSettingsBody');if(!tbody)return;const labels={daily:'Каждый день',weekday:'По будням',weekend:'По выходным',alternate:'Пн / Ср / Пт / Вс',pause:'Пауза'};for(const [index,col] of habitColumns.entries()){const tr=tbody.rows[index],cell=tr?.cells[0];if(!cell)continue;const select=u6El('select','form-input u6-preset');select.setAttribute('aria-label','Шаблон расписания '+col.name);const custom=u6El('option','','Выбрать шаблон');custom.value='';select.append(custom);for(const [value,name] of Object.entries(labels)){const opt=u6El('option','',name);opt.value=value;select.append(opt);}select.addEventListener('change',()=>{const plan=U6_PRESETS[select.value];if(plan)for(let d=0;d<7;d++)document.getElementById('set-habit-'+col.id+'-'+d).checked=!!plan[d];});cell.append(select);}}
     function u6RenderSkin(){const date=diaryDateInfo().date,score=Number(u5Store.getItem('u6-skin-'+date)||0),root=document.getElementById('u6-skin-options');root.replaceChildren();['😣','😕','😐','🙂','😍'].forEach((emoji,i)=>{const n=i+1,b=u6Button(emoji+' '+n,()=>{if(diaryDateInfo().date!==date){u6RenderSkin();return;}try{u5Store.setItem('u6-skin-'+date,String(n));}catch{return;}u6RenderSkin();u6ScheduleAchievements();},'u6-score');b.setAttribute('aria-pressed',String(score===n));b.setAttribute('aria-label',['Плохо','Не очень','Нормально','Хорошо','Отлично'][i]);root.append(b);});document.getElementById('u6-skin-status').textContent=score?['','Плохо','Не очень','Нормально','Хорошо','Отлично'][score]||'—':'Оценка не указана';document.getElementById('u6-skin-clear').hidden=!score;}
@@ -4680,15 +4748,15 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
         u86Signature=sig;const weekRoot=$('u86-week'),focus=document.activeElement?.dataset.u86Focus;weekRoot.replaceChildren();
         const names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
         daily.forEach((d,i)=>{const b=u6Button('',()=>{u86Selected=d.date;u86Render();document.querySelector('#u86-week [aria-pressed="true"]')?.focus();},'u86-day');b.dataset.u86Focus='day-'+i;b.setAttribute('aria-pressed',String(d.date===date));if(d.date===info.date)b.setAttribute('aria-current','date');const p=d.date>info.date?(d.total?'План':'—'):d.total?Math.round(d.done/d.total*100)+'%':'—';b.setAttribute('aria-label',fmt(d.date,{weekday:'long',day:'numeric',month:'long'})+', '+(d.date>info.date?'будущий день':d.total?`${d.done} из ${d.total} задач`:'нет задач'));b.append(u6El('span','u86-dow',names[i]),u6El('span','u86-num',String(Number(d.date.slice(8)))),u6El('span','u86-day-progress'+(p==='100%'?' u86-perfect':''),p));weekRoot.append(b);});
-        const list=$('u86-groups');list.replaceChildren();
-        for(const group of groups){if(!group.tasks.length)continue;const card=u6El('article','u86-card'),head=u6El('div','u86-group-title'),icon=u6El('span','u86-icon');icon.innerHTML=group.icon;head.append(icon,u6El('h3','',group.title),u6El('span','u86-muted',future?String(group.tasks.length):`${group.tasks.filter(t=>t.done).length}/${group.tasks.length}`));card.append(head);
-          for(const task of group.tasks){const goal=group.kind==='habit'?u6Quantity(task.id,date):null;if(goal&&!future){const row=u6El('div','u86-qty');row.append(u6El('strong','',task.name),u6QuantityControls(task.id,date,goal,task.done));card.append(row);continue;}
-            const b=u6Button('',()=>{if(date!==u86Selected||week!==u5Store.getItem(WEEK_KEY)||date>diaryDateInfo().date)return;const input=$(task.key);if(!input||!u8CanEditWeek())return;input.checked=!input.checked;input.dispatchEvent(new Event('change',{bubbles:true}));u86Queue();},'u86-task');b.dataset.u86Focus=task.key;b.disabled=future;b.setAttribute('aria-pressed',String(!future&&task.done));b.append(u6El('span','u86-check',!future&&task.done?'✓':''),u6El('span','',task.name));card.append(b);
-          }list.append(card);
+        const list=$('u86-groups'),adaptiveFocus=u94CaptureFocus(list);list.replaceChildren();
+        for(const group of groups){if(!group.tasks.length)continue;const card=u6El('article','u86-card'),head=u6El('div','u86-group-title'),icon=u6El('span','u86-icon');icon.innerHTML=group.icon;head.append(icon,u6El('h3','',group.title),u6El('span','u86-muted',future?String(group.tasks.length):`${group.tasks.filter(t=>t.done).length}/${group.tasks.length}`));card.append(head);const ordinary=u6El('div','u94-journal-tasks'),quantities=u6El('div','u94-journal-quantities');
+          for(const task of group.tasks){const goal=group.kind==='habit'?u6Quantity(task.id,date):null;if(goal&&!future){const row=u6El('div','u86-qty');row.dataset.u94Done=String(task.done);row.append(u6El('strong','',task.name),u6QuantityControls(task.id,date,goal,task.done));u94NameControls(row,task.key);quantities.append(row);continue;}
+            const b=u6Button('',()=>{if(date!==u86Selected||week!==u5Store.getItem(WEEK_KEY)||date>diaryDateInfo().date)return;const input=$(task.key);if(!input||!u8CanEditWeek())return;input.checked=!input.checked;input.dispatchEvent(new Event('change',{bubbles:true}));u86Queue();},'u86-task');b.dataset.u86Focus=task.key;b.dataset.u94Focus=task.key;b.dataset.u94Done=String(!future&&task.done);b.disabled=future;b.setAttribute('aria-pressed',String(!future&&task.done));b.append(u6El('span','u86-check',!future&&task.done?'✓':''),u6El('span','',task.name));ordinary.append(b);
+          }if(ordinary.children.length){card.append(ordinary);u94List(ordinary,'journal-'+group.kind,8);}if(quantities.children.length){card.append(quantities);u94List(quantities,'journal-quantity',4);}list.append(card);
         }
         if(!list.children.length)list.append(u6El('div','u86-card u86-empty',u7Rest(date).all?'День отдыха.':future?'На этот день ничего не запланировано.':'На выбранный день нет задач.'));
         const tagRoot=$('u86-tags');tagRoot.replaceChildren();for(const tag of tags){const b=u6Button(String(tag),()=>{const note=$('u86-note');if(note.disabled)return;const a=note.selectionStart,b=note.selectionEnd,insert=(a>0&&note.value[a-1]!=='\n'?'\n':'')+'• '+tag+' ';note.setRangeText(insert,a,b,'end');note.dispatchEvent(new Event('input',{bubbles:true}));note.focus();},'tag-btn');b.onmousedown=e=>e.preventDefault();b.disabled=future;tagRoot.append(b);}
-        if(focus){[...document.querySelectorAll('#u86-journal [data-u86-focus]')].find(e=>e.dataset.u86Focus===focus)?.focus({preventScroll:true});}
+        if(focus){[...document.querySelectorAll('#u86-journal [data-u86-focus]')].find(e=>e.dataset.u86Focus===focus)?.focus({preventScroll:true});}u94RestoreFocus(list,adaptiveFocus);
       }
       const note=$('u86-note'),saved=u5Store.getItem('note-'+day)||'';if(u86NoteDate!==date||document.activeElement!==note){note.value=saved;$('u86-note-status').textContent=future?'Будущая дата — только просмотр.':'';}u86NoteDate=date;note.disabled=future;$('u86-manage-tags').disabled=future;
     }
@@ -4748,6 +4816,46 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
         const dialog=document.getElementById('u9-product-detail');document.getElementById('u9-product-close').onclick=u9CloseProduct;dialog.addEventListener('close',()=>{u9ProductRef=null;u9ProductIndex=-1;});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)u9CloseProduct();}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)u9Clock();});window.addEventListener('focus',u9Clock);
     }
 
+
+    // Update 09.4: view-only filters and progressive disclosure. No new diaryData keys.
+    const u94PrefKey=U5_PREFIX+'adaptiveUI:'+U5_SCOPE;
+    const u94Prefs=(()=>{try{const p=JSON.parse(sessionStorage.getItem(u94PrefKey)||'{}');return {sort:p?.sort!==false,hide:p?.hide===true};}catch{return {sort:true,hide:false};}})();
+    const u94Expanded=new Set();
+    function u94CaptureFocus(root){const e=document.activeElement;return root.contains(e)?e.dataset.u94Focus||null:null;}
+    function u94NameControls(root,key){root.querySelectorAll('button,input').forEach((el,i)=>el.dataset.u94Focus=key+'-quantity-'+i);}
+    function u94RestoreFocus(root,key){if(!key)return;const el=[...root.querySelectorAll('[data-u94-focus]')].find(x=>x.dataset.u94Focus===key);if(el&&el.getClientRects().length&&!el.disabled){el.focus({preventScroll:true});return;}const view=root.closest('#u2-today,#u86-journal');view?.querySelector('.u94-tools button')?.focus({preventScroll:true});}
+    function u94List(root,key,limit,{filter=true,sort=true}={}){
+        const items=[...root.children];if(!items.length)return;
+        root.classList.add('u94-list');root.id=root.id||'u94-'+key;root.dataset.u94List=key;
+        const footer=u6El('div','u94-list-footer'),note=u6El('span','u94-list-note');note.setAttribute('role','status');
+        const btn=u6Button('',()=>{const was=u94Expanded.has(key);if(was)u94Expanded.delete(key);else u94Expanded.add(key);u94ApplyList(root);if(was&&btn.getClientRects().length){btn.focus({preventScroll:true});btn.scrollIntoView({block:'nearest'});}},'btn u94-more');
+        btn.setAttribute('aria-controls',root.id);footer.append(note,btn);root.append(footer);root.u94State={items,key,limit,filter,sort,footer,note,btn};u94ApplyList(root);
+    }
+    function u94ApplyList(root){
+        const state=root.u94State;if(!state)return;const {items,key,limit,filter,sort,footer,note,btn}=state;
+        const active=document.activeElement,wasFocused=root.contains(active),isDone=e=>e.dataset.u94Done==='true';
+        const ordered=sort&&u94Prefs.sort?[...items].sort((a,b)=>Number(isDone(a))-Number(isDone(b))):items;
+        // Reorder only when needed: preserve original controls and event handlers.
+        if(ordered.some((e,i)=>root.children[i]!==e))for(const e of ordered)root.insertBefore(e,footer);
+        const eligible=ordered.filter(e=>!(filter&&u94Prefs.hide&&isDone(e))),expanded=u94Expanded.has(key),shown=new Set(expanded?eligible:eligible.slice(0,limit));
+        for(const e of items)e.hidden=!shown.has(e);
+        const completedHidden=ordered.length-eligible.length,more=eligible.length-limit;
+        note.textContent=completedHidden?(eligible.length?`Скрыто выполненных: ${completedHidden}`:`Все задачи выполнены · скрыто: ${completedHidden}`):'';
+        btn.hidden=more<=0;btn.textContent=expanded?'Свернуть':`Показать ещё ${Math.max(0,more)}`;btn.setAttribute('aria-expanded',String(expanded&&more>0));
+        footer.hidden=!completedHidden&&more<=0;
+        root.dataset.u94Visible=String(shown.size);
+        if(wasFocused&&active!==document.activeElement&&active.getClientRects().length)active.focus({preventScroll:true});
+        if(wasFocused&&!active.getClientRects().length){if(!btn.hidden&&btn.getClientRects().length)btn.focus({preventScroll:true});else root.closest('#u2-today,#u86-journal')?.querySelector('.u94-tools button')?.focus({preventScroll:true});}
+    }
+    function u94UpdateTools(){document.querySelectorAll('.u94-tools button').forEach(b=>{const k=b.dataset.u94Pref;b.setAttribute('aria-pressed',String(u94Prefs[k]));b.textContent=k==='sort'?(u94Prefs.sort?'✓ Сначала невыполненные':'По расписанию'):(u94Prefs.hide?'✓ Скрыть выполненные':'Скрыть выполненные');});}
+    function u94Init(){
+        for(const root of [document.getElementById('u2-task-groups'),document.getElementById('u86-groups')]){
+            const tools=u6El('div','u94-tools');tools.setAttribute('role','group');tools.setAttribute('aria-label','Отображение задач');
+            for(const k of ['sort','hide']){const b=u6Button('',()=>{u94Prefs[k]=!u94Prefs[k];try{sessionStorage.setItem(u94PrefKey,JSON.stringify(u94Prefs));}catch{}u94UpdateTools();document.querySelectorAll('#u2-today [data-u94-list],#u86-journal [data-u94-list]').forEach(u94ApplyList);},'btn u94-filter');b.dataset.u94Pref=k;tools.append(b);}
+            root.before(tools);
+        }u94UpdateTools();
+    }
+
     u5WhenReady(()=>{
         u86Init();
         u8Init();
@@ -4755,6 +4863,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
         u4Init();
         u6Init();
         u9Init();
+        u94Init();
         u7Init();
         u2Navigate('today');
         document.querySelectorAll('.checkbox-container input').forEach(input=>{const td=input.closest('td');if(td)input.setAttribute('aria-label',td.dataset.label||'Отметка');});
