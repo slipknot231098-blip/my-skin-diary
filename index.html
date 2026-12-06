@@ -1807,13 +1807,48 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
  #productsModal .u4-summary .u2-card {padding:11px 6px;}
 }
 
+
+/* Update 09.3 — centered care tip; no diary behavior changes. */
+@media screen {
+ #u2-today > .u2-tip {
+  display:grid; grid-template-columns:minmax(0,1fr) 30px auto minmax(0,1fr);
+  align-items:center; justify-items:center; justify-content:stretch;
+  gap:7px 9px; padding:16px 20px; margin:0; min-width:0;
+  border:1px solid var(--border-color); border-radius:16px;
+  background:var(--card-bg); box-shadow:none; text-align:center;
+ }
+ #u2-today > .u2-tip .u2-group-icon {
+  display:grid; grid-row:1; grid-column:2; place-items:center;
+  width:30px; height:30px; border-radius:9px;
+  background:var(--primary-light); color:var(--action);
+ }
+ #u2-today > .u2-tip .u2-group-icon svg {width:19px;height:19px;}
+ #u2-today > .u2-tip > div:last-child {display:contents;}
+ #u2-today > .u2-tip h3 {
+  grid-row:1; grid-column:3; justify-self:start; margin:0;
+  font-size:15px; line-height:1.35; font-weight:700; color:var(--action); text-align:center;
+ }
+ #u2-today > .u2-tip p {
+  grid-row:2; grid-column:1/-1; justify-self:center;
+  width:100%; max-width:76ch; min-width:0; margin:0;
+  color:var(--text); font-size:14px; line-height:1.55; text-align:center;
+  overflow-wrap:anywhere; text-wrap:pretty;
+ }
+ body.u6-compact #u2-today > .u2-tip {padding:10px 14px;gap:4px 8px;}
+ body.u6-compact #u2-today > .u2-tip .u2-group-icon {height:26px;width:26px;}
+}
+@media screen and (max-width:600px) {
+ #u2-today > .u2-tip {padding:13px 12px;gap:6px 7px;}
+ #u2-today > .u2-tip p {font-size:13px;}
+}
+
 </style>
 </head>
 <body data-view="today" data-u5-locked>
 <div id="u5-boot" role="status"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="><strong>Skin Diary</strong><p id="u5-boot-text">Проверяем аккаунт…</p><button class="btn" type="button" onclick="location.reload()">Повторить загрузку</button></div>
 
 <div class="container">
-    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 09.2 · v2.9.2</div></nav>
+    <nav class="app-nav" aria-label="Разделы дневника"><div class="app-brand"><img class="u5-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="">Skin Diary<small>Личный дневник</small></div><button type="button" data-page="today" onclick="u2Navigate('today')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Сегодня</span></button><button type="button" data-page="journal" onclick="u2Navigate('journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Дневник</span></button><button type="button" data-page="analytics" onclick="u2Navigate('analytics')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 15v-4m5 4V7m5 8v-6"/></svg><span>Аналитика</span></button><button type="button" data-page="products" onclick="u2Navigate('products')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Средства</span></button><button type="button" data-page="menu" onclick="u2Navigate('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><div class="app-version">Update 09.3 · v2.9.3</div></nav>
     <div id="uv-alert"></div>
 
     <div class="topbar">
@@ -1887,7 +1922,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
       <div class="u5-menu-group"><h2 class="u3-title">Резервные копии и журнал ошибок</h2>
       <details class="u2-card u5-panel u8-details" id="u8-backups"><summary>История резервных копий</summary><p class="u3-muted">До 5 локальных снимков этого дневника. Создаются при ручном экспорте, по кнопке ниже и перед заменой данных или удалением архива. Не заменяют скачанный файл.</p><button class="btn" type="button" id="u8-create">Сохранить локальную копию</button><div id="u8-backup-list"></div></details>
       <details class="u2-card u5-panel u8-details" id="u8-logs"><summary>Журнал ошибок</summary><p class="u3-muted">До 50 записей на устройстве. Только время и тип ошибки, без текста заметок, адресов и токенов.</p><div id="u8-log-list"></div><div class="u8-actions"><button class="btn" type="button" id="u8-log-copy">Скачать журнал</button><button class="btn" type="button" id="u8-log-clear">Очистить журнал</button></div></details></div>
-      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 09.2 · v2.9.2</span></div></div></section>
+      <div class="u5-version"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjNDI2YjUzIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIGZpbGw9IiNkY2ViZTAiLz48cGF0aCBkPSJNOTYgMzVDNzUgNjUgNTQgODggNTQgMTExYTQyIDQyIDAgMCAwIDg0IDBjMC0yMy0yMS00Ni00Mi03NloiIGZpbGw9IiM3YzlhODgiLz48cGF0aCBkPSJNOTYgMTMzYy0xLTMyIDE5LTQ0IDM2LTQ5LTIgMjMtMTMgMzktMzYgNDlabTAgMGMtMi0yNi0xNi0zNy0zNC00MiAyIDIxIDEzIDM2IDM0IDQyWiIgZmlsbD0iI2Y1ZmFmNiIvPjxwYXRoIGQ9Ik05NiAxMzN2MTciIHN0cm9rZT0iIzQyNmI1MyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt=""><span>Skin Diary · Update 09.3 · v2.9.3</span></div></div></section>
     <section id="u3-analytics" hidden aria-label="Аналитика">
       <div class="u91-controls"><div class="u3-controls">
           <div class="u3-segment" role="group" aria-label="Категория"><button type="button" data-u3-filter="all" aria-pressed="true">Всё</button><button type="button" data-u3-filter="skin" aria-pressed="false">Уход</button><button type="button" data-u3-filter="habit" aria-pressed="false">Привычки</button></div>
@@ -2161,7 +2196,7 @@ body.u6-compact #u2-today .u2-group,body.u6-compact #u86-journal .u86-card {padd
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script>
     // Update 05 — separate browser data per authenticated Firebase UID.
-    const U5_VERSION='2.9.2', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
+    const U5_VERSION='2.9.3', U5_PREFIX='skinDiary:v5:', U5_NATIVE=window.localStorage;
     const U5_SCOPE=sessionStorage.getItem('skinDiary:v5:scope')||'guest';
     const U5_DATA_KEY=U5_PREFIX+'data:'+U5_SCOPE, U5_META_KEY=U5_PREFIX+'sync:'+U5_SCOPE, U5_RECOVERY_KEY=U5_PREFIX+'recovery:'+U5_SCOPE;
     const U8_HISTORY=U5_PREFIX+'backupHistory:'+U5_SCOPE,U8_LOG=U5_PREFIX+'diagnostics:'+U5_SCOPE;
